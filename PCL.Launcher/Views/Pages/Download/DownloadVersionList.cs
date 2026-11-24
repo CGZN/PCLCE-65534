@@ -239,18 +239,9 @@ internal static class DownloadVersionList
         ConfigureVersionButtonTooltip(changelogButton, "Download.Version.Changelog");
         changelogButton.Click += (_, _) => DownloadVersionActions.ShowChangelog(version);
 
-        var serverButton = new MyIconButton
-        {
-            SvgIcon = "lucide/server",
-            LogoScale = 1d
-        };
-        ConfigureVersionButtonTooltip(serverButton, "Download.Version.DownloadServer");
-        serverButton.Click +=
-            (_, _) => _ = DownloadVersionActions.SaveServerAsync(version, formattedVersion);
-
         if (mode == DownloadVersionListMode.SaveOnly)
         {
-            item.Buttons = [serverButton, changelogButton];
+            item.Buttons = [changelogButton];
             item.Click += (_, _) =>
                 _ = DownloadVersionActions.SaveVersionAsync(version, formattedVersion);
         }
@@ -264,7 +255,7 @@ internal static class DownloadVersionList
             ConfigureVersionButtonTooltip(saveButton, "Download.Version.SaveAs");
             saveButton.Click += (_, _) =>
                 _ = DownloadVersionActions.SaveVersionAsync(version, formattedVersion);
-            item.Buttons = [saveButton, changelogButton, serverButton];
+            item.Buttons = [saveButton, changelogButton];
             if (onSelect is not null)
                 item.Click += (_, _) => onSelect(version);
         }

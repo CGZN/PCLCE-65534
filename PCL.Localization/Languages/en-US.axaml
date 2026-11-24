@@ -296,7 +296,6 @@
     <sys:String x:Key="Crash.Suggestion.InvalidModFileName">Remove or rename the affected mod file so that its name contains only English letters, numbers, hyphens, underscores, and periods.</sys:String>
     <sys:String x:Key="Crash.Suggestion.JavaIncompatible">Choose a suitable Java version in launch settings based on the Minecraft version and mod requirements.</sys:String>
     <sys:String x:Key="Crash.Suggestion.JavaTooNew">Switch to an older Java version in launch settings and try again.</sys:String>
-    <sys:String x:Key="Crash.Suggestion.LauncherOutdated">You are using an outdated version of PCL CE. Updating PCL CE may resolve this problem: Settings → Launcher → Check updates.</sys:String>
     <sys:String x:Key="Crash.Suggestion.MissingMixinBootstrap">Check that MixinBootstrap, the mod loader, and related dependencies are installed correctly.</sys:String>
     <sys:String x:Key="Crash.Suggestion.ModConfigCrash">Try deleting this mod's configuration file and launch again. If needed, update or disable the mod.</sys:String>
     <sys:String x:Key="Crash.Suggestion.ModLoaderIncompatible">Open instance settings and adjust or reinstall the mod loader version.</sys:String>
@@ -761,7 +760,6 @@
     <sys:String x:Key="Download.Version.Cleanroom.Intro.Description">Cleanroom is a Forge-based mod loader for 1.12.2, theoretically compatible with 99% of Forge mods.</sys:String>
     <sys:String x:Key="Download.Version.Cleanroom.Intro.Title">Introduction of Cleanroom</sys:String>
     <sys:String x:Key="Download.Version.Cleanroom.LoadingList">Getting Cleanroom list...</sys:String>
-    <sys:String x:Key="Download.Version.DownloadServer">Download server</sys:String>
     <sys:String x:Key="Download.Version.Fabric.Intro.Description">Fabric Loader is a lightweight mod loader for modern versions of Minecraft.&#xA;You must install it before using any Fabric mods. This page offers the Fabric installer for download. After downloading, you need to complete the installation process manually through the installer.</sys:String>
     <sys:String x:Key="Download.Version.Fabric.Intro.Title">Introduction of Fabric</sys:String>
     <sys:String x:Key="Download.Version.Fabric.LoadingList">Getting Fabric list...</sys:String>
@@ -957,7 +955,6 @@
     <sys:String x:Key="Instance.Export.Option.Saves">Singleplayer saves</sys:String>
     <sys:String x:Key="Instance.Export.Option.Saves.Desc">Worlds / maps</sys:String>
     <sys:String x:Key="Instance.Export.Option.Screenshots">Screenshots</sys:String>
-    <sys:String x:Key="Instance.Export.Option.Servers">Multiplayer server list</sys:String>
     <sys:String x:Key="Instance.Export.Option.ShaderPacks">Shader packs</sys:String>
     <sys:String x:Key="Instance.Export.Option.Structures">Exported structures</sys:String>
     <sys:String x:Key="Instance.Export.Option.Structures.Desc">schematics folder</sys:String>
@@ -977,7 +974,6 @@
     <sys:String x:Key="Instance.Left.Saves">Saves</sys:String>
     <sys:String x:Key="Instance.Left.Schematics">Schematics</sys:String>
     <sys:String x:Key="Instance.Left.Screenshots">Screenshots</sys:String>
-    <sys:String x:Key="Instance.Left.Servers">Servers</sys:String>
     <sys:String x:Key="Instance.Left.Settings">Settings</sys:String>
     <sys:String x:Key="Instance.Left.Shaders">Shaders</sys:String>
 
@@ -1397,47 +1393,9 @@
 
     <!-- Instance.Server -->
 
-    <sys:String x:Key="Instance.Server.AddServer">Add new server</sys:String>
-    <sys:String x:Key="Instance.Server.AddressPrompt">Please enter new server address:</sys:String>
-    <sys:String x:Key="Instance.Server.DefaultName">Minecraft Server</sys:String>
-    <sys:String x:Key="Instance.Server.EditTitle">Edit server info</sys:String>
-    <sys:String x:Key="Instance.Server.Empty.Message">No servers found. Add a server in-game or click the button below to add one.</sys:String>
-    <sys:String x:Key="Instance.Server.Empty.Title">No servers yet</sys:String>
-    <sys:String x:Key="Instance.Server.FoundServers">Server list</sys:String>
-    <sys:String x:Key="Instance.Server.IndexNotFound">Unable to find server index in list</sys:String>
-    <sys:String x:Key="Instance.Server.NamePrompt">Please enter new server name:</sys:String>
-    <sys:String x:Key="Instance.Server.NoFrequentRefresh">Please do not refresh too frequently!</sys:String>
-    <sys:String x:Key="Instance.Server.NoServersFound">No servers found</sys:String>
-    <sys:String x:Key="Instance.Server.QuickActions">Quick actions</sys:String>
-    <sys:String x:Key="Instance.Server.ReadDataFailed">Unable to read server data file</sys:String>
-    <sys:String x:Key="Instance.Server.ReadFileFailed">Failed to read servers.dat file</sys:String>
-    <sys:String x:Key="Instance.Server.RefreshAll">Refresh all servers</sys:String>
-    <sys:String x:Key="Instance.Server.RefreshFailed">Failed to refresh server list</sys:String>
-    <sys:String x:Key="Instance.Server.RefreshFailed.WithDetail">Failed to refresh server list.&#xA;&#xA;Details:&#xA;{0}</sys:String>
-    <sys:String x:Key="Instance.Server.RefreshInfo">Refresh server info</sys:String>
-    <sys:String x:Key="Instance.Server.RefreshingList">Refreshing server list, please wait...</sys:String>
-    <sys:String x:Key="Instance.Server.Removed">Server removed</sys:String>
-    <sys:String x:Key="Instance.Server.Updated">Server info updated</sys:String>
-    <sys:String x:Key="Instance.Server.WriteDataFailed">Unable to write server data file</sys:String>
 
     <!-- Instance.Server.Card -->
 
-    <sys:String x:Key="Instance.Server.Card.AddressCopied">Server address copied: {0}</sys:String>
-    <sys:String x:Key="Instance.Server.Card.Connecting">Connecting</sys:String>
-    <sys:String x:Key="Instance.Server.Card.ConnectingDots">Connecting...</sys:String>
-    <sys:String x:Key="Instance.Server.Card.ConnectingTo">Connecting to server {0}...</sys:String>
-    <sys:String x:Key="Instance.Server.Card.CopyAddress">Copy address</sys:String>
-    <sys:String x:Key="Instance.Server.Card.CopyAddressFailed">Failed to copy server address</sys:String>
-    <sys:String x:Key="Instance.Server.Card.Edit">Edit</sys:String>
-    <sys:String x:Key="Instance.Server.Card.EditFailed">Failed to edit server info: {0}</sys:String>
-    <sys:String x:Key="Instance.Server.Card.LaunchFailed">Failed to launch server</sys:String>
-    <sys:String x:Key="Instance.Server.Card.LaunchFailedMsg">Failed to launch server: {0}</sys:String>
-    <sys:String x:Key="Instance.Server.Card.Offline">Offline</sys:String>
-    <sys:String x:Key="Instance.Server.Card.RefreshingStatus">Refreshing server {0} status...</sys:String>
-    <sys:String x:Key="Instance.Server.Card.Remove">Remove</sys:String>
-    <sys:String x:Key="Instance.Server.Card.RemoveConfirmMessage">Are you sure you want to remove server {0}?&#xA;'{1}' will be removed from your list, including the in-game list, and cannot be recovered.</sys:String>
-    <sys:String x:Key="Instance.Server.Card.RemoveConfirmTitle">Confirm server removal</sys:String>
-    <sys:String x:Key="Instance.Server.Card.ServerOffline">Server offline</sys:String>
 
     <!-- Instance.Setup -->
 
@@ -1500,27 +1458,16 @@
     <sys:String x:Key="Instance.Setup.Server.AuthServer">Target auth server</sys:String>
     <sys:String x:Key="Instance.Setup.Server.AuthServer.AutoFormatted">Auth server address automatically formatted!</sys:String>
     <sys:String x:Key="Instance.Setup.Server.AuthServer.Hint">Full address of the Yggdrasil API authentication server</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.AutoJoin">Automatic join</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.AutoJoin.ToolTip">Automatically join a server after Minecraft opens.&#xA;Separate IP and port with an colon, e.g. 233.233.233.233:12345.</sys:String>
     <sys:String x:Key="Instance.Setup.Server.CreateProfile">Create profile</sys:String>
     <sys:String x:Key="Instance.Setup.Server.HttpWarning">Using HTTP for login operations may expose your credentials in plaintext.&#xA;Unless you have a specific reason, always use HTTPS!</sys:String>
     <sys:String x:Key="Instance.Setup.Server.LittleSkin.Name">LittleSkin login</sys:String>
     <sys:String x:Key="Instance.Setup.Server.LittleSkin.Override.Continue">Continue</sys:String>
     <sys:String x:Key="Instance.Setup.Server.LittleSkin.Override.Message">Your third-party login settings will be overridden with LittleSkin login.&#xA;Do not proceed unless you are the server owner, or the server owner has instructed you to do so.&#xA;&#xA;Are you sure you want to override the current settings?</sys:String>
     <sys:String x:Key="Instance.Setup.Server.LittleSkin.Override.Title">Confirm setting override</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.LockLoginMethod">Lock login method</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.LockLoginMethod.Message">You are about to lock the login method for this instance. Once locked, the login method requirement cannot be changed, and the game must be launched using the specified login method.&#xA;This feature may help some server owners.&#xA;Continue?</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.LockLoginMethod.Title">Confirm login method lock</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.LoginLockHint">The authentication method for this instance has been locked and cannot be changed. Please use the required authentication method to launch the game.</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.LoginMethod.AuthOnly">Third-party login only (Authlib-Injector)</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.LoginMethod.MicrosoftOnly">Microsoft login only</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.LoginMethod.MicrosoftOrAuth">Microsoft or third-party login (Authlib-Injector)</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.LoginMethod.Unlimited">No restriction</sys:String>
     <sys:String x:Key="Instance.Setup.Server.Name">Server name</sys:String>
     <sys:String x:Key="Instance.Setup.Server.Name.Hint">Server name displayed on the login page</sys:String>
     <sys:String x:Key="Instance.Setup.Server.Register">Registration link</sys:String>
     <sys:String x:Key="Instance.Setup.Server.Register.Hint">Web address for account registration, e.g. https://xxxxx.xxx/auth/register</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.RestrictLogin">Restrict login method</sys:String>
     <sys:String x:Key="Instance.Setup.Server.SetLittleSkin">Set to LittleSkin</sys:String>
     <sys:String x:Key="Instance.Setup.Server.SslWarning">Disabling SSL certificate verification may expose your login credentials to third-party interception.&#xA;Unless you have a specific reason, always keep SSL certificate verification enabled!</sys:String>
     <sys:String x:Key="Instance.Setup.Server.Title">Server</sys:String>
@@ -1635,7 +1582,6 @@
     <sys:String x:Key="Launch.Account.Profile.Error.Read">Failed to read profile list.</sys:String>
     <sys:String x:Key="Launch.Account.Profile.Error.Write">Failed to write profile list.</sys:String>
     <sys:String x:Key="Launch.Account.Profile.ImportExport">Import / Export</sys:String>
-    <sys:String x:Key="Launch.Account.Profile.RequireMicrosoftHint">A Microsoft profile is required to create profiles using other login types</sys:String>
     <sys:String x:Key="Launch.Account.Profile.Saved">Profile saved!</sys:String>
     <sys:String x:Key="Launch.Account.Profile.SelectHint">Select a profile before launching the game</sys:String>
     <sys:String x:Key="Launch.Account.Profile.Uuid.ChangeTitle">Change UUID for profile {0}</sys:String>
@@ -1814,70 +1760,17 @@
 
     <!-- Link -->
 
-    <sys:String x:Key="Link.Connection.Local">Local</sys:String>
-    <sys:String x:Key="Link.Connection.P2P">P2P</sys:String>
-    <sys:String x:Key="Link.Connection.Relay">Relay</sys:String>
-    <sys:String x:Key="Link.Connection.Unknown">Unknown</sys:String>
-    <sys:String x:Key="Link.Natayark.TokenFetchEmpty">Failed to get AccessToken and RefreshToken: response is empty</sys:String>
-    <sys:String x:Key="Link.Natayark.TokenParseFailed">Failed to get AccessToken and RefreshToken: unable to parse response</sys:String>
-    <sys:String x:Key="Link.Natayark.UserInfoFetchEmpty">Failed to get Natayark user information: response is empty</sys:String>
-    <sys:String x:Key="Link.Natayark.UserInfoParseFailed">Failed to get Natayark user information: unable to parse response</sys:String>
-    <sys:String x:Key="Link.Quality.Good">Good</sys:String>
-    <sys:String x:Key="Link.Quality.GoodDescription">The current network environment should not affect connection experience.&#xA;This environment is suitable as the lobby host.</sys:String>
-    <sys:String x:Key="Link.Quality.Normal">Normal</sys:String>
-    <sys:String x:Key="Link.Quality.NormalDescription">The current network environment may affect your connection experience.</sys:String>
-    <sys:String x:Key="Link.Quality.Poor">Poor</sys:String>
-    <sys:String x:Key="Link.Quality.PoorDescription">Some router and firewall settings may affect your connection experience.</sys:String>
 
     <!-- Link.Lobby -->
 
-    <sys:String x:Key="Link.Lobby.CreateLobbyFailed">Failed to create lobby. Please check logs or report to the developer.</sys:String>
-    <sys:String x:Key="Link.Lobby.CreateRoomFailed">An error occurred while creating the room. Please check the logs and report this to the developer!</sys:String>
-    <sys:String x:Key="Link.Lobby.InitFailed">Lobby service initialization failed. Please check your network.</sys:String>
-    <sys:String x:Key="Link.Lobby.InvalidCodeFormat">Invalid lobby code format. Please check and try again!</sys:String>
-    <sys:String x:Key="Link.Lobby.JoinFailed">Failed to join lobby. It may not exist or may have been disbanded.</sys:String>
-    <sys:String x:Key="Link.Lobby.LoginRequired">Please log in to Natayark ID first!</sys:String>
-    <sys:String x:Key="Link.Lobby.MotdDesc"> - {0}</sys:String>
-    <sys:String x:Key="Link.Lobby.MotdFormat">PCL CE Lobby{0}</sys:String>
-    <sys:String x:Key="Link.Lobby.UnsupportedType">Unsupported lobby type: {0}</sys:String>
-    <sys:String x:Key="Link.Lobby.WorldNameFormat">{0} / {1} ({2})</sys:String>
 
     <!-- Link.Mod -->
 
-    <sys:String x:Key="Link.Mod.AccountBanned">Your Natayark Network account status is abnormal and may be banned!</sys:String>
-    <sys:String x:Key="Link.Mod.DownloadComplete">Multiplayer components downloaded!</sys:String>
-    <sys:String x:Key="Link.Mod.DownloadEasyTierFailed">Failed to download EasyTier dependencies. Please check your network.</sys:String>
-    <sys:String x:Key="Link.Mod.DownloadingDeps">Downloading multiplayer dependencies. Please wait...</sys:String>
-    <sys:String x:Key="Link.Mod.DownloadingEasyTier">Downloading EasyTier. Please wait...</sys:String>
-    <sys:String x:Key="Link.Mod.EasyTierNotReady">EasyTier has not finished downloading. Please wait and try again!</sys:String>
-    <sys:String x:Key="Link.Mod.InvalidPlayerId">Minecraft player ID cannot contain separators (|)!</sys:String>
-    <sys:String x:Key="Link.Mod.LobbyUnavailable">Lobby is currently unavailable. Please try again later.</sys:String>
-    <sys:String x:Key="Link.Mod.LoginFirst">Please go to multiplayer settings and log in to Natayark Network first!</sys:String>
-    <sys:String x:Key="Link.Mod.NaidFetchFailed">Failed to fetch Natayark ID information</sys:String>
-    <sys:String x:Key="Link.Mod.ReLoginRequired">Please log in to your Natayark Network account again and try again!</sys:String>
-    <sys:String x:Key="Link.Mod.RealNameRequired">Please complete real-name verification at the Natayark Account Center first!</sys:String>
-    <sys:String x:Key="Link.Mod.Task.CleanCache">Clean caches and redundant components</sys:String>
-    <sys:String x:Key="Link.Mod.Task.DownloadEasyTier">Download EasyTier</sys:String>
-    <sys:String x:Key="Link.Mod.Task.ExtractFiles">Extract files</sys:String>
-    <sys:String x:Key="Link.Mod.Task.FetchAnnouncement">Fetch lobby announcement</sys:String>
-    <sys:String x:Key="Link.Mod.Task.InitLobby">Initialize lobby</sys:String>
-    <sys:String x:Key="Link.Mod.Task.InitLobbyUi">Initialize lobby UI</sys:String>
-    <sys:String x:Key="Link.Mod.Task.RefreshUi">Refresh UI</sys:String>
-    <sys:String x:Key="Link.Mod.UsernameOrLogin">Please set a username in Settings, or log in to Natayark Network first!</sys:String>
 
     <!-- Link.Nat -->
 
     <!-- Link.Nat.Type -->
 
-    <sys:String x:Key="Link.Nat.Type.FullCone">Moderate (full cone)</sys:String>
-    <sys:String x:Key="Link.Nat.Type.Open">Open</sys:String>
-    <sys:String x:Key="Link.Nat.Type.PortRestricted">Moderate (port restricted)</sys:String>
-    <sys:String x:Key="Link.Nat.Type.Restricted">Moderate (restricted)</sys:String>
-    <sys:String x:Key="Link.Nat.Type.Symmetric">Strict (symmetric)</sys:String>
-    <sys:String x:Key="Link.Nat.Type.SymmetricEasy">Strict (loose symmetric)</sys:String>
-    <sys:String x:Key="Link.Nat.Type.SymmetricFirewall">Strict (symmetric firewall)</sys:String>
-    <sys:String x:Key="Link.Nat.Type.UdpBlocked">Strict (UDP blocked)</sys:String>
-    <sys:String x:Key="Link.Nat.Type.Unknown">Unknown</sys:String>
 
     <!-- LogPage -->
 
@@ -1946,8 +1839,6 @@
     <sys:String x:Key="Main.Tab.Launch">Launch</sys:String>
     <sys:String x:Key="Main.Tab.Settings">Settings</sys:String>
     <sys:String x:Key="Main.Tab.Tools">Tools</sys:String>
-    <sys:String x:Key="Main.Telemetry.Message">After telemetry data collection is enabled, the launcher will collect and report errors and device environment information. This can help developers fix potential issues and better plan and develop the launcher.&#xA;If this feature is enabled, we will collect the following information:&#xA;&#xA;- Errors that occur in the launcher&#xA;- Launcher version information and identifier&#xA;- Windows system version and architecture&#xA;- Installed physical memory size&#xA;- NAT and IPv6 support status&#xA;- Whether you have used the original PCL, HMCL, or BakaXL&#xA;&#xA;This data is not associated with you, and we will never sell it to any third party.&#xA;If you do not want to enable telemetry, you can choose to decline. This will not affect normal use of other features, but may affect developers' ability to fix potential bugs.&#xA;You can change this setting at any time in launcher settings.</sys:String>
-    <sys:String x:Key="Main.Telemetry.Title">Enable telemetry data collection</sys:String>
     <sys:String x:Key="Main.Title.GameLog">Launch log</sys:String>
     <sys:String x:Key="Main.Title.InstanceSelect">Selection</sys:String>
     <sys:String x:Key="Main.Title.InstanceSetup">Properties - {0}</sys:String>
@@ -2000,11 +1891,6 @@
     <!-- Minecraft.Download -->
 
     <sys:String x:Key="Minecraft.Download.Loader.NewForge">New Forge</sys:String>
-    <sys:String x:Key="Minecraft.Download.ServerBatch.InstructionEula">If prompted "You need to agree to the EULA", edit eula.txt to agree!</sys:String>
-    <sys:String x:Key="Minecraft.Download.ServerBatch.InstructionJavaPath">If the server stops immediately, edit the script and verify the Java path (you can use JAVA_HOME).</sys:String>
-    <sys:String x:Key="Minecraft.Download.ServerBatch.InstructionPclSettings">You can select this version as a suitable Java and enable it in PCL CE under [Settings → Launch options → Java path inside launcher]!</sys:String>
-    <sys:String x:Key="Minecraft.Download.ServerBatch.ServerStopped">Server stopped.</sys:String>
-    <sys:String x:Key="Minecraft.Download.ServerBatch.Title">{0} vanilla server</sys:String>
 
     <!-- Minecraft.Download.Error -->
 
@@ -2032,7 +1918,6 @@
     <sys:String x:Key="Minecraft.Download.Error.NoAvailableVersion">No available version</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.NoJarDownloadInfo">No JAR download info in base version {0}</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.NoJsonDownloadAddress">No corresponding JSON download URL</sys:String>
-    <sys:String x:Key="Minecraft.Download.Error.NoOfficialServerDownload">Mojang has not provided an official server download for Minecraft {0}, so it cannot be downloaded.</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.NoVanillaLoaderSpecified">The MC installation folder cannot be specified unless a Vanilla downloader is specified</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.NotFound">No available version</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.OperationFailed">A Minecraft download operation failed. See the details below.</sys:String>
@@ -2041,7 +1926,6 @@
     <sys:String x:Key="Minecraft.Download.Error.OptiFineInstallFailed.MethodB">Failed to install OptiFine (method B)</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.OptiFineInstallerRunFailed">Failed to run OptiFine installer</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.OptiFineTimeDataMismatch">Version and release time data mismatch</sys:String>
-    <sys:String x:Key="Minecraft.Download.Error.ServerDownloading">This server is already downloading!</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.Timeout">Download source connection timed out</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.UnknownMinecraftVersion">Unknown Minecraft version ({0})</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.VersionListOperationFailed">Failed to parse {0} version list ({1})</sys:String>
@@ -2118,7 +2002,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeRequiredAssets.Side">Analyze required assets (side loader)</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeVanillaAndLabyModLibrariesSide">Analyze Vanilla and LabyMod libraries (side loader)</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeVanillaLibraries.Side">Analyze Vanilla libraries (side loader)</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.BuildServer">Build server</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.CopyAssetsIndex.Background">Copy assets index (background)</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DeleteIgnoreFlag">Delete ignore flag</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadAssets">Download assets</sys:String>
@@ -2144,7 +2027,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.DownloadOptiFabric">Download OptiFabric</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadOptiFineLibraries">Download OptiFine libraries</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadOptiFineMainFile">Download OptiFine main file</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.DownloadServerFile">Download server file</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadVanillaAndLabyModLibrariesSide">Download Vanilla and LabyMod libraries (side loader)</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadVanillaAssets">Download Vanilla assets</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadVanillaLibraries.Side">Download Vanilla libraries (side loader)</sys:String>
@@ -2166,7 +2048,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.LoaderDownloadCombo">{0} {1} download</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.LoaderInstallerDownload">Download {0} {1}</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.MinecraftDownload">Minecraft {0} download</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.MinecraftServerDownload">Minecraft {0} server download</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ObtainFabricMainFileUrl">Obtain Fabric main file URI</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ObtainLabyModClientUrl">Obtain LabyMod client file URI</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ObtainLegacyFabricMainFileUrl">Obtain Legacy Fabric main file URI</sys:String>
@@ -2217,13 +2098,7 @@
 
     <!-- Minecraft.Launch -->
 
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Back">Back</sys:String>
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Demo">Demo</sys:String>
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Message">You must log in with a Microsoft account to launch the game!</sys:String>
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Purchase">Purchase</sys:String>
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Title">Microsoft login</sys:String>
     <sys:String x:Key="Minecraft.Launch.Cancelled">Launch canceled!</sys:String>
-    <sys:String x:Key="Minecraft.Launch.DemoMode">The game will launch in demo mode!</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Decline">Pardon my rejection</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Message">PCL CE has launched the game {0} times for you!&#xA;If PCL CE has been useful, maybe consider supporting the original PCL author...&#xA;Without everyone's support, it's hard for PCL to maintain updates for years while staying free and ad-free!</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Support">Support!</sys:String>
@@ -2233,10 +2108,6 @@
     <sys:String x:Key="Minecraft.Launch.Script.Title">Launch - {0}</sys:String>
     <sys:String x:Key="Minecraft.Launch.Script.Starting">The game is starting, please wait.</sys:String>
     <sys:String x:Key="Minecraft.Launch.Script.Exited">The game has exited.</sys:String>
-    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Later">Nah, maybe next time</sys:String>
-    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Message">It looks like you haven't purchased the game...&#xA;If you think Minecraft is good, consider purchasing it to support the developers... Don't keep freeloading.&#xA;&#xA;This prompt will no longer appear after you verify a valid Microsoft account!</sys:String>
-    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Purchase">Purchase!</sys:String>
-    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Title">Purchase the game?</sys:String>
     <sys:String x:Key="Minecraft.Launch.Success">{0} launched successfully!</sys:String>
 
     <!-- Minecraft.Launch.Error -->
@@ -2343,7 +2214,6 @@
 
     <!-- Minecraft.Launch.Precheck -->
 
-    <sys:String x:Key="Minecraft.Launch.Precheck.AuthServerMismatch">The third-party login server used by the current profile does not match the one required by this instance. Please use a matching profile!</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.Failed.WithDetail">Launch precheck failed: {0}</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.InstanceError">Minecraft has a problem: {0}</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.InvalidPathChars">Game path cannot contain ! or ; ({0})</sys:String>
@@ -2353,9 +2223,6 @@
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Continue">Continue</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Message">The path of instance "{0}" contains characters that may affect the game (non-ASCII characters). Do you still want to launch?&#xA;&#xA;If you are unsure, you can choose "Continue" first, and try modifying the game path if the game crashes shortly after launch.</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Title">Game path check</sys:String>
-    <sys:String x:Key="Minecraft.Launch.Precheck.RequireMicrosoft">This instance requires Microsoft login. Please use a Microsoft login profile!</sys:String>
-    <sys:String x:Key="Minecraft.Launch.Precheck.RequireMicrosoftOrThirdParty">This instance requires Microsoft or third-party login. Please use a matching profile!</sys:String>
-    <sys:String x:Key="Minecraft.Launch.Precheck.RequireThirdParty">This instance requires third-party login. Please use a third-party login profile!</sys:String>
 
     <!-- Minecraft.Launch.Stage -->
 
@@ -2396,8 +2263,6 @@
 
     <!-- Region -->
 
-    <sys:String x:Key="Region.Feature.Restricted">Minecraft downloads, repairs, and modpack installation are unavailable in your country or region.</sys:String>
-    <sys:String x:Key="Region.Feature.Unknown">Could not determine region info. Minecraft downloads, repairs, and modpack installation are temporarily unavailable.</sys:String>
     <!-- Select -->
 
     <sys:String x:Key="Select.Error.OperationFailed">An instance selection operation failed. See the details below.</sys:String>
@@ -2594,13 +2459,11 @@
 
     <!-- Setup.About.Legal -->
 
-    <sys:String x:Key="Setup.About.Legal.CommunityLobbyPrivacy">Community lobby privacy policy</sys:String>
     <sys:String x:Key="Setup.About.Legal.CommunitySource">PCL CE source code</sys:String>
     <sys:String x:Key="Setup.About.Legal.CopyrightText">Copyright © PCL Community &amp; LTCat (龙腾猫跃) 2026.&#xD;NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</sys:String>
-    <sys:String x:Key="Setup.About.Legal.NatayarkTerms">Natayark OpenID ToS</sys:String>
     <sys:String x:Key="Setup.About.Legal.OtherInfo">Other information</sys:String>
     <sys:String x:Key="Setup.About.Legal.PrivacyNotice">Privacy statement</sys:String>
-    <sys:String x:Key="Setup.About.Legal.PrivacyText">The User Agent of this software includes the launcher version number to count the number of users on each version.&#xD;Other than this, this software will not upload any other information to the developers.&#xD;* Online and hardware/software survey features follow their own privacy policies, which are separate from this notice.</sys:String>
+    <sys:String x:Key="Setup.About.Legal.PrivacyText">The User Agent of this software includes the launcher version number to count the number of users on each version.&#xD;Other than this, this software will not upload any other information to the developers.&#xD;* Hardware/software survey features follow their own privacy policies, which are separate from this notice.</sys:String>
     <sys:String x:Key="Setup.About.Legal.Title">Legal information</sys:String>
 
     <!-- Setup.About.SpecialThanks -->
@@ -2609,11 +2472,9 @@
     <sys:String x:Key="Setup.About.SpecialThanks.Info.Bmclapi">Provided BMCLAPI mirror and Forge installation tool. Details at https://bmclapi.bangbang93.com</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Info.Cloud">Provided cloud services for PCL CE.</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Info.IconDesign">Designed and created the PCL CE icon.</sys:String>
-    <sys:String x:Key="Setup.About.SpecialThanks.Info.LinkModule">Provided the multiplayer module!</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Info.Mcim">Provided MCIM community resource mirrors and image hosting services for the help center!</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Info.Mcmod">Provided Chinese translation of mods and more related information!</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Name.Bangbang93">bangbang93</sys:String>
-    <sys:String x:Key="Setup.About.SpecialThanks.Name.EasyTier">EasyTier</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Name.Emperormummy">Emperormummy</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Name.Mcmod">MCMod (MC 百科)</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Name.Pysio">Pysio @ Akaere Network</sys:String>
@@ -2626,76 +2487,15 @@
 
     <!-- Setup.Feedback -->
 
-    <sys:String x:Key="Setup.Feedback.ErrorPrompt.Submit.Action">Send feedback</sys:String>
-    <sys:String x:Key="Setup.Feedback.ErrorPrompt.Submit.Message">{0}&#xA;&#xA;Would you like to send feedback? Without a report, this problem may not be resolved.</sys:String>
-    <sys:String x:Key="Setup.Feedback.ErrorPrompt.Update.Message">{0}&#xA;&#xA;Updating PCL CE to the latest version may resolve this problem.</sys:String>
-    <sys:String x:Key="Setup.Feedback.Item.Submitter">Submitter: {0} ({1})</sys:String>
-    <sys:String x:Key="Setup.Feedback.Item.Type">Type: {0}</sys:String>
-    <sys:String x:Key="Setup.Feedback.Item.ViewDetail">Details</sys:String>
-    <sys:String x:Key="Setup.Feedback.LoadFailed">Unable to get content</sys:String>
-    <sys:String x:Key="Setup.Feedback.Loading">Loading feedback list...</sys:String>
-    <sys:String x:Key="Setup.Feedback.Reminder.Message">To report a bug, click Open folder and upload the log file containing the error from Launch-{0}-[number].log.&#xA;&#xA;Game crashes are usually unrelated to the launcher. Please do not submit launcher feedback only because the game crashed.</sys:String>
-    <sys:String x:Key="Setup.Feedback.Reminder.NotNeeded">Not needed</sys:String>
-    <sys:String x:Key="Setup.Feedback.Reminder.Title">Feedback reminder</sys:String>
-    <sys:String x:Key="Setup.Feedback.Submit.Description">Please check the feedback list for similar issues before submitting new feedback to avoid duplicate submissions.&#xA;Note: This page does not show all feedback. To view more, please go to GitHub.</sys:String>
-    <sys:String x:Key="Setup.Feedback.Submit.Open">New feedback</sys:String>
-    <sys:String x:Key="Setup.Feedback.Submit.Title">Submit feedback</sys:String>
-    <sys:String x:Key="Setup.Feedback.Unavailable.CheckFailed.Action">Check again</sys:String>
-    <sys:String x:Key="Setup.Feedback.Unavailable.CheckFailed.Message">Update checking failed, so feedback cannot be sent.&#xA;Connect to the internet, check for updates, confirm that the problem still occurs on the latest version, then send feedback.</sys:String>
-    <sys:String x:Key="Setup.Feedback.Unavailable.NotLatest.Action">Update</sys:String>
-    <sys:String x:Key="Setup.Feedback.Unavailable.NotLatest.Message">You are not using the latest version of PCL CE, so feedback cannot be sent.&#xA;Update PCL CE, confirm that the problem still occurs on the latest version, then send feedback.</sys:String>
-    <sys:String x:Key="Setup.Feedback.Unavailable.Title">Cannot send feedback</sys:String>
-    <sys:String x:Key="Setup.Feedback.Uncategorized">Uncategorized</sys:String>
 
     <!-- Setup.Feedback.Status -->
 
-    <sys:String x:Key="Setup.Feedback.Status.Completed">Completed</sys:String>
-    <sys:String x:Key="Setup.Feedback.Status.Declined">Declined</sys:String>
-    <sys:String x:Key="Setup.Feedback.Status.Duplicate">Duplicate</sys:String>
-    <sys:String x:Key="Setup.Feedback.Status.Ignored">Ignored</sys:String>
-    <sys:String x:Key="Setup.Feedback.Status.Paused">Paused</sys:String>
-    <sys:String x:Key="Setup.Feedback.Status.Processing">Processing</sys:String>
-    <sys:String x:Key="Setup.Feedback.Status.UpNext">Up next</sys:String>
-    <sys:String x:Key="Setup.Feedback.Status.Waiting">Waiting</sys:String>
-    <sys:String x:Key="Setup.Feedback.Status.WaitingProcess">Awaiting processing</sys:String>
 
     <!-- Setup.GameLink -->
 
-    <sys:String x:Key="Setup.GameLink.CliDebugOutput">Output CLI information to logs for debugging</sys:String>
-    <sys:String x:Key="Setup.GameLink.CliDebugOutput.ToolTip">Output EasyTier CLI information to the launcher log every 30 seconds for developer and community support investigation.&#xA;This option is for debugging only and is not recommended to keep enabled.</sys:String>
-    <sys:String x:Key="Setup.GameLink.EnableIPv6">Allow IPv6 communication</sys:String>
-    <sys:String x:Key="Setup.GameLink.EnableIPv6.ToolTip">Compared with IPv4, IPv6 makes P2P communication easier and can greatly improve the multiplayer experience. Do not disable it unless you have a specific reason.</sys:String>
-    <sys:String x:Key="Setup.GameLink.Error.ConfigChangeFailed">Failed to change configuration item.</sys:String>
-    <sys:String x:Key="Setup.GameLink.Error.InitFailed">Failed to initialize multiplayer settings</sys:String>
-    <sys:String x:Key="Setup.GameLink.Error.NetworkTestFailed">Failed to get network test results. See the details below.</sys:String>
-    <sys:String x:Key="Setup.GameLink.Initialized">Multiplayer settings have been initialized!</sys:String>
-    <sys:String x:Key="Setup.GameLink.LatencyFirstMode">Select the lowest-latency path instead of the shortest path</sys:String>
-    <sys:String x:Key="Setup.GameLink.LatencyFirstMode.ToolTip">When enabled, EasyTier will choose the path with the lowest latency rather than the path with the fewest routing hops.&#xA;Enabling this may reduce latency in some cases, but may increase packet loss.</sys:String>
-    <sys:String x:Key="Setup.GameLink.PortGuessNat">Perform port guessing for symmetric NAT</sys:String>
-    <sys:String x:Key="Setup.GameLink.PortGuessNat.ToolTip">Let EasyTier attempt port guessing for symmetric NAT (birthday paradox).&#xA;This may improve the multiplayer experience, but it may also cause issues in some cases.&#xA;Generally, keep it enabled.</sys:String>
-    <sys:String x:Key="Setup.GameLink.Protocol.Preference">Protocol preference</sys:String>
-    <sys:String x:Key="Setup.GameLink.Protocol.Tcp">TCP</sys:String>
-    <sys:String x:Key="Setup.GameLink.Protocol.Tcp.ToolTip">Let EasyTier prefer TCP communication, which usually provides better stability.</sys:String>
-    <sys:String x:Key="Setup.GameLink.Protocol.Udp">UDP</sys:String>
-    <sys:String x:Key="Setup.GameLink.Protocol.Udp.ToolTip">Let EasyTier prefer UDP communication, which usually provides lower latency.</sys:String>
-    <sys:String x:Key="Setup.GameLink.RestartRequired">A lobby restart is required for changes on this page to take effect.</sys:String>
-    <sys:String x:Key="Setup.GameLink.Username">Username</sys:String>
-    <sys:String x:Key="Setup.GameLink.Username.ToolTip">PCL CE will try to use this username for lobby display.&#xA;If left blank, the Natayark ID username will be used.&#xA;&#xA;In some cases, the Natayark ID username may still be displayed instead of the name set here.</sys:String>
 
     <!-- Setup.GameLink.NetworkTest -->
 
-    <sys:String x:Key="Setup.GameLink.NetworkTest.Ipv6Status">IPv6 status: {0}</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.Ipv6Status.NotTested">IPv6: Not tested</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.NotTested">Not tested</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.Start">Start test</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.Supported">Supported</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.TcpNatType">TCP NAT type: {0}</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.TcpNatType.NotTested">TCP NAT type: Not tested</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.Testing">Testing...</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.Title">Network test</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.UdpNatType">UDP NAT type: {0}</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.UdpNatType.NotTested">UDP NAT type: Not tested</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.Unsupported">Unsupported</sys:String>
 
     <!-- Setup.GameManage -->
 
@@ -2940,12 +2740,7 @@
     <sys:String x:Key="Setup.Left.Category.Game">Game</sys:String>
     <sys:String x:Key="Setup.Left.Category.Launcher">Launcher</sys:String>
     <sys:String x:Key="Setup.Left.Category.Tools">Tools</sys:String>
-    <sys:String x:Key="Setup.Left.Feedback.Message">Please check the feedback list for similar issues before submitting new feedback to avoid duplicate submissions.</sys:String>
-    <sys:String x:Key="Setup.Left.Feedback.SubmitNew">New feedback</sys:String>
-    <sys:String x:Key="Setup.Left.Feedback.Title">Feedback</sys:String>
-    <sys:String x:Key="Setup.Left.Feedback.ViewList">Feedback list</sys:String>
     <sys:String x:Key="Setup.Left.Refreshing">Refreshing...</sys:String>
-    <sys:String x:Key="Setup.Left.Reset.GameLink.Message">Do you want to initialize all settings on the Tools – Multiplayer page? This action cannot be undone.</sys:String>
     <sys:String x:Key="Setup.Left.Reset.GameManage.Message">Do you want to initialize all settings on the Game – Management page? This action cannot be undone.</sys:String>
     <sys:String x:Key="Setup.Left.Reset.Language.Message">Do you want to initialize all settings on the Launcher – Language page? This action cannot be undone.</sys:String>
     <sys:String x:Key="Setup.Left.Reset.Launch.Message">Do you want to initialize all settings on the Game – Launch page? This action cannot be undone.</sys:String>
@@ -2956,15 +2751,12 @@
     <!-- Setup.Left.Item -->
 
     <sys:String x:Key="Setup.Left.Item.About">About</sys:String>
-    <sys:String x:Key="Setup.Left.Item.Feedback">Feedback</sys:String>
-    <sys:String x:Key="Setup.Left.Item.GameLink">Multiplayer</sys:String>
     <sys:String x:Key="Setup.Left.Item.GameManage">Management</sys:String>
     <sys:String x:Key="Setup.Left.Item.Java">Java</sys:String>
     <sys:String x:Key="Setup.Left.Item.Launch">Launch</sys:String>
     <sys:String x:Key="Setup.Left.Item.Log">Logs</sys:String>
     <sys:String x:Key="Setup.Left.Item.Misc">Miscellaneous</sys:String>
     <sys:String x:Key="Setup.Left.Item.Ui">Personalization</sys:String>
-    <sys:String x:Key="Setup.Left.Item.Update">Updates</sys:String>
 
     <!-- Setup.Log -->
 
@@ -3009,6 +2801,8 @@
     <sys:String x:Key="Setup.Misc.Debug.Mode.ToolTip">Show debug information and more error details.&#xA;This may slightly decrease launcher performance. Not recommended unless specifically needed.</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.SkipCopy">Do not copy files from other folders while downloading</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.SkipCopy.ToolTip">When downloading, do not copy identical files that already exist in other Minecraft folders; re-download them instead.&#xA;Only recommended for testing download speed.</sys:String>
+    <sys:String x:Key="Setup.Misc.Debug.SkipClientDownload">Do not complete missing instance files on launch</sys:String>
+    <sys:String x:Key="Setup.Misc.Debug.SkipClientDownload.ToolTip">Skip completing missing instance files when launching the game.&#xA;Only recommended for troubleshooting; the game may fail to start if files are missing.</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Title">Debug options</sys:String>
 
     <!-- Setup.Misc.Network -->
@@ -3057,9 +2851,6 @@
     <sys:String x:Key="Setup.Misc.System.StopUsingPclCe.Message">This will delete all PCL CE settings, cached data, saved account information, and other related data from this computer. Your acceptance of any license agreements will also be revoked. PCL CE will close automatically when the process is complete.&#xA;&#xA;The following cannot be removed automatically:&#xA;- Local data from other PCL CE installations on this computer&#xA;- Your Natayark account&#xA;&#xA;To also remove PCL CE configuration files from Minecraft instances, choose "Continue and remove instance configs". This will not affect Minecraft settings, mods, saves, or other game data.&#xA;&#xA;This action cannot be undone. Are you sure you want to continue?</sys:String>
     <sys:String x:Key="Setup.Misc.System.StopUsingPclCe.Message.Final">This is the final warning! Are you sure you want to continue?&#xA;All PCL CE data on this computer will be lost forever! (A long time!)</sys:String>
     <sys:String x:Key="Setup.Misc.System.StopUsingPclCe.Title">Stop using PCL CE?</sys:String>
-    <sys:String x:Key="Setup.Misc.System.Telemetry">Enable telemetry data collection</sys:String>
-    <sys:String x:Key="Setup.Misc.System.Telemetry.ToolTip">When enabled, the launcher will collect and report errors and device environment information. This helps developers fix potential issues and better plan and develop the launcher.&#xA;The following information will be collected: launcher errors, launcher version information and identifier, Windows system version and architecture, installed physical memory size, NAT and IPv6 support status, and whether original PCL, HMCL, or BakaXL have been used.&#xA;&#xA;This data is not associated with you, and we will never sell it to any third party. Not enabling this will not affect other features, but may affect developers' ability to fix potential bugs.&#xA;&#xA;This change will take effect after restarting the launcher.</sys:String>
-    <sys:String x:Key="Setup.Misc.System.Telemetry.Unavailable">This version has been modified or is an unofficial build, so Sentry reporting is unavailable</sys:String>
     <sys:String x:Key="Setup.Misc.System.Title">System</sys:String>
 
     <!-- Setup.Ui -->
@@ -3143,15 +2934,12 @@
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Export">Export</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.FeatureHide">Feature hiding</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.FeatureHide.ToolTip">Only this tab will be hidden. Disabled content settings are still valid.&#xA;This can avoid feature hiding being changed while keeping the Personalization page.</sys:String>
-    <sys:String x:Key="Setup.Ui.FeatureHide.Item.Feedback">Feedback</sys:String>
-    <sys:String x:Key="Setup.Ui.FeatureHide.Item.GameLink">Multiplayer</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.GameManage">Management</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.InstanceSelect">Selection</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.InstanceSelect.ToolTip">Hide the selection and properties buttons below the Launch button.</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Java">Java</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Language">Language</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Launch">Launch</sys:String>
-    <sys:String x:Key="Setup.Ui.FeatureHide.Item.Lobby">Lobby</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Log">Logs</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Misc">Miscellaneous</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Mod">Mod</sys:String>
@@ -3161,13 +2949,11 @@
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Save">Saves</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Schematic">Schematics</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Screenshot">Screenshots</sys:String>
-    <sys:String x:Key="Setup.Ui.FeatureHide.Item.Server">Servers</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Settings">Settings</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Shader">Shaders</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Toolbox">Toolbox</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Tools">Tools</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Ui">Personalization</sys:String>
-    <sys:String x:Key="Setup.Ui.FeatureHide.Item.Update">Update</sys:String>
 
     <!-- Setup.Ui.Homepage -->
 
@@ -3238,6 +3024,7 @@
     <sys:String x:Key="Setup.Ui.Music.OpenFolder.ToolTip">Put the music in this folder, and PCL CE will play all of them.</sys:String>
     <sys:String x:Key="Setup.Ui.Music.Refresh">Refresh</sys:String>
     <sys:String x:Key="Setup.Ui.Music.Refresh.ToolTip">Refresh the playlist and play music on the list.</sys:String>
+    <sys:String x:Key="Setup.Ui.Music.Refresh.Unavailable">Temporarily unavailable</sys:String>
     <sys:String x:Key="Setup.Ui.Music.Shuffle">Shuffle playing</sys:String>
     <sys:String x:Key="Setup.Ui.Music.Smtc">Integrate with System Media Transport Controls (SMTC)</sys:String>
     <sys:String x:Key="Setup.Ui.Music.Smtc.ToolTip">When enabled, you can use the system control center and shortcuts to control PCL CE's media playback.&#xA;Can be used with software such as Lyricify Lite or FluentFlyout.</sys:String>
@@ -3263,63 +3050,15 @@
 
     <!-- Setup.Update -->
 
-    <sys:String x:Key="Setup.Update.Changelog.Empty">The developers seem to have forgotten to provide an update summary... Maybe click below to view the full changelog?</sys:String>
-    <sys:String x:Key="Setup.Update.Changelog.MoreInfo">More information about this update...</sys:String>
-    <sys:String x:Key="Setup.Update.Changelog.Placeholder">PCL CE 2.14.0 brings a refreshing new design, several Pigeon smart features, and a delightful cross-instance workflow to boost your productivity.</sys:String>
-    <sys:String x:Key="Setup.Update.Changelog.Title">About this update</sys:String>
-    <sys:String x:Key="Setup.Update.Changelog.Unavailable">No changelog available...</sys:String>
-    <sys:String x:Key="Setup.Update.Changelog.View">Full changelog</sys:String>
-    <sys:String x:Key="Setup.Update.CheckAgain">Check again</sys:String>
-    <sys:String x:Key="Setup.Update.CheckFailed">Failed to check for updates</sys:String>
-    <sys:String x:Key="Setup.Update.Checking">Checking for updates...</sys:String>
-    <sys:String x:Key="Setup.Update.DotNetMissing.DownloadRuntime">Download .NET {0} Runtime</sys:String>
-    <sys:String x:Key="Setup.Update.DotNetMissing.Message">A launcher update (version {1}) was found, but the new version requires .NET {0} to be installed on your computer.&#xA;You need to install .NET {0} before continuing the update.&#xA;&#xA;Click the button below to open the webpage, then select {2} under ".NET Desktop Runtime" to download.</sys:String>
-    <sys:String x:Key="Setup.Update.DotNetMissing.Title">Launcher update - missing runtime</sys:String>
-    <sys:String x:Key="Setup.Update.Error.NetworkFailed">Unable to retrieve latest version information. Please check your network connection.</sys:String>
-    <sys:String x:Key="Setup.Update.Install">Download and install</sys:String>
-    <sys:String x:Key="Setup.Update.Flatpak">Update through Flatpak or software center</sys:String>
-    <sys:String x:Key="Setup.Update.OpenDownload">Open download page</sys:String>
-    <sys:String x:Key="Setup.Update.Latest">Already up to date</sys:String>
-    <sys:String x:Key="Setup.Update.MirrorChyanCdk.Get">Get CDK</sys:String>
-    <sys:String x:Key="Setup.Update.MirrorChyanCdk.Label">MirrorChyan CDK</sys:String>
-    <sys:String x:Key="Setup.Update.MirrorChyanCdk.ToolTip">MirrorChyan (mirrorchyan.com) is a paid third-party application distribution platform that provides high-speed download sources in China.&#xA;This is an optional service. Leaving the CDK blank does not affect normal use or updates.&#xA;If you have a MirrorChyan CDK, you can provide it to PCL CE, and the launcher will prioritize its high-speed download source for software updates. This can also help reduce pressure on the community update server...</sys:String>
-    <sys:String x:Key="Setup.Update.OtherOptions.Placeholder">AquaCL 3 is the first major update of PCL CE. It brings a refreshing new design, uses the latest development technologies, completely rebuilds the core experience, and adds support for macOS, Linux, and other platforms.</sys:String>
-    <sys:String x:Key="Setup.Update.OtherOptions.Title">Other update options - upgrade to AquaCL</sys:String>
-    <sys:String x:Key="Setup.Update.RestartInstall">Restart to install</sys:String>
 
     <!-- Setup.Update.Auto -->
 
-    <sys:String x:Key="Setup.Update.Auto.Disabled">Do not automatically check for updates (not recommended)</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.Disabled.ToolTip">Disable automatic update checking. This may prevent you from receiving updates in a timely manner.</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.DownloadAndInstall">Automatically download and install updates</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.DownloadAndInstall.ToolTip">The launcher will automatically check for and download available updates, and install them after closing.</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.DownloadAndNotify">Automatically download and prompt for update</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.DownloadAndNotify.ToolTip">The launcher will automatically check for and download available updates, then prompt you to install.</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.NotifyOnly">Prompt for update</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.NotifyOnly.ToolTip">The launcher will automatically check for available updates, then prompt you to download and install.</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.Title">Auto update settings</sys:String>
 
     <!-- Setup.Update.Channel -->
 
-    <sys:String x:Key="Setup.Update.Channel.Beta">Beta</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Beta.ToolTip">Potentially unstable beta versions for early feature testing. Suitable for users who want to help test and have some technical ability.</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Beta.Warning.Message">You are switching the launcher update channel to Beta.&#xA;Beta versions provide previews of upcoming updates, but may include insufficiently tested features and have reduced stability.&#xA;&#xA;After upgrading to Beta, you will need to wait for the next Release version or manually re-download the launcher to switch back to Release.&#xA;This option is only recommended for users with some basic knowledge and ability. If you are creating a modpack, please use the Release version!</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Common.Warning.Confirm">I understand</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Common.Warning.Title">Before continuing...</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Release">Release</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Release.ToolTip">A relatively stable version that only receives bug fixes and some built-in resource updates. Suitable for most users.</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Title">Update channel</sys:String>
 
     <!-- Setup.Update.Channel.Dev -->
 
-    <sys:String x:Key="Setup.Update.Channel.Dev">Dev</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Dev.FinalConfirm.ExpectedInput">I confirm switching to this branch and am aware of the risks</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Dev.FinalConfirm.Message">Are you sure you want to switch to the Dev channel?&#xA;Dev versions may have serious issues or even fail to launch!&#xA;&#xA;After upgrading to Dev, you will not be able to switch back to any other update channel without manually re-downloading the launcher.&#xA;&#xA;This option is only recommended for advanced users. If you are creating a modpack, please use the Release version!&#xA;Please enter "{0}" to confirm.</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Dev.FinalConfirm.Submit">Submit</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Dev.FinalConfirm.Title">Final confirmation</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Dev.FinalConfirm.WrongInput">The content you entered is incorrect...</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Dev.ToolTip">Potentially highly unstable development versions built directly from the latest source code. Suitable for highly technical users.&#xA;Good internet connectivity may be required to download updates from this channel.</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Dev.Warning.Message">You are switching the launcher update channel to Dev.&#xA;This channel provides early access to development builds from the latest code, but may be extremely unstable or even fail to launch.&#xA;&#xA;After upgrading to Dev, you can only manually re-download the launcher to switch back to Release or Beta.&#xA;This option is only recommended for advanced users. If you are creating a modpack, please use the Release version!</sys:String>
 
     <!-- Speed -->
 
@@ -3335,7 +3074,6 @@
 
     <sys:String x:Key="SystemDialog.Browser.OpenFailed.Message">PCL CE could not open this link. The link was copied to the clipboard and can be opened manually.&#xA;&#xA;Link: {0}</sys:String>
     <sys:String x:Key="SystemDialog.Browser.OpenFailed.Title">Failed to open link</sys:String>
-    <sys:String x:Key="SystemDialog.Fatal.Message.WithFeedbackGuidance">{0}&#xA;&#xA;If you think this is a launcher issue, please submit feedback so it can be investigated.&#xA;Export logs: Settings → View logs → Export all logs</sys:String>
     <sys:String x:Key="SystemDialog.Fatal.Title">Fatal error</sys:String>
     <sys:String x:Key="SystemDialog.File.AllFilesFilter">All files|*.*</sys:String>
     <sys:String x:Key="SystemDialog.File.OpenFailed.Message">Failed to open the file or program.&#xA;&#xA;Path: {0}</sys:String>
@@ -3359,144 +3097,9 @@
     <!-- Tools -->
 
     <sys:String x:Key="Tools.Error.OperationFailed">A utilities operation failed. See the details below.</sys:String>
-    <sys:String x:Key="Tools.Left.Lobby">Lobby</sys:String>
-    <sys:String x:Key="Tools.Left.Multiplayer">Multiplayer</sys:String>
     <sys:String x:Key="Tools.Left.Utilities">Utilities</sys:String>
     <sys:String x:Key="Tools.Left.Utilities.Title">Toolbox</sys:String>
 
-    <!-- Tools.GameLink -->
-
-    <sys:String x:Key="Tools.GameLink.Announcement.Format">[{0}] {1}</sys:String>
-    <sys:String x:Key="Tools.GameLink.Announcement.Important">Important</sys:String>
-    <sys:String x:Key="Tools.GameLink.Announcement.Notice">Notice</sys:String>
-    <sys:String x:Key="Tools.GameLink.Announcement.Warning">Warning</sys:String>
-    <sys:String x:Key="Tools.GameLink.CopyIp.Back">Back</sys:String>
-    <sys:String x:Key="Tools.GameLink.CopyIp.Message">Lobby host's game address: {0}&#xA;Note: IP connection is only recommended when the lobby broadcast does not appear in the Minecraft multiplayer list. IP connection may require a licensed account.</sys:String>
-    <sys:String x:Key="Tools.GameLink.CopyIp.Title">Copy IP</sys:String>
-    <sys:String x:Key="Tools.GameLink.Create.Action">Create</sys:String>
-    <sys:String x:Key="Tools.GameLink.Create.Description">1. After entering a world, select "Open to LAN" in the game menu&#xA;2. Select this game instance below and click "Create"&#xA;3. After the lobby is created, copy the lobby ID and send it to your friend</sys:String>
-    <sys:String x:Key="Tools.GameLink.Create.EnterPort">Enter port</sys:String>
-    <sys:String x:Key="Tools.GameLink.Create.ManualInput">Manual input</sys:String>
-    <sys:String x:Key="Tools.GameLink.Create.NoWorld">Please select a world to play together!</sys:String>
-    <sys:String x:Key="Tools.GameLink.Create.NotMcPort">This doesn't seem to be a Minecraft service port...</sys:String>
-    <sys:String x:Key="Tools.GameLink.Create.Title">Create lobby</sys:String>
-    <sys:String x:Key="Tools.GameLink.EasyTierVersion">Both sides are using different launcher versions, which may cause connection issues.&#xA;We strongly recommend that both sides upgrade to the latest version before continuing.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Error.ConnectFailed">Failed to connect to the lobby server</sys:String>
-    <sys:String x:Key="Tools.GameLink.Error.NetworkTestFailed">Failed to get network test results. See the details below.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Error.ServerExit">An error occurred while exiting the server!</sys:String>
-    <sys:String x:Key="Tools.GameLink.Error.ServerMessage">A lobby server error occurred.&#xA;&#xA;Original error:&#xA;{0}</sys:String>
-    <sys:String x:Key="Tools.GameLink.Error.UpdateRequired">Please update to the latest PCL CE to use lobby features.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Eula.Disabled">Lobby feature disabled!</sys:String>
-    <sys:String x:Key="Tools.GameLink.Eula.RevokeConfirm">Are you sure you want to revoke the lobby agreement authorization?</sys:String>
-    <sys:String x:Key="Tools.GameLink.Eula.RevokeTitle">Revoke authorization</sys:String>
-    <sys:String x:Key="Tools.GameLink.Exit.ConfirmMessage">Are you sure you want to exit the lobby?</sys:String>
-    <sys:String x:Key="Tools.GameLink.Exit.ConfirmMessageWithHost">Are you sure you want to exit the lobby?&#xA;Since you are the lobby host, exiting will automatically disband this lobby.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Exit.ConfirmTitle">Confirm exit</sys:String>
-    <sys:String x:Key="Tools.GameLink.Exit.Disbanded">The lobby has been automatically disbanded because you closed the Minecraft instance in the lobby.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Exit.DisbandedTitle">Lobby disbanded</sys:String>
-    <sys:String x:Key="Tools.GameLink.Exit.HostWarning">Since you are the lobby host, exiting will automatically disband this lobby.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Join.Action">Join</sys:String>
-    <sys:String x:Key="Tools.GameLink.Join.Clear">Clear</sys:String>
-    <sys:String x:Key="Tools.GameLink.Join.Description">1. Enter the lobby ID sent by your friend below and click "Join"&#xA;2. Launch the game, select "Multiplayer", and join the lobby in LAN games</sys:String>
-    <sys:String x:Key="Tools.GameLink.Join.IdHint">ID should look like: U/NNNN-AAAA-SSSS-EEEE</sys:String>
-    <sys:String x:Key="Tools.GameLink.Join.InvalidText">Invalid lobby ID. Please check and enter it again.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Join.Paste">Paste</sys:String>
-    <sys:String x:Key="Tools.GameLink.Join.Title">Join lobby</sys:String>
-    <sys:String x:Key="Tools.GameLink.Link.Disable">Disable lobby</sys:String>
-    <sys:String x:Key="Tools.GameLink.Link.EasyTier">EasyTier official website</sys:String>
-    <sys:String x:Key="Tools.GameLink.Link.Friends">Links: </sys:String>
-    <sys:String x:Key="Tools.GameLink.Link.Privacy">Lobby Privacy Policy</sys:String>
-    <sys:String x:Key="Tools.GameLink.Link.Report">Report violation</sys:String>
-    <sys:String x:Key="Tools.GameLink.Link.Terms">Natayark OpenID ToS</sys:String>
-    <sys:String x:Key="Tools.GameLink.Loading.ConnectingServer">Connecting to lobby server...</sys:String>
-    <sys:String x:Key="Tools.GameLink.Loading.Creating">Creating lobby</sys:String>
-    <sys:String x:Key="Tools.GameLink.Loading.DownloadingModule">Downloading lobby module</sys:String>
-    <sys:String x:Key="Tools.GameLink.Member.ListCount">Lobby members ({0} total)</sys:String>
-    <sys:String x:Key="Tools.GameLink.Member.ListLoading">Lobby members (retrieving information)</sys:String>
-    <sys:String x:Key="Tools.GameLink.Nat.Failed">Test failed</sys:String>
-    <sys:String x:Key="Tools.GameLink.Nat.Result">UDP: {0}, TCP: {1}</sys:String>
-    <sys:String x:Key="Tools.GameLink.Nat.Test">Click to test</sys:String>
-    <sys:String x:Key="Tools.GameLink.Nat.Testing">Testing</sys:String>
-    <sys:String x:Key="Tools.GameLink.Nat.Title">NAT type</sys:String>
-    <sys:String x:Key="Tools.GameLink.Player.Details">{0} {1}</sys:String>
-    <sys:String x:Key="Tools.GameLink.Player.Host">[Host]</sys:String>
-    <sys:String x:Key="Tools.GameLink.Player.InfoMessage">Username: {0}&#xA;Client identifier: {1}&#xA;&#xA;This data is for reference only. Actual gameplay may vary.&#xA;&#xA;To learn about NAT types and how they affect your lobby experience, see the FAQ section on the left.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Player.InfoTitle">Player {0} details</sys:String>
-
-    <!-- Tools.GameLink.Agreement -->
-
-    <sys:String x:Key="Tools.GameLink.Agreement.Accept">I have read and agree</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.Body">By using the lobby feature, you agree to the following terms:&#xA;&#xA;I agree to comply with applicable laws and regulations and will not use the lobby feature for illegal or prohibited purposes.&#xA;I agree to bear all risks associated with using the lobby feature.&#xA;I acknowledge and agree that PCL CE collects processed device identifiers, Natayark ID, and other information, and may provide them to law enforcement when necessary.&#xA;To protect minors' personal information, I confirm that I am at least 14 years old before using the lobby.&#xA;&#xA;Additionally, you must also agree to the PCL CE lobby privacy policy and the Natayark OpenID terms of service.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.Description">Service documents and introductions used by PCL CE Lobby are listed below.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.NatayarkTerms">Natayark OpenID ToS</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.NatayarkTermsInfo">View Natayark OpenID terms of service.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.PrivacyPolicy">PCL CE Lobby Privacy Policy</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.PrivacyPolicyInfo">Learn how PCL CE handles your personal information.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.Title">PCL CE Lobby Terms &amp; Conditions</sys:String>
-
-    <!-- Tools.GameLink.Finish -->
-
-    <sys:String x:Key="Tools.GameLink.Finish.Actions">Lobby actions</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.Checking">Checking</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.CloseLobby">Close lobby</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.Connected">Connected</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.Connecting">Connecting</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.ConnectionStatus">Connection status</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.ConnectionType">Connection type</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.CopyLobbyId">Copy lobby ID</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.CopyVirtualIp">Copy virtual IP</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.Exit">Exit lobby</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.Guest">Guest</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.Host">Host</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.InfoTitle">Lobby information</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.LobbyId">Lobby ID</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.PingMs">{0}ms</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.PingToHost">Ping to lobby host</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.Unavailable">Unavailable</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.UserName">Username</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.UserType">User type</sys:String>
-
-    <!-- Tools.GameLink.Natayark -->
-
-    <sys:String x:Key="Tools.GameLink.Natayark.Abnormal">(Abnormal)</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.Account">Natayark account</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.AccountExpired">Natayark account information has expired. Please log in again in Settings!</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.BrowserContinue">Please continue in your browser...</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.Continue">Continue</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.FetchFailed">Failed to fetch information</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.InvalidAuthCode">NAID authorization code is invalid.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.Loading">Loading...</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.Login">Log in to Natayark</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.LoginComplete">Login completed</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.LoginFailed">NAID login failed. Please log in again in Settings.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.LoginPrompt">PCL CE will open a login page. Please complete the login in your browser, then return to the launcher to continue.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.LoginTitle">Log in to Natayark Network</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.LogoutComplete">Logged out!</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.LogoutConfirm">Are you sure you want to log out?</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.LogoutTitle">Log out</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.ProfileLoadFailed">Failed to load Natayark user data. Please log in again in Settings.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.TokenExpired">Natayark ID token has expired. Please log in again.</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.TokenInvalid">NAID access token is invalid. Try refreshing your login.</sys:String>
-
-    <!-- Tools.ServerQuery -->
-
-    <sys:String x:Key="Tools.ServerQuery.Action.Query">Query</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Address.Hint">Enter server address</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.State.NoInfo">No server information</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.State.Querying">Querying...</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Title.MinecraftServer">Minecraft server</sys:String>
-
-    <!-- Tools.ServerQuery.Error -->
-
-    <sys:String x:Key="Tools.ServerQuery.Error.AddressTooLong">Server address too long</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Error.EmptyPacket">Server returned empty data packet</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Error.IncompleteConnection">Server disconnected before returning the complete status packet.</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Error.InvalidResponse">Server returned invalid information</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Error.PongDataLength">Pong data must be exactly 8 bytes</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Error.StaleConnection">Server disconnected before returning the pong packet, so latency could not be calculated.</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Error.Timeout.Connect">Connection timeout</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Error.Timeout.ReadWrite">Read/Write timeout</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Error.UnableToConnect">Unable to connect: {0}</sys:String>
 
     <!-- Tools.Test -->
 
@@ -3507,12 +3110,10 @@
     <sys:String x:Key="Tools.Test.Dependency.Later">Later</sys:String>
     <sys:String x:Key="Tools.Test.Dependency.MissingMessage">Required dependency "{0}" is missing.&#xA;&#xA;Click OK to open Microsoft Store.</sys:String>
     <sys:String x:Key="Tools.Test.Dependency.Package.D3DMappingLayers">OpenGL compatibility pack</sys:String>
-    <sys:String x:Key="Tools.Test.Dependency.Package.WebpImageExtension">WebP component</sys:String>
     <sys:String x:Key="Tools.Test.Dependency.Title">Dependency check</sys:String>
     <sys:String x:Key="Tools.Test.Error.OperationFailed">A test utility operation failed. See the details below.</sys:String>
     <sys:String x:Key="Tools.Test.LaunchCount.Message">PCL CE has launched games for you {0} times.</sys:String>
     <sys:String x:Key="Tools.Test.LaunchCount.Title">View launch count</sys:String>
-    <sys:String x:Key="Tools.Test.ServerQuery.Title">Check server</sys:String>
     <sys:String x:Key="Tools.Test.Title">Utilities</sys:String>
 
     <!-- Tools.Test.Achievement -->
@@ -3610,39 +3211,10 @@
 
     <!-- Update -->
 
-    <sys:String x:Key="Update.Action">Update</sys:String>
-    <sys:String x:Key="Update.Available">A new launcher version is available ({0} -&gt; {1})&#xA;Update now?</sys:String>
-    <sys:String x:Key="Update.Check.Failed">Unable to get latest version information. Please check your network connection.</sys:String>
-    <sys:String x:Key="Update.CommunityNotice.Body">You are using PCL CE from PCL-Community. Please DO NOT report issues to the original repository!&#xA;PCL-Community and its members are not affiliated with LTCat (龙腾猫跃), and do not guarantee your usage.&#xA;&#xA;If you downloaded PCL CE by mistake, we recommend using the original PCL instead.&#xA;If you downloaded PCL CE by mistake, we recommend using the original PCL instead.&#xA;If you downloaded PCL CE by mistake, we recommend using the original PCL instead.&#xA;&#xA;Differences from the original version:&#xA;- Themes: only some fixed blue themes; no plans to add new themes.&#xA;- Toolbox: some content from the original version is missing (Echo Cave, Don't Click).&#xA;&#xA;This message will be shown once after a launcher update.</sys:String>
-    <sys:String x:Key="Update.CommunityNotice.Confirm">I understand</sys:String>
-    <sys:String x:Key="Update.CommunityNotice.Title">PCL CE notice</sys:String>
-    <sys:String x:Key="Update.Error.FetchFailed">Failed to get launcher update. Please check your network connection.</sys:String>
-    <sys:String x:Key="Update.Error.FileNotFound">Update file not found</sys:String>
-    <sys:String x:Key="Update.Error.OperationFailed">An update operation failed. See the details below.</sys:String>
-    <sys:String x:Key="Update.Error.Sha256Mismatch">Update file SHA256 mismatch. Expected: {0}, actual: {1}</sys:String>
-    <sys:String x:Key="Update.Error.UnableToGetUpdate">Unable to get update information</sys:String>
-    <sys:String x:Key="Update.Error.UpdateBlocked">Update failed</sys:String>
-    <sys:String x:Key="Update.Error.UpdateBlockedMessage">PCL CE cannot update because it was blocked by Windows Security or does not have sufficient permissions.&#xA;Please add the PCL CE folder to the exclusion list, or manually replace the current file with {0}PCL\Plain Craft Launcher Community Edition.exe!</sys:String>
-    <sys:String x:Key="Update.Service.PclCe">PCL CE service</sys:String>
-    <sys:String x:Key="Update.Title">Launcher update</sys:String>
-    <sys:String x:Key="Update.ManualDownloadRequired">In-app update installation is not available on this platform. Please download it manually from the release page.</sys:String>
+    <sys:String x:Key="Announcement.Service">PCL CE service</sys:String>
 
     <!-- Update.Task -->
 
-    <sys:String x:Key="Update.Task.ApplyFile">Apply file</sys:String>
-    <sys:String x:Key="Update.Task.Check">Verify update</sys:String>
-    <sys:String x:Key="Update.Task.DownloadFile">Download file</sys:String>
-    <sys:String x:Key="Update.Task.DownloadLatestStable">Download latest stable</sys:String>
-    <sys:String x:Key="Update.Task.DownloadUpdateFile">Download update file</sys:String>
-    <sys:String x:Key="Update.Task.GetAnnouncementFailed">Failed to get announcement information</sys:String>
-    <sys:String x:Key="Update.Task.GetDownloadInfo">Get download information</sys:String>
-    <sys:String x:Key="Update.Task.GetVersionInfo">Get version information</sys:String>
-    <sys:String x:Key="Update.Task.GetVersionInfoFailed">Failed to get version information</sys:String>
-    <sys:String x:Key="Update.Task.Install">Install update</sys:String>
-    <sys:String x:Key="Update.Task.Prepare">Prepare update</sys:String>
-    <sys:String x:Key="Update.Task.RefreshSettings">Refresh settings UI</sys:String>
-    <sys:String x:Key="Update.Task.RestartInstall">Restart install</sys:String>
-    <sys:String x:Key="Update.Task.ShowButton">Show button</sys:String>
 
     <!-- Watcher -->
 
@@ -3702,7 +3274,6 @@
     <sys:String x:Key="PageLaunch.Login.ProfileEdit.Unavailable">This account does not support profile name editing</sys:String>
     <sys:String x:Key="PageLaunch.Login.SkinUpload.Unavailable">This account does not support skin changes</sys:String>
     <sys:String x:Key="Select.Instance.Delete.RecycleBinUnavailable">Recycle bin is unavailable; files will be permanently deleted</sys:String>
-    <sys:String x:Key="Tools.GameLink.Unavailable.NatTest">NAT test is unavailable</sys:String>
     <sys:String x:Key="Setup.Ui.Error.BackgroundVideoUnsupported">Failed to refresh the background. The video may not be encoded as H.264 (AVC). Re-encode it as H.264 (AVC) and try again.</sys:String>
     <sys:String x:Key="Setup.Ui.Background.ImageLoadFailed">Failed to load the image, trying to play the file as a video: {0}</sys:String>
     <sys:String x:Key="Setup.Ui.Background.PauseVideo">Pause video backgrounds while an instance is running</sys:String>

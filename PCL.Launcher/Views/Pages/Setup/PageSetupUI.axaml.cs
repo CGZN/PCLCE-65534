@@ -488,7 +488,7 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
                 ToolTip.TipProperty,
                 musicAvailable
                     ? "Setup.Ui.Music.Refresh.ToolTip"
-                    : "Tools.GameLink.Finish.Unavailable");
+                    : "Setup.Ui.Music.Refresh.Unavailable");
             ToolTip.SetShowOnDisabled(BtnMusicRefresh, true);
         }
         catch (Exception ex)
@@ -678,19 +678,12 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
                 new HideCheckDefinition(
                     "UiHiddenSetupGameManage",
                     "Setup.Ui.FeatureHide.Item.GameManage"),
-                new HideCheckDefinition(
-                    "UiHiddenSetupGameLink",
-                    "Setup.Ui.FeatureHide.Item.GameLink"),
                 new HideCheckDefinition("UiHiddenSetupUi", "Setup.Ui.FeatureHide.Item.Ui"),
                 new HideCheckDefinition(
                     "UiHiddenSetupLauncherLanguage",
                     "Setup.Ui.FeatureHide.Item.Language"),
                 new HideCheckDefinition("UiHiddenLauncherMisc", "Setup.Ui.FeatureHide.Item.Misc"),
-                new HideCheckDefinition("UiHiddenSetupUpdate", "Setup.Ui.FeatureHide.Item.Update"),
                 new HideCheckDefinition("UiHiddenSetupAbout", "Setup.Ui.FeatureHide.Item.About"),
-                new HideCheckDefinition(
-                    "UiHiddenSetupFeedback",
-                    "Setup.Ui.FeatureHide.Item.Feedback"),
                 new HideCheckDefinition("UiHiddenSetupLog", "Setup.Ui.FeatureHide.Item.Log")
             ]);
 
@@ -698,7 +691,6 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
             "Setup.Ui.FeatureHide.SubTools",
             false,
             [
-                new HideCheckDefinition("UiHiddenToolsGameLink", "Setup.Ui.FeatureHide.Item.Lobby"),
                 new HideCheckDefinition("UiHiddenToolsTest", "Setup.Ui.FeatureHide.Item.Toolbox")
             ]);
 
@@ -723,8 +715,7 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
                     "Setup.Ui.FeatureHide.Item.Shader"),
                 new HideCheckDefinition(
                     "UiHiddenVersionSchematic",
-                    "Setup.Ui.FeatureHide.Item.Schematic"),
-                new HideCheckDefinition("UiHiddenVersionServer", "Setup.Ui.FeatureHide.Item.Server")
+                    "Setup.Ui.FeatureHide.Item.Schematic")
             ]);
 
         AddHideGroup(

@@ -489,9 +489,9 @@ public partial class PageDownloadCompDetail : MyPageRight
             var desc = Comp.GetCompTypeName(file.Type);
             var subFolder = GetSubFolder(file.Type);
             var isModpack = file.Type == Comp.CompType.ModPack;
-            var defaultFolder = isModpack
-                ? null
-                : GetDefaultSaveFolder(file, project, subFolder);
+            string? defaultFolder = null;
+            if (!isModpack)
+                defaultFolder = await GetDefaultSaveFolderAsync(file, project, subFolder);
             var target = await SystemDialogs.SelectSaveFileAsync(
                 Lang.Text("Download.Comp.Detail.SelectSaveLocation"),
                 Comp.CompFileNameGet(project, file),
@@ -573,7 +573,7 @@ public partial class PageDownloadCompDetail : MyPageRight
         };
     }
 
-    private static McInstance? FindApplicableInstance(
+    private static async Task<McInstance?> FindApplicableInstanceAsync(
         Comp.CompFile file,
         Comp.CompProject project)
     {
@@ -587,13 +587,13 @@ public partial class PageDownloadCompDetail : MyPageRight
         {
             HintService.Show(
                 Hints.Info(Lang.Text("Download.Comp.Detail.FindingApplicableInstance")));
-            Loading.LoaderFolderRun(
+            // 不能用同步等待：本方法运行在 UI 线程，阻塞等待会与加载器的 UI 回调互相死锁
+            await Loading.LoaderFolderRunAsync(
                 InstanceList.mcInstanceListLoader,
                 GameFolders.mcFolderSelected,
                 Loading.LoaderFolderRunType.ForceRun,
                 1,
-                $"versions{Path.DirectorySeparatorChar}",
-                true);
+                $"versions{Path.DirectorySeparatorChar}");
         }
 
         return InstanceList
@@ -603,7 +603,7 @@ public partial class PageDownloadCompDetail : MyPageRight
     }
 
     /// <summary>获取另存为的默认目录：上次目录 → 当前实例 → 其他适合的实例 → 当前 MC 文件夹。</summary>
-    private static string? GetDefaultSaveFolder(
+    private static async Task<string?> GetDefaultSaveFolderAsync(
         Comp.CompFile file,
         Comp.CompProject project,
         string subFolder)
@@ -629,13 +629,13 @@ public partial class PageDownloadCompDetail : MyPageRight
         {
             HintService.Show(
                 Hints.Info(Lang.Text("Download.Comp.Detail.FindingApplicableInstance")));
-            Loading.LoaderFolderRun(
+            // 不能用同步等待：本方法运行在 UI 线程，阻塞等待会与加载器的 UI 回调互相死锁
+            await Loading.LoaderFolderRunAsync(
                 InstanceList.mcInstanceListLoader,
                 GameFolders.mcFolderSelected,
                 Loading.LoaderFolderRunType.ForceRun,
                 1,
-                $"versions{Path.DirectorySeparatorChar}",
-                true);
+                $"versions{Path.DirectorySeparatorChar}");
         }
 
         var suitableFolders = InstanceList
@@ -1001,7 +1001,7 @@ public partial class PageDownloadCompDetail : MyPageRight
     {
         if (ViewModel.Project is not { } project)
             return;
-        var instance = FindApplicableInstance(file, project);
+        var instance = await FindApplicableInstanceAsync(file, project);
         if (instance is null)
         {
             HintService.Show(
@@ -1079,8 +1079,6 @@ public partial class PageDownloadCompDetail : MyPageRight
 
     private async Task InstallModpackAsync(Comp.CompFile file)
     {
-        if (!RestrictedFeatures.Check("online-modpack-install"))
-            return;
         if (ViewModel.Project is not { } project) return;
         var folder = GameFolders.mcFolderSelected;
         if (string.IsNullOrEmpty(folder))

@@ -39,10 +39,6 @@ public partial class PageInstanceSetupViewModel : ViewModelBase
 
     [ObservableProperty] public partial double CustomInitialMemorySize { get; set; }
 
-    [ObservableProperty] public partial string ServerEnterText { get; set; } = string.Empty;
-
-    [ObservableProperty] public partial int LoginRequirement { get; set; }
-
     [ObservableProperty] public partial string AuthServerAddress { get; set; } = string.Empty;
 
     [ObservableProperty] public partial string AuthRegisterAddress { get; set; } = string.Empty;
@@ -106,18 +102,6 @@ public partial class PageInstanceSetupViewModel : ViewModelBase
 
     [ObservableProperty] public partial bool RamHighWarningVisible { get; set; }
 
-    [ObservableProperty] public partial bool AuthVisible { get; set; }
-
-    [ObservableProperty] public partial bool AuthEditable { get; set; } = true;
-
-    [ObservableProperty] public partial bool AuthLockVisible { get; set; }
-
-    [ObservableProperty] public partial bool AuthLockEnabled { get; set; } = true;
-
-    [ObservableProperty] public partial bool NewProfileVisible { get; set; } = true;
-
-    [ObservableProperty] public partial bool LoginLockVisible { get; set; }
-
     [ObservableProperty] public partial bool SslWarningVisible { get; set; }
 
     [ObservableProperty] public partial bool HttpWarningVisible { get; set; }
@@ -178,12 +162,10 @@ public partial class PageInstanceSetupViewModel : ViewModelBase
                 CustomMemorySize);
             RefreshRam();
 
-            ServerEnterText = Config.Instance.ServerToEnter[path];
-            LoginRequirement = Math.Clamp(Config.InstanceAuth.LoginRequirementSolution[path], 0, 3);
             AuthServerAddress = Config.InstanceAuth.AuthServerAddress[path];
             AuthDisplayName = Config.InstanceAuth.AuthServerDisplayName[path];
             AuthRegisterAddress = Config.InstanceAuth.AuthRegisterAddress[path];
-            RefreshServerLogin(LoginRequirement);
+            RefreshAuthServerWarnings();
 
             RendererIndex = Math.Clamp(Config.Instance.Renderer[path], 0, 4);
             ClasspathHead = Config.Instance.ClasspathHead[path];
@@ -264,33 +246,13 @@ public partial class PageInstanceSetupViewModel : ViewModelBase
         RefreshRam();
     }
 
-    public void SetServerEnter(string text)
-    {
-        if (Instance is null)
-            return;
-        ServerEnterText = text;
-        Config.Instance.ServerToEnter[Instance.PathInstance] = text;
-    }
-
-    public bool SetLoginRequirement(int index)
-    {
-        if (Instance is null || index < 0)
-            return false;
-        LoginRequirement = index;
-        RefreshServerLogin(index);
-        if (index is 2 or 3 && string.IsNullOrWhiteSpace(AuthServerAddress))
-            return false;
-        Config.InstanceAuth.LoginRequirementSolution[Instance.PathInstance] = index;
-        return true;
-    }
-
     public void SetAuthServer(string address)
     {
         if (Instance is null)
             return;
         AuthServerAddress = address;
         Config.InstanceAuth.AuthServerAddress[Instance.PathInstance] = address;
-        RefreshServerLogin(LoginRequirement);
+        RefreshAuthServerWarnings();
     }
 
     public bool NormalizeAuthServer()
@@ -458,22 +420,10 @@ public partial class PageInstanceSetupViewModel : ViewModelBase
         RunWaitVisible = !string.IsNullOrEmpty(PreLaunchCommand);
     }
 
-    public void RefreshServerLogin(int type)
+    /// <summary>刷新第三方验证服务器地址的安全提示（HTTPS 为正常，HTTP 为不安全）。</summary>
+    public void RefreshAuthServerWarnings()
     {
-        var visible = type is 2 or 3;
-        var editable = Instance is null || !Config.InstanceAuth.AuthLocked[Instance.PathInstance];
-        AuthVisible = visible;
-        AuthEditable = editable;
-        NewProfileVisible = visible && CanCreateOtherProfile();
-        AuthLockVisible = type is not (0 or 1);
-        AuthLockEnabled = editable;
-        LoginLockVisible = !editable;
-        if (!visible)
-        {
-            SslWarningVisible = false;
-            HttpWarningVisible = false;
-        }
-        else if (AuthServerAddress.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+        if (AuthServerAddress.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
         {
             SslWarningVisible = true;
             HttpWarningVisible = false;
@@ -555,8 +505,7 @@ public partial class PageInstanceSetupViewModel : ViewModelBase
             return;
         try
         {
-            if (!Config.InstanceAuth.AuthLocked[Instance.PathInstance])
-                Config.InstanceAuth.Reset(Instance.PathInstance);
+            Config.InstanceAuth.Reset(Instance.PathInstance);
             Config.Instance.Reset(Instance.PathInstance);
             HintService.Show(Hints.Success(Lang.Text("Instance.Setup.Initialize.Success")));
         }
@@ -625,37 +574,6 @@ public partial class PageInstanceSetupViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    public async Task LockAuthAsync()
-    {
-        if (Instance is null)
-            return;
-        AuthLockEnabled = false;
-        try
-        {
-            var dialog = await DialogService.Instance.ShowAsync(
-                new TextDialogRequest
-                {
-                    Title = Lang.Text("Instance.Setup.Server.LockLoginMethod.Title"),
-                    Content = Lang.Text("Instance.Setup.Server.LockLoginMethod.Message"),
-                    Buttons = DialogButtons.OkCancel,
-                    IsWarn = true
-                });
-            if (!dialog.IsConfirmed)
-                return;
-            Config.InstanceAuth.AuthLocked[Instance.PathInstance] = true;
-            ReloadRequested?.Invoke();
-        }
-        catch (Exception ex)
-        {
-            ReportError("Instance.Setup.Error.OperationFailed", ex);
-        }
-        finally
-        {
-            AuthLockEnabled = true;
-        }
-    }
-
-    [RelayCommand]
     private static void OpenGlobalSettings()
     {
         PageRouter.Navigate(PageIds.Setup);
@@ -664,8 +582,6 @@ public partial class PageInstanceSetupViewModel : ViewModelBase
     [RelayCommand]
     public void CreateServerProfile()
     {
-        if (!CanCreateOtherProfile())
-            return;
         PageLoginAuth.PendingAuthServer = AuthServerAddress;
         PageRouter.Navigate(PageIds.Launch);
         LauncherCommon.RunInNewThread(
@@ -681,22 +597,10 @@ public partial class PageInstanceSetupViewModel : ViewModelBase
             ThreadPriority.BelowNormal);
     }
 
+    /// <summary>是否允许创建正版以外的档案（离线 / 第三方验证）。不受是否已登录正版账号限制。</summary>
     public static bool CanCreateOtherProfile()
     {
-#if DEBUG || DEBUGCI
         return true;
-#else
-        try
-        {
-            return ProfileService.HasMicrosoftProfile
-                   || (Lang.IsFeaturesUnrestricted && ProfileService.Profiles.Count > 0)
-                   || !NetworkHelper.IsNetworkAvailable();
-        }
-        catch
-        {
-            return false;
-        }
-#endif
     }
 
     public async Task<bool> ApplyRendererAsync(int index)

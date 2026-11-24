@@ -21,7 +21,7 @@ public static class UiServiceRegistration
         typeof(ILoadingUi),
         typeof(IUserInteraction),
         typeof(IDownloadUserInteraction),
-        typeof(IUpdateUi),
+        typeof(IAnnouncementUi),
         typeof(IAnnouncementActionHandler),
         typeof(IWatcherUi),
         typeof(IMediaService),
@@ -33,7 +33,6 @@ public static class UiServiceRegistration
         typeof(ILaunchUi),
         typeof(IProfileUi),
         typeof(ILogFilter),
-        typeof(IRestrictedFeatures),
         typeof(IModpackUi),
         typeof(IEventUi)
     ];
@@ -53,7 +52,7 @@ public static class UiServiceRegistration
         services.AddSingleton<ILoadingUi, LoadingUiBridge>();
         services.AddSingleton<IUserInteraction, UserInteractionBridge>();
         services.AddSingleton<IDownloadUserInteraction, DownloadInteractionBridge>();
-        services.AddSingleton<IUpdateUi, UpdateUiBridge>();
+        services.AddSingleton<IAnnouncementUi, AnnouncementUiBridge>();
         services.AddSingleton<IAnnouncementActionHandler, AnnouncementActionsBridge>();
         services.AddSingleton<IWatcherUi, WatcherUiBridge>();
         services.AddSingleton<MediaServiceBridge>();
@@ -67,7 +66,6 @@ public static class UiServiceRegistration
         services.AddSingleton<ILaunchUi, LaunchUiBridge>();
         services.AddSingleton<IProfileUi, ProfileUiBridge>();
         services.AddSingleton<ILogFilter, LogFilterBridge>();
-        services.AddSingleton<IRestrictedFeatures, RestrictedFeaturesBridge>();
         services.AddSingleton<IModpackUi, ModpackUiBridge>();
         services.AddSingleton<IEventUi, EventUiBridge>();
 

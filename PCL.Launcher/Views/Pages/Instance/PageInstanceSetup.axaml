@@ -259,11 +259,6 @@
                        Margin="0,0,0,15"
                        Title="{loc:Loc Instance.Setup.Server.Title}">
                 <StackPanel Margin="25,42,25,18">
-                    <ui:MyHint x:Name="HintServerLoginLock"
-                               Margin="0,0,0,13"
-                               Theme="Red"
-                               IsVisible="False"
-                               Text="{loc:Loc Instance.Setup.Server.LoginLockHint}" />
                     <ui:MyHint x:Name="LabServerAuthServerSecurityVerify"
                                Margin="0,0,0,13"
                                Theme="Blue"
@@ -275,83 +270,50 @@
                                IsVisible="False"
                                Text="{loc:Loc Instance.Setup.Server.HttpWarning}" />
 
-                    <Grid RowDefinitions="28,Auto,Auto,Auto,9,28,3">
+                    <Grid RowDefinitions="28,Auto,Auto">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto"
                                               SharedSizeGroup="Name" />
                             <ColumnDefinition Width="1*" />
                         </Grid.ColumnDefinitions>
 
-                        <TextBlock Grid.Row="0"
+                        <TextBlock x:Name="LabServerAuthServer"
+                                   Grid.Row="0"
                                    Margin="0,0,25,0"
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Left"
-                                   Text="{loc:Loc Instance.Setup.Server.RestrictLogin}" />
-                        <ui:MyComboBox x:Name="ComboServerLoginRequire"
-                                       Grid.Row="0"
-                                       Grid.Column="1"
-                                       HorizontalAlignment="Stretch">
-                            <ui:MyComboBoxItem Content="{loc:Loc Instance.Setup.Server.LoginMethod.Unlimited}"
-                                               IsSelected="True" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Instance.Setup.Server.LoginMethod.MicrosoftOnly}" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Instance.Setup.Server.LoginMethod.AuthOnly}" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Instance.Setup.Server.LoginMethod.MicrosoftOrAuth}" />
-                        </ui:MyComboBox>
-
-                        <TextBlock x:Name="LabServerAuthServer"
-                                   Grid.Row="1"
-                                   Margin="0,8,25,0"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Left"
-                                   IsVisible="False"
                                    Text="{loc:Loc Instance.Setup.Server.AuthServer}" />
                         <ui:MyTextBox x:Name="TextServerAuthServer"
-                                      Grid.Row="1"
+                                      Grid.Row="0"
                                       Grid.Column="1"
-                                      Margin="0,8,0,0"
-                                      IsVisible="False"
                                       ShowValidateResult="False"
                                       HintText="{loc:Loc Instance.Setup.Server.AuthServer.Hint}" />
 
                         <TextBlock x:Name="LabServerAuthRegister"
-                                   Grid.Row="2"
+                                   Grid.Row="1"
                                    Margin="0,8,25,0"
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Left"
-                                   IsVisible="False"
                                    Text="{loc:Loc Instance.Setup.Server.Register}" />
                         <ui:MyTextBox x:Name="TextServerAuthRegister"
-                                      Grid.Row="2"
+                                      Grid.Row="1"
                                       Grid.Column="1"
                                       Margin="0,8,0,0"
-                                      IsVisible="False"
                                       ShowValidateResult="False"
                                       HintText="{loc:Loc Instance.Setup.Server.Register.Hint}" />
 
                         <TextBlock x:Name="LabServerAuthName"
-                                   Grid.Row="3"
+                                   Grid.Row="2"
                                    Margin="0,8,25,0"
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Left"
-                                   IsVisible="False"
                                    Text="{loc:Loc Instance.Setup.Server.Name}" />
                         <ui:MyTextBox x:Name="TextServerAuthName"
-                                      Grid.Row="3"
+                                      Grid.Row="2"
                                       Grid.Column="1"
                                       Margin="0,8,0,0"
-                                      IsVisible="False"
                                       ShowValidateResult="False"
                                       HintText="{loc:Loc Instance.Setup.Server.Name.Hint}" />
-
-                        <TextBlock Grid.Row="5"
-                                   Margin="0,0,25,0"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Left"
-                                   Text="{loc:Loc Instance.Setup.Server.AutoJoin}" />
-                        <ui:MyTextBox x:Name="TextServerEnter"
-                                      Grid.Row="5"
-                                      Grid.Column="1"
-                                      ToolTip.Tip="{loc:Loc Instance.Setup.Server.AutoJoin.ToolTip}" />
                     </Grid>
 
                     <ui:MyButton x:Name="BtnServerAuthLittle"
@@ -359,22 +321,13 @@
                                  MinWidth="150"
                                  Margin="0,12,0,0"
                                  HorizontalAlignment="Left"
-                                 IsVisible="False"
                                  ColorType="Highlight"
                                  Text="{loc:Loc Instance.Setup.Server.SetLittleSkin}" />
-                    <ui:MyButton x:Name="BtnServerAuthLock"
+                    <ui:MyButton x:Name="BtnServerNewProfile"
                                  Height="35"
                                  MinWidth="150"
                                  Margin="180,-35,0,0"
                                  HorizontalAlignment="Left"
-                                 IsVisible="False"
-                                 Text="{loc:Loc Instance.Setup.Server.LockLoginMethod}" />
-                    <ui:MyButton x:Name="BtnServerNewProfile"
-                                 Height="35"
-                                 MinWidth="150"
-                                 Margin="360,-35,0,0"
-                                 HorizontalAlignment="Left"
-                                 IsVisible="False"
                                  Text="{loc:Loc Instance.Setup.Server.CreateProfile}" />
                 </StackPanel>
             </ui:MyCard>

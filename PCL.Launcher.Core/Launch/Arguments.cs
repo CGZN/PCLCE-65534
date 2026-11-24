@@ -347,9 +347,7 @@ public static partial class GameLaunch
         if (worldName is not null)
             finalArguments += $" --quickPlaySingleplayer \"{worldName}\"";
 
-        var server = string.IsNullOrEmpty(options.ServerIp)
-            ? Config.Instance.ServerToEnter[mc.PathInstance]
-            : options.ServerIp;
+        var server = options.ServerIp;
         if (string.IsNullOrWhiteSpace(worldName) && !string.IsNullOrWhiteSpace(server))
         {
             if (mc.releaseTime > new DateTime(2023, 4, 4))

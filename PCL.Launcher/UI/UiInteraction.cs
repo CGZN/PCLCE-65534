@@ -371,8 +371,8 @@ public sealed class UserInteractionBridge : IUserInteraction
     }
 }
 
-/// <summary>更新流程的通知桥接：更新页导航、重启按钮、下载按钮与设置页按钮都接到真实界面。</summary>
-public sealed class UpdateUiBridge : IUpdateUi
+/// <summary>公告弹窗桥接：把公告业务的消息框请求接到真实界面。</summary>
+public sealed class AnnouncementUiBridge : IAnnouncementUi
 {
     public int ShowMessageBox(
         string caption,
@@ -395,53 +395,6 @@ public sealed class UpdateUiBridge : IUpdateUi
             button1Action,
             button2Action,
             button3Action);
-    }
-
-    public void ShowHint(string text, NotificationType type = NotificationType.Info)
-    {
-        UiInteraction.Hint(text, type);
-    }
-
-    public void NavigateSetupUpdate()
-    {
-        PageRouter.Navigate(PageIds.Setup, SubPageIds.SetupUpdate);
-    }
-
-    public void ShowUpdateRestartButton(string tooltipKey, params object?[] args)
-    {
-        UiInteraction.TryShellAction(
-            nameof(ShowUpdateRestartButton),
-            "SHELL",
-            shell => shell.ShowUpdateRestartButton(tooltipKey, args));
-    }
-
-    public void RefreshDownloadButton()
-    {
-        UiInteraction.RefreshDownloadButton(nameof(RefreshDownloadButton));
-    }
-
-    public void UpdateSetupButton(string textKey, bool enabled, params object?[] args)
-    {
-        var page = PageSetupUpdate.Current
-            ?? PageRouter.CurrentPage as PageSetupUpdate;
-        if (page is null)
-        {
-            UiInteraction.WarnMissing(nameof(UpdateSetupButton), "SETUP");
-            return;
-        }
-
-        UiInteraction.RunOnUi(() => page.SetUpdateButton(textKey, enabled, args));
-    }
-
-    public void ExitApplication(bool restart)
-    {
-        if (restart)
-        {
-            UiInteraction.Restart();
-            return;
-        }
-
-        UiInteraction.Shutdown();
     }
 }
 
@@ -748,11 +701,6 @@ public sealed class WatcherUiBridge : IWatcherUi
         window.Show();
         window.WindowState = WindowState.Normal;
         window.Activate();
-    }
-
-    public void ShowFeedback()
-    {
-        PageRouter.Navigate(PageIds.Setup, SubPageIds.SetupFeedback);
     }
 
     public void ShowHint(string text, NotificationType type = NotificationType.Info)

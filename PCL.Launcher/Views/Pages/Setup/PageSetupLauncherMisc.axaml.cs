@@ -80,8 +80,6 @@ public partial class PageSetupLauncherMisc : MyPageRight, ISetupResetPage
             HintService.Show(
                 Hints.Info(Lang.Text("Setup.Misc.HardwareAcceleration.RestartNotice")));
         });
-        CheckSystemTelemetry.Change += (_, _) =>
-            WriteIfReady(() => Config.System.Telemetry = CheckSystemTelemetry.Checked == true);
         CheckNetDohEnable.Change += (_, _) =>
             WriteIfReady(() => Config.Network.EnableDoH = CheckNetDohEnable.Checked == true);
         CheckDebugSkipCopy.Change += (_, _) =>
@@ -93,6 +91,9 @@ public partial class PageSetupLauncherMisc : MyPageRight, ISetupResetPage
         });
         CheckDebugDelay.Change += (_, _) =>
             WriteIfReady(() => Config.Debug.AddRandomDelay = CheckDebugDelay.Checked == true);
+        CheckDebugSkipClientDownload.Change += (_, _) =>
+            WriteIfReady(() =>
+                Config.Debug.SkipClientDownload = CheckDebugSkipClientDownload.Checked == true);
 
         RadioHttpProxyType0.Check += (_, _) => WriteProxyType(0);
         RadioHttpProxyType1.Check += (_, _) => WriteProxyType(1);
@@ -153,8 +154,6 @@ public partial class PageSetupLauncherMisc : MyPageRight, ISetupResetPage
             SliderMaxLog.Value = Config.System.MaxGameLog;
             CheckSystemDisableHardwareAcceleration.Checked =
                 Config.System.DisableHardwareAcceleration;
-            CheckSystemTelemetry.Checked =
-                !ViewModel.IsBuildUntrusted && Config.System.Telemetry;
 
             CheckNetDohEnable.Checked = Config.Network.EnableDoH;
             var proxyType = Math.Clamp(Config.Network.HttpProxy.Type, 0, 2);
@@ -173,31 +172,13 @@ public partial class PageSetupLauncherMisc : MyPageRight, ISetupResetPage
             CheckDebugSkipCopy.Checked = Config.Debug.DontCopy;
             CheckDebugMode.Checked = Config.Debug.Enabled;
             CheckDebugDelay.Checked = Config.Debug.AddRandomDelay;
+            CheckDebugSkipClientDownload.Checked = Config.Debug.SkipClientDownload;
         }
         finally
         {
             _reloading = false;
         }
 
-        RefreshTelemetryToolTip();
-    }
-
-    private void RefreshTelemetryToolTip()
-    {
-        if (ViewModel.IsBuildUntrusted)
-        {
-            CheckSystemTelemetry.SetLocalizedValue(
-                ToolTip.TipProperty,
-                "Setup.Misc.System.Telemetry.Unavailable");
-            ToolTip.SetShowOnDisabled(CheckSystemTelemetry, true);
-        }
-        else
-        {
-            CheckSystemTelemetry.SetLocalizedValue(
-                ToolTip.TipProperty,
-                "Setup.Misc.System.Telemetry.ToolTip");
-            ToolTip.SetShowOnDisabled(CheckSystemTelemetry, false);
-        }
     }
 
     private void WriteIfReady(Action action)

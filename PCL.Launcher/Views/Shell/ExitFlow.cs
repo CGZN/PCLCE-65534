@@ -45,16 +45,6 @@ public sealed class ExitFlow
 
             IsExiting = true;
 
-            if (UpdateManager.isUpdateWaitingRestart)
-                try
-                {
-                    UpdateManager.UpdateRestart(false, false);
-                }
-                catch (Exception ex)
-                {
-                    LogWrapper.Error(ex, "UI", "退出时启动更新程序失败");
-                }
-
             LogWrapper.Info("UI", "收到关闭指令");
             PlayExitAnimation();
         }

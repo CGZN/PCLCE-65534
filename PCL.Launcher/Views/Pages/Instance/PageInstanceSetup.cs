@@ -14,7 +14,6 @@ namespace PCL.Views.Pages.Instance;
 public partial class PageInstanceSetup : MyPageRight
 {
     private readonly DispatcherTimer _ramTimer;
-    private MyButton _btnAuthLock = null!;
     private MyButton _btnLittleSkin = null!;
     private MyButton _btnNewProfile = null!;
     private MyCheckBox _checkDebugLog4J = null!;
@@ -29,11 +28,9 @@ public partial class PageInstanceSetup : MyPageRight
     private MyCheckBox _checkUseProxy = null!;
     private MyComboBox _comboIndie = null!;
     private MyComboBox _comboJava = null!;
-    private MyComboBox _comboLoginRequire = null!;
     private MyComboBox _comboRenderer = null!;
     private MyComboBox _comboTitle = null!;
     private MyHint _hintHttp = null!;
-    private MyHint _hintLoginLock = null!;
     private MyHint _hintRam32 = null!;
     private MyHint _hintRamHigh = null!;
     private MyHint _hintSsl = null!;
@@ -55,7 +52,6 @@ public partial class PageInstanceSetup : MyPageRight
     private MyTextBox _textInfo = null!;
     private MyTextBox _textJvm = null!;
     private MyTextBox _textPreLaunch = null!;
-    private MyTextBox _textServerEnter = null!;
 
     public PageInstanceSetup()
     {
@@ -106,7 +102,6 @@ public partial class PageInstanceSetup : MyPageRight
 
     private void BindControls()
     {
-        _btnAuthLock = BtnServerAuthLock;
         _btnLittleSkin = BtnServerAuthLittle;
         _btnNewProfile = BtnServerNewProfile;
         _checkDebugLog4J = CheckUseDebugLog4j2Config;
@@ -121,11 +116,9 @@ public partial class PageInstanceSetup : MyPageRight
         _checkUseProxy = CheckAdvanceUseProxyV2;
         _comboIndie = ComboArgumentIndieV2;
         _comboJava = ComboArgumentJava;
-        _comboLoginRequire = ComboServerLoginRequire;
         _comboRenderer = ComboAdvanceRenderer;
         _comboTitle = ComboArgumentTitle;
         _hintHttp = LabServerAuthServerSecurity;
-        _hintLoginLock = HintServerLoginLock;
         _hintRam32 = LabRamWarn;
         _hintRamHigh = HintRamTooHigh;
         _hintSsl = LabServerAuthServerSecurityVerify;
@@ -145,7 +138,6 @@ public partial class PageInstanceSetup : MyPageRight
         _textInfo = TextArgumentInfo;
         _textJvm = TextAdvanceJvm;
         _textPreLaunch = TextAdvanceRun;
-        _textServerEnter = TextServerEnter;
     }
 
     private void WireEvents()
@@ -190,7 +182,6 @@ public partial class PageInstanceSetup : MyPageRight
             if (user && !_syncing) SaveMemoryValues();
         };
 
-        _comboLoginRequire.SelectionChanged += (_, _) => OnLoginRequireChanged();
         _textAuthServer.ValidateRules.Add(new HttpValidator());
         _textAuthServer.LostFocus += (_, _) => NormalizeAuthServer();
         _textAuthRegister.ValidateRules.Add(
@@ -208,23 +199,7 @@ public partial class PageInstanceSetup : MyPageRight
             if (_syncing) return;
             ViewModel.SetAuthDisplayName(_textAuthName.Text ?? string.Empty);
         };
-        _textServerEnter.ValidateRules.Add(
-            new BlacklistValidator(["\"", "“", "”", "http://", "https://"]));
-        _textServerEnter.TextChanged += (_, _) =>
-        {
-            if (_syncing) return;
-            var text = (_textServerEnter.Text ?? string.Empty).Replace('：', ':');
-            if (text != _textServerEnter.Text)
-            {
-                _syncing = true;
-                _textServerEnter.Text = text;
-                _syncing = false;
-            }
-
-            ViewModel.SetServerEnter(text);
-        };
         _btnLittleSkin.Click += (_, _) => _ = ApplyLittleSkinAsync();
-        _btnAuthLock.Click += (_, _) => _ = LockAuthAsync();
         _btnNewProfile.Click += (_, _) => CreateServerProfile();
 
         _comboRenderer.SelectionChanged += (_, _) => _ = OnRendererChangedAsync();
@@ -317,8 +292,6 @@ public partial class PageInstanceSetup : MyPageRight
         _sliderRamInitial.Value = (int)Math.Round(ViewModel.CustomInitialMemorySize);
         ApplyRamState();
 
-        _textServerEnter.Text = ViewModel.ServerEnterText;
-        _comboLoginRequire.SelectedIndex = ViewModel.LoginRequirement;
         _textAuthServer.Text = ViewModel.AuthServerAddress;
         _textAuthName.Text = ViewModel.AuthDisplayName;
         _textAuthRegister.Text = ViewModel.AuthRegisterAddress;
@@ -385,22 +358,6 @@ public partial class PageInstanceSetup : MyPageRight
 
     private void ApplyServerLoginState()
     {
-        _labAuthServer.IsVisible = ViewModel.AuthVisible;
-        _textAuthServer.IsVisible = ViewModel.AuthVisible;
-        _labAuthRegister.IsVisible = ViewModel.AuthVisible;
-        _textAuthRegister.IsVisible = ViewModel.AuthVisible;
-        _labAuthName.IsVisible = ViewModel.AuthVisible;
-        _textAuthName.IsVisible = ViewModel.AuthVisible;
-        _btnLittleSkin.IsVisible = ViewModel.AuthVisible;
-        _textAuthServer.IsEnabled = ViewModel.AuthEditable;
-        _textAuthRegister.IsEnabled = ViewModel.AuthEditable;
-        _textAuthName.IsEnabled = ViewModel.AuthEditable;
-        _btnLittleSkin.IsEnabled = ViewModel.AuthEditable;
-        _comboLoginRequire.IsEnabled = ViewModel.AuthEditable;
-        _hintLoginLock.IsVisible = ViewModel.LoginLockVisible;
-        _btnAuthLock.IsVisible = ViewModel.AuthLockVisible;
-        _btnAuthLock.IsEnabled = ViewModel.AuthLockEnabled && _textAuthServer.IsValidated;
-        _btnNewProfile.IsVisible = ViewModel.NewProfileVisible;
         _hintSsl.IsVisible = ViewModel.SslWarningVisible;
         _hintHttp.IsVisible = ViewModel.HttpWarningVisible;
     }
@@ -585,35 +542,12 @@ public partial class PageInstanceSetup : MyPageRight
         }
 
         ViewModel.SetAuthServer(_textAuthServer.Text ?? string.Empty);
-        RefreshServerLogin(_comboLoginRequire.SelectedIndex);
+        RefreshServerLogin();
     }
 
-    private void OnLoginRequireChanged()
+    private void RefreshServerLogin()
     {
-        if (_syncing)
-            return;
-        if (!ViewModel.AuthEditable)
-        {
-            _syncing = true;
-            _comboLoginRequire.SelectedIndex = ViewModel.LoginRequirement;
-            _syncing = false;
-            return;
-        }
-
-        var index = _comboLoginRequire.SelectedIndex;
-        if (index < 0)
-            return;
-        ViewModel.RefreshServerLogin(index);
-        ApplyServerLoginState();
-        _btnAuthLock.IsEnabled = _textAuthServer.IsValidated;
-        if (index is 2 or 3 && !_textAuthServer.IsValidated)
-            return;
-        ViewModel.SetLoginRequirement(index);
-    }
-
-    private void RefreshServerLogin(int type)
-    {
-        ViewModel.RefreshServerLogin(type);
+        ViewModel.RefreshAuthServerWarnings();
         ApplyServerLoginState();
     }
 
@@ -627,20 +561,7 @@ public partial class PageInstanceSetup : MyPageRight
         _textAuthRegister.Text = ViewModel.AuthRegisterAddress;
         _textAuthName.Text = ViewModel.AuthDisplayName;
         _syncing = false;
-        RefreshServerLogin(_comboLoginRequire.SelectedIndex);
-    }
-
-    private async Task LockAuthAsync()
-    {
-        _btnAuthLock.IsEnabled = false;
-        try
-        {
-            await ViewModel.LockAuthAsync();
-        }
-        finally
-        {
-            _btnAuthLock.IsEnabled = true;
-        }
+        RefreshServerLogin();
     }
 
     private void CreateServerProfile()

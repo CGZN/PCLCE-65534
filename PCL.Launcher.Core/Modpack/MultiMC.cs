@@ -494,7 +494,6 @@ public static partial class Modpack
         Files.WriteAllText(mmcSetupFile, lines.Join("\r\n"));
 
         _MigrateMmcPreLaunchCommand(mmcSetupFile, versionFolder);
-        _MigrateMmcJoinServer(mmcSetupFile, versionFolder);
         _MigrateMmcJavaCompatibility(mmcSetupFile, versionFolder);
         _MigrateMmcLogo(mmcSetupFile, installTemp, archiveBaseFolder, instanceName, versionFolder);
         _MigrateMmcJvmArgs(mmcSetupFile, versionFolder);
@@ -521,19 +520,6 @@ public static partial class Modpack
             .Replace("$INST_NAME", "{name}");
         Config.Instance.PreLaunchCommand[versionFolder] = preLaunchCommand;
         LauncherCommon.Log($"[ModPack] 迁移 MultiMC 实例独立设置：启动前执行命令：{preLaunchCommand}");
-    }
-
-    private static void _MigrateMmcJoinServer(string mmcSetupFile, string versionFolder)
-    {
-        if (!Convert.ToBoolean(
-                Ini.Read(mmcSetupFile, "JoinServerOnLaunch", false.ToString())))
-            return;
-
-        var serverAddress = Ini
-            .Read(mmcSetupFile, "JoinServerOnLaunchAddress")
-            .Replace(@"\""", "\"");
-        Config.Instance.ServerToEnter[versionFolder] = serverAddress;
-        LauncherCommon.Log($"[ModPack] 迁移 MultiMC 实例独立设置：自动进入服务器：{serverAddress}");
     }
 
     private static void _MigrateMmcJavaCompatibility(string mmcSetupFile, string versionFolder)

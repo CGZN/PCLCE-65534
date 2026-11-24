@@ -108,6 +108,67 @@ public static partial class Loading
         bool waitForExit = false,
         object? loaderInput = null)
     {
+        if (!_LoaderFolderShouldRun(loader, folderPath, type, maxDepth, extraPath))
+            return false;
+
+        if (waitForExit)
+            loader.WaitForExit(loaderInput ?? folderPath, isForceRestart: true);
+        else
+            loader.Start(loaderInput ?? folderPath, true);
+        return true;
+    }
+
+    /// <summary>
+    ///     <see cref="LoaderFolderRun" /> 的异步版本，以 <see cref="LoaderBase.WaitForExitAsync" /> 代替
+    ///     <see cref="LoaderBase.WaitForExit" /> 等待加载器结束，因此不会阻塞调用线程。
+    ///     <para>
+    ///         在 UI 线程中等待加载器结果时必须使用本方法。加载器结束前会在工作线程上触发
+    ///         <see cref="LoaderBase.PreviewFinish" />，其中的页面初始化逻辑需要回到 UI 线程执行；
+    ///         若 UI 线程此时正阻塞在同步等待中，两者会互相等待形成死锁，界面永久卡死。
+    ///     </para>
+    ///     加载器执行失败时只记录日志，不向上抛出，由调用方按“未获得结果”处理。
+    /// </summary>
+    /// <param name="extraPath">用于检查文件夹修改的额外路径。该路径不会传入加载器。</param>
+    /// <param name="loaderInput">如果不想要文件夹路径为输入值，则传入期望数据</param>
+    /// <returns>是否执行了加载器。</returns>
+    public static async Task<bool> LoaderFolderRunAsync(
+        LoaderBase loader,
+        string folderPath,
+        LoaderFolderRunType type,
+        int maxDepth = 0,
+        string extraPath = "",
+        object? loaderInput = null)
+    {
+        if (!_LoaderFolderShouldRun(loader, folderPath, type, maxDepth, extraPath))
+            return false;
+
+        try
+        {
+            await loader.WaitForExitAsync(loaderInput ?? folderPath, isForceRestart: true)
+                .ConfigureAwait(true);
+        }
+        catch (Exception ex)
+        {
+            LauncherCommon.Log(
+                ex,
+                $"文件夹加载器执行失败（{loader.name}）",
+                LauncherLogLevel.Developer);
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    ///     按文件夹修改时间判断加载器是否需要执行，并把本次检查结果写入缓存。
+    ///     返回 <see langword="false" /> 表示本次不应执行加载器。
+    /// </summary>
+    private static bool _LoaderFolderShouldRun(
+        LoaderBase loader,
+        string folderPath,
+        LoaderFolderRunType type,
+        int maxDepth,
+        string extraPath)
+    {
         var value = new LoaderFolderDictionaryEntry
         {
             folderPath = folderPath + extraPath,
@@ -140,13 +201,7 @@ public static partial class Loading
         }
 
         LoaderFolderDictionary[loader] = value;
-        if (type == LoaderFolderRunType.UpdateOnly)
-            return false;
-        if (waitForExit)
-            loader.WaitForExit(loaderInput ?? folderPath, isForceRestart: true);
-        else
-            loader.Start(loaderInput ?? folderPath, true);
-        return true;
+        return type != LoaderFolderRunType.UpdateOnly;
     }
 
     private static DateTime GetActualLastWriteTimeUtc(DirectoryInfo folderInfo, int maxDepth)

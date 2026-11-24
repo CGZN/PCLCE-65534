@@ -36,7 +36,6 @@ public partial class PageInstanceLeftViewModel : ViewModelBase
 
     [ObservableProperty] public partial bool ItemSchematicVisible { get; set; } = true;
 
-    [ObservableProperty] public partial bool ItemServerVisible { get; set; } = true;
 
     /// <summary>当前页面实例；由页面构造与导航生命周期维护。</summary>
     public static PageInstanceLeftViewModel? Current { get; private set; }
@@ -140,8 +139,7 @@ public partial class PageInstanceLeftViewModel : ViewModelBase
             if (hide.InstanceResourcePack) disableCount += 1;
             if (hide.InstanceShader) disableCount += 1;
             if (hide.InstanceSchematic) disableCount += 1;
-            if (hide.InstanceServer) disableCount += 1;
-            TextResourceVisible = disableCount != 7;
+            TextResourceVisible = disableCount != 6;
         }
 
         ItemInstallVisible = HiddenFeatureState.ForceShow || !hide.InstanceEdit;
@@ -151,7 +149,6 @@ public partial class PageInstanceLeftViewModel : ViewModelBase
         ItemResourcePackVisible = HiddenFeatureState.ForceShow || !hide.InstanceResourcePack;
         ItemShaderVisible = HiddenFeatureState.ForceShow || !hide.InstanceShader;
         ItemSchematicVisible = HiddenFeatureState.ForceShow || !hide.InstanceSchematic;
-        ItemServerVisible = HiddenFeatureState.ForceShow || !hide.InstanceServer;
     }
 
     /// <summary>构建左栏条目树；分类标题与条目按当前可见性过滤。</summary>
@@ -188,8 +185,6 @@ public partial class PageInstanceLeftViewModel : ViewModelBase
             result.Add(Item(SubPageIds.VersionShader, refresh: true));
         if (ItemSchematicVisible)
             result.Add(Item(SubPageIds.VersionSchematic, refresh: true));
-        if (ItemServerVisible)
-            result.Add(Item(SubPageIds.VersionServer, refresh: true));
 
         return result;
     }

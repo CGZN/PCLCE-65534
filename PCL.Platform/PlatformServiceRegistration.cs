@@ -88,12 +88,6 @@ public static class PlatformServiceRegistration
             PlatformKind.MacOs => new PosixShellLauncher("open"),
             _ => throw _Throw(kind)
         });
-        services.AddSingleton<IRegionSignalProvider>(_ => kind switch
-        {
-            PlatformKind.Windows => new WindowsRegionSignalProvider(),
-            PlatformKind.Linux or PlatformKind.MacOs => new PosixRegionSignalProvider(),
-            _ => throw _Throw(kind)
-        });
         services.AddSingleton<IRecycleBinService>(_ => kind switch
         {
             PlatformKind.Windows => new WindowsRecycleBinService(),
@@ -125,13 +119,6 @@ public static class PlatformServiceRegistration
         {
             PlatformKind.Windows => new WindowsLaunchScriptService(),
             PlatformKind.Linux or PlatformKind.MacOs => new PosixLaunchScriptService(),
-            _ => throw _Throw(kind)
-        });
-        services.AddSingleton<IServerLaunchScriptService>(_ => kind switch
-        {
-            PlatformKind.Windows => new WindowsServerLaunchScriptService(),
-            PlatformKind.Linux => new PosixServerLaunchScriptService(".sh"),
-            PlatformKind.MacOs => new PosixServerLaunchScriptService(".command"),
             _ => throw _Throw(kind)
         });
         services.AddSingleton<IShellCommandService>(_ => kind switch

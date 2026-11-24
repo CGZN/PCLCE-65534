@@ -122,16 +122,6 @@ public sealed class InstancePageModule : IPageModule
                     sp,
                     Comp.CompType.Schematic),
             refresh: true,
-            logoScale: 0.85d),
-        Sub(
-            PageIds.InstanceSetup,
-            SubPageIds.VersionServer,
-            "Instance.Left.Servers",
-            "lucide/server",
-            "resources",
-            11,
-            (sp, _) => ActivatorUtilities.CreateInstance<PageInstanceServer>(sp),
-            refresh: true,
             logoScale: 0.85d)
     ];
 

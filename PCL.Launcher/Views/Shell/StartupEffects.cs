@@ -154,7 +154,7 @@ public sealed class StartupEffects(
         try
         {
             GameDownload.dlClientListMojangLoader.Start(1);
-            UpdateManager.serverLoader.Start(1);
+            AnnouncementService.Loader.Start(1);
             States.System.StartupCount += 1;
         }
         catch (Exception ex)
@@ -184,7 +184,6 @@ public sealed class StartupEffects(
             ShowSpecialVersionHint();
             await ShowEnvironmentWarningAsync();
             await ShowEulaDialogAsync();
-            await ShowTelemetryDialogAsync();
             HardwareInfo.GetHardwareInfo();
         }
         catch (Exception ex)
@@ -286,20 +285,6 @@ public sealed class StartupEffects(
                 UiInteraction.Shutdown();
                 break;
         }
-    }
-
-    private static async Task ShowTelemetryDialogAsync()
-    {
-        if (!Config.System.TelemetryConfig.IsDefault()) return;
-
-        var button = (await DialogService.Instance.ShowAsync(
-            new TextDialogRequest
-            {
-                Title = Lang.Text("Main.Telemetry.Title"),
-                Content = Lang.Text("Main.Telemetry.Message"),
-                Buttons = DialogButtons.AgreeDecline
-            })).Button;
-        Config.System.TelemetryConfig.SetValue(button == 1, forceNewValue: true);
     }
 
     private static void OpenWebsite(string url)

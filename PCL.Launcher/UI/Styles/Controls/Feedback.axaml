@@ -26,8 +26,4 @@
         <Setter Property="Stretch"
                 Value="Uniform" />
     </Style>
-    <Style Selector="ui|MinecraftServer">
-        <Setter Property="MinHeight"
-                Value="66" />
-    </Style>
 </Styles>

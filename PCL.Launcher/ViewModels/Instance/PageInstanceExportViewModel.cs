@@ -689,14 +689,6 @@ public partial class PageInstanceExportViewModel : ViewModelBase
             });
         LoadSubOptions(saves, false, true, "saves");
 
-        AddOption(
-            Options,
-            new ExportOption
-            {
-                TitleKey = "Instance.Export.Option.Servers",
-                Rules = "servers.dat"
-            });
-
         var otherFolders = AddOption(
             Options,
             new ExportOption

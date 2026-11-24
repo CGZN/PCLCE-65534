@@ -53,9 +53,6 @@ public static class SubPageIds
     public static readonly SubPageId SetupLink = new(PageIds.Setup, "SetupLink");
     public static readonly SubPageId SetupAbout = new(PageIds.Setup, "SetupAbout");
     public static readonly SubPageId SetupLog = new(PageIds.Setup, "SetupLog");
-    public static readonly SubPageId SetupFeedback = new(PageIds.Setup, "SetupFeedback");
-    public static readonly SubPageId SetupGameLink = new(PageIds.Setup, "SetupGameLink");
-    public static readonly SubPageId SetupUpdate = new(PageIds.Setup, "SetupUpdate");
     public static readonly SubPageId SetupJava = new(PageIds.Setup, "SetupJava");
     public static readonly SubPageId SetupLauncherMisc = new(PageIds.Setup, "SetupLauncherMisc");
 
@@ -63,7 +60,6 @@ public static class SubPageIds
         PageIds.Setup,
         "SetupLauncherLanguage");
 
-    public static readonly SubPageId ToolsGameLink = new(PageIds.Tools, "ToolsGameLink");
     public static readonly SubPageId ToolsTest = new(PageIds.Tools, "ToolsTest");
 
     public static readonly SubPageId VersionOverall = new(PageIds.InstanceSetup, "VersionOverall");
@@ -92,7 +88,6 @@ public static class SubPageIds
         "VersionSchematic");
 
     public static readonly SubPageId VersionInstall = new(PageIds.InstanceSetup, "VersionInstall");
-    public static readonly SubPageId VersionServer = new(PageIds.InstanceSetup, "VersionServer");
 
     public static readonly SubPageId VersionSavesInfo = new(
         PageIds.VersionSaves,

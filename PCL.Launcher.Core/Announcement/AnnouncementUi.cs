@@ -2,8 +2,8 @@ using PCL.Core.Platform;
 
 namespace PCL;
 
-/// <summary>更新业务向 UI 层发出的通知。</summary>
-public interface IUpdateUi
+/// <summary>公告业务向 UI 层发出的通知。</summary>
+public interface IAnnouncementUi
 {
     int ShowMessageBox(
         string caption,
@@ -15,18 +15,11 @@ public interface IUpdateUi
         Action? button1Action = null,
         Action? button2Action = null,
         Action? button3Action = null);
-
-    void ShowHint(string text, NotificationType type = NotificationType.Info);
-    void NavigateSetupUpdate();
-    void ShowUpdateRestartButton(string tooltipKey, params object?[] args);
-    void RefreshDownloadButton();
-    void UpdateSetupButton(string textKey, bool enabled, params object?[] args);
-    void ExitApplication(bool restart);
 }
 
-public static class UpdateUi
+public static class AnnouncementUi
 {
-    public static IUpdateUi? Current => ApplicationRuntime.GetService<IUpdateUi>();
+    public static IAnnouncementUi? Current => ApplicationRuntime.GetService<IAnnouncementUi>();
 }
 
 /// <summary>公告按钮动作的处理者。</summary>

@@ -296,7 +296,6 @@
     <sys:String x:Key="Crash.Suggestion.InvalidModFileName">移除或重命名异常的模组文件，使文件名仅包含英文字母、数字、短横线、下划线和小数点。</sys:String>
     <sys:String x:Key="Crash.Suggestion.JavaIncompatible">根据 Minecraft 版本和模组要求，在启动设置中选择合适的 Java。</sys:String>
     <sys:String x:Key="Crash.Suggestion.JavaTooNew">在启动设置中改用较低版本的 Java 后再试。</sys:String>
-    <sys:String x:Key="Crash.Suggestion.LauncherOutdated">当前使用的 PCL CE 版本较旧。更新 PCL CE 可能会解决此问题：设置 → 启动器 → 检查更新。</sys:String>
     <sys:String x:Key="Crash.Suggestion.MissingMixinBootstrap">检查 MixinBootstrap、模组加载器和相关前置是否已完整安装。</sys:String>
     <sys:String x:Key="Crash.Suggestion.ModConfigCrash">尝试删除该模组的配置文件后重新启动；必要时更新或禁用该模组。</sys:String>
     <sys:String x:Key="Crash.Suggestion.ModLoaderIncompatible">打开实例设置并调整或重新安装模组加载器版本。</sys:String>
@@ -761,7 +760,6 @@
     <sys:String x:Key="Download.Version.Cleanroom.Intro.Description">Cleanroom 是针对 1.12.2 基于 Forge 二次开发的模组加载器，理论上与 99% 的 Forge 模组兼容。</sys:String>
     <sys:String x:Key="Download.Version.Cleanroom.Intro.Title">Cleanroom 简介</sys:String>
     <sys:String x:Key="Download.Version.Cleanroom.LoadingList">正在获取 Cleanroom 列表</sys:String>
-    <sys:String x:Key="Download.Version.DownloadServer">下载服务端</sys:String>
     <sys:String x:Key="Download.Version.Fabric.Intro.Description">Fabric Loader 是新版 Minecraft 下的轻量化模组加载器，你需要先安装它才能安装各种 Fabric 模组。&#xA;本页面提供 Fabric 安装器下载，在下载后你需要手动打开安装器进行安装。</sys:String>
     <sys:String x:Key="Download.Version.Fabric.Intro.Title">Fabric 简介</sys:String>
     <sys:String x:Key="Download.Version.Fabric.LoadingList">正在获取 Fabric 列表</sys:String>
@@ -957,7 +955,6 @@
     <sys:String x:Key="Instance.Export.Option.Saves">单人游戏存档</sys:String>
     <sys:String x:Key="Instance.Export.Option.Saves.Desc">世界/地图</sys:String>
     <sys:String x:Key="Instance.Export.Option.Screenshots">截图</sys:String>
-    <sys:String x:Key="Instance.Export.Option.Servers">多人游戏服务器列表</sys:String>
     <sys:String x:Key="Instance.Export.Option.ShaderPacks">光影包</sys:String>
     <sys:String x:Key="Instance.Export.Option.Structures">导出的结构</sys:String>
     <sys:String x:Key="Instance.Export.Option.Structures.Desc">schematics 文件夹</sys:String>
@@ -977,7 +974,6 @@
     <sys:String x:Key="Instance.Left.Saves">存档</sys:String>
     <sys:String x:Key="Instance.Left.Schematics">投影原理图</sys:String>
     <sys:String x:Key="Instance.Left.Screenshots">截图</sys:String>
-    <sys:String x:Key="Instance.Left.Servers">服务器</sys:String>
     <sys:String x:Key="Instance.Left.Settings">设置</sys:String>
     <sys:String x:Key="Instance.Left.Shaders">光影包</sys:String>
 
@@ -1397,47 +1393,9 @@
 
     <!-- Instance.Server -->
 
-    <sys:String x:Key="Instance.Server.AddServer">添加新服务器</sys:String>
-    <sys:String x:Key="Instance.Server.AddressPrompt">请输入新的服务器地址：</sys:String>
-    <sys:String x:Key="Instance.Server.DefaultName">Minecraft服务器</sys:String>
-    <sys:String x:Key="Instance.Server.EditTitle">编辑服务器信息</sys:String>
-    <sys:String x:Key="Instance.Server.Empty.Message">暂时没有找到服务器，在游戏内添加服务器或点击下方按钮添加新服务器</sys:String>
-    <sys:String x:Key="Instance.Server.Empty.Title">暂时没有服务器</sys:String>
-    <sys:String x:Key="Instance.Server.FoundServers">服务器列表</sys:String>
-    <sys:String x:Key="Instance.Server.IndexNotFound">无法找到服务器在列表中的索引</sys:String>
-    <sys:String x:Key="Instance.Server.NamePrompt">请输入新的服务器名称：</sys:String>
-    <sys:String x:Key="Instance.Server.NoFrequentRefresh">请勿频繁刷新！</sys:String>
-    <sys:String x:Key="Instance.Server.NoServersFound">没有找到任何服务器</sys:String>
-    <sys:String x:Key="Instance.Server.QuickActions">快捷操作</sys:String>
-    <sys:String x:Key="Instance.Server.ReadDataFailed">无法读取服务器数据文件</sys:String>
-    <sys:String x:Key="Instance.Server.ReadFileFailed">读取servers.dat文件失败</sys:String>
-    <sys:String x:Key="Instance.Server.RefreshAll">刷新所有服务器</sys:String>
-    <sys:String x:Key="Instance.Server.RefreshFailed">刷新服务器列表失败</sys:String>
-    <sys:String x:Key="Instance.Server.RefreshFailed.WithDetail">刷新服务器列表失败。&#xA;&#xA;详细错误：&#xA;{0}</sys:String>
-    <sys:String x:Key="Instance.Server.RefreshInfo">刷新服务器信息</sys:String>
-    <sys:String x:Key="Instance.Server.RefreshingList">正在刷新服务器列表，请稍候...</sys:String>
-    <sys:String x:Key="Instance.Server.Removed">服务器已移除</sys:String>
-    <sys:String x:Key="Instance.Server.Updated">服务器信息已更新</sys:String>
-    <sys:String x:Key="Instance.Server.WriteDataFailed">无法写入服务器数据文件</sys:String>
 
     <!-- Instance.Server.Card -->
 
-    <sys:String x:Key="Instance.Server.Card.AddressCopied">已复制服务器地址：{0}</sys:String>
-    <sys:String x:Key="Instance.Server.Card.Connecting">正在连接</sys:String>
-    <sys:String x:Key="Instance.Server.Card.ConnectingDots">正在连接...</sys:String>
-    <sys:String x:Key="Instance.Server.Card.ConnectingTo">正在连接到服务器 {0}...</sys:String>
-    <sys:String x:Key="Instance.Server.Card.CopyAddress">复制地址</sys:String>
-    <sys:String x:Key="Instance.Server.Card.CopyAddressFailed">复制服务器地址失败</sys:String>
-    <sys:String x:Key="Instance.Server.Card.Edit">编辑</sys:String>
-    <sys:String x:Key="Instance.Server.Card.EditFailed">编辑服务器信息失败：{0}</sys:String>
-    <sys:String x:Key="Instance.Server.Card.LaunchFailed">启动服务器失败</sys:String>
-    <sys:String x:Key="Instance.Server.Card.LaunchFailedMsg">启动服务器失败：{0}</sys:String>
-    <sys:String x:Key="Instance.Server.Card.Offline">离线</sys:String>
-    <sys:String x:Key="Instance.Server.Card.RefreshingStatus">正在刷新服务器 {0} 的状态...</sys:String>
-    <sys:String x:Key="Instance.Server.Card.Remove">移除</sys:String>
-    <sys:String x:Key="Instance.Server.Card.RemoveConfirmMessage">你确定要移除服务器 {0} 吗？&#xA;'{1}' 将从您的列表中移除，包括游戏内列表，且无法恢复。</sys:String>
-    <sys:String x:Key="Instance.Server.Card.RemoveConfirmTitle">移除服务器确认</sys:String>
-    <sys:String x:Key="Instance.Server.Card.ServerOffline">服务器离线</sys:String>
 
     <!-- Instance.Setup -->
 
@@ -1500,27 +1458,16 @@
     <sys:String x:Key="Instance.Setup.Server.AuthServer">目标验证服务器</sys:String>
     <sys:String x:Key="Instance.Setup.Server.AuthServer.AutoFormatted">已自动格式化验证服务器地址！</sys:String>
     <sys:String x:Key="Instance.Setup.Server.AuthServer.Hint">Yggdrasil API 认证服务器的完整地址</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.AutoJoin">自动进入服务器</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.AutoJoin.ToolTip">在打开 Minecraft 后自动进入某服务器。&#xA;用英文冒号间隔 IP 与端口，例如 233.233.233.233:12345。</sys:String>
     <sys:String x:Key="Instance.Setup.Server.CreateProfile">新建档案</sys:String>
     <sys:String x:Key="Instance.Setup.Server.HttpWarning">使用 HTTP 协议进行登录操作可能面临登录密码在未加密的情况下被明文传输的安全风险。&#xA;如果没有特殊需求，请始终考虑使用 HTTPS 协议！</sys:String>
     <sys:String x:Key="Instance.Setup.Server.LittleSkin.Name">LittleSkin 登录</sys:String>
     <sys:String x:Key="Instance.Setup.Server.LittleSkin.Override.Continue">继续</sys:String>
     <sys:String x:Key="Instance.Setup.Server.LittleSkin.Override.Message">即将把第三方登录设置覆盖为 LittleSkin 登录。&#xA;除非你是服主，或者服主要求你这样做，否则请不要继续。&#xA;&#xA;是否确实需要覆盖当前设置？</sys:String>
     <sys:String x:Key="Instance.Setup.Server.LittleSkin.Override.Title">设置覆盖确认</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.LockLoginMethod">锁定验证方式</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.LockLoginMethod.Message">你正在选择锁定此实例的验证方式。锁定之后，将无法再更改此实例的验证方式要求，启动此实例将必须使用指定的验证方式。&#xA;此功能可能会帮助一些服主吧。&#xA;是否继续？</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.LockLoginMethod.Title">锁定验证方式确认</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.LoginLockHint">当前实例的验证方式已锁定，无法再次更改。请使用要求的验证方式启动游戏。</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.LoginMethod.AuthOnly">仅第三方验证（Authlib-Injector）</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.LoginMethod.MicrosoftOnly">仅正版验证</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.LoginMethod.MicrosoftOrAuth">正版验证与第三方验证（Authlib-Injector）</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.LoginMethod.Unlimited">无限制</sys:String>
     <sys:String x:Key="Instance.Setup.Server.Name">服务器名称</sys:String>
     <sys:String x:Key="Instance.Setup.Server.Name.Hint">显示在登录页面的服务器名称</sys:String>
     <sys:String x:Key="Instance.Setup.Server.Register">注册链接</sys:String>
     <sys:String x:Key="Instance.Setup.Server.Register.Hint">注册账号的网页地址，如 https://xxxxx.xxx/auth/register</sys:String>
-    <sys:String x:Key="Instance.Setup.Server.RestrictLogin">限制验证方式</sys:String>
     <sys:String x:Key="Instance.Setup.Server.SetLittleSkin">设置为 LittleSkin</sys:String>
     <sys:String x:Key="Instance.Setup.Server.SslWarning">未启用 SSL 证书验证可能导致登录密码面临被第三方截获的安全风险。&#xA;如果没有特殊需求，请始终考虑启用 SSL 证书验证！</sys:String>
     <sys:String x:Key="Instance.Setup.Server.Title">服务器</sys:String>
@@ -1635,7 +1582,6 @@
     <sys:String x:Key="Launch.Account.Profile.Error.Read">读取档案列表失败</sys:String>
     <sys:String x:Key="Launch.Account.Profile.Error.Write">写入档案列表失败</sys:String>
     <sys:String x:Key="Launch.Account.Profile.ImportExport">导入 / 导出</sys:String>
-    <sys:String x:Key="Launch.Account.Profile.RequireMicrosoftHint">需要先进行一次正版验证才能使用其他验证方式</sys:String>
     <sys:String x:Key="Launch.Account.Profile.Saved">档案信息已保存！</sys:String>
     <sys:String x:Key="Launch.Account.Profile.SelectHint">选择一个档案以启动游戏</sys:String>
     <sys:String x:Key="Launch.Account.Profile.Uuid.ChangeTitle">更改档案 {0} 的 UUID</sys:String>
@@ -1814,70 +1760,17 @@
 
     <!-- Link -->
 
-    <sys:String x:Key="Link.Connection.Local">本机</sys:String>
-    <sys:String x:Key="Link.Connection.P2P">P2P</sys:String>
-    <sys:String x:Key="Link.Connection.Relay">中继</sys:String>
-    <sys:String x:Key="Link.Connection.Unknown">未知</sys:String>
-    <sys:String x:Key="Link.Natayark.TokenFetchEmpty">获取 AccessToken 与 RefreshToken 失败，返回内容为空</sys:String>
-    <sys:String x:Key="Link.Natayark.TokenParseFailed">获取 AccessToken 与 RefreshToken 失败，解析返回内容失败</sys:String>
-    <sys:String x:Key="Link.Natayark.UserInfoFetchEmpty">获取 Natayark 用户信息失败，返回内容为空</sys:String>
-    <sys:String x:Key="Link.Natayark.UserInfoParseFailed">获取 Natayark 用户信息失败，解析返回内容失败</sys:String>
-    <sys:String x:Key="Link.Quality.Good">优秀</sys:String>
-    <sys:String x:Key="Link.Quality.GoodDescription">当前网络环境不会影响联机体验&#xA;该网络环境适合作为大厅创建者</sys:String>
-    <sys:String x:Key="Link.Quality.Normal">一般</sys:String>
-    <sys:String x:Key="Link.Quality.NormalDescription">当前网络环境可能会影响您的联机体验</sys:String>
-    <sys:String x:Key="Link.Quality.Poor">较差</sys:String>
-    <sys:String x:Key="Link.Quality.PoorDescription">部分路由器和防火墙设置可能会影响您的联机体验</sys:String>
 
     <!-- Link.Lobby -->
 
-    <sys:String x:Key="Link.Lobby.CreateLobbyFailed">创建大厅失败，请检查日志或向开发者反馈。</sys:String>
-    <sys:String x:Key="Link.Lobby.CreateRoomFailed">在创建房间的时候遇到了问题，请查看日志并将此问题反馈给开发者！</sys:String>
-    <sys:String x:Key="Link.Lobby.InitFailed">大厅服务初始化失败，请检查网络连接。</sys:String>
-    <sys:String x:Key="Link.Lobby.InvalidCodeFormat">大厅编号格式不正确，请检查后再试！</sys:String>
-    <sys:String x:Key="Link.Lobby.JoinFailed">加入大厅失败，可能是大厅不存在或已被解散</sys:String>
-    <sys:String x:Key="Link.Lobby.LoginRequired">请先登录 Natayark ID 再使用大厅！</sys:String>
-    <sys:String x:Key="Link.Lobby.MotdDesc"> - {0}</sys:String>
-    <sys:String x:Key="Link.Lobby.MotdFormat">PCL CE 大厅{0}</sys:String>
-    <sys:String x:Key="Link.Lobby.UnsupportedType">不支持的大厅类型: {0}</sys:String>
-    <sys:String x:Key="Link.Lobby.WorldNameFormat">{0} / {1} ({2})</sys:String>
 
     <!-- Link.Mod -->
 
-    <sys:String x:Key="Link.Mod.AccountBanned">你的 Natayark Network 账号状态异常，可能已被封禁！</sys:String>
-    <sys:String x:Key="Link.Mod.DownloadComplete">联机组件下载完成！</sys:String>
-    <sys:String x:Key="Link.Mod.DownloadEasyTierFailed">下载 EasyTier 依赖文件失败，请检查网络连接</sys:String>
-    <sys:String x:Key="Link.Mod.DownloadingDeps">正在下载联机依赖组件，请稍后...</sys:String>
-    <sys:String x:Key="Link.Mod.DownloadingEasyTier">正在下载 EasyTier，请稍后...</sys:String>
-    <sys:String x:Key="Link.Mod.EasyTierNotReady">EasyTier 尚未下载完成，请等待其下载完成后再试！</sys:String>
-    <sys:String x:Key="Link.Mod.InvalidPlayerId">MC 玩家 ID 不可包含分隔符 (|) ！</sys:String>
-    <sys:String x:Key="Link.Mod.LobbyUnavailable">大厅功能暂不可用，请稍后再试</sys:String>
-    <sys:String x:Key="Link.Mod.LoginFirst">请先前往联机设置并登录至 Natayark Network 再进行联机！</sys:String>
-    <sys:String x:Key="Link.Mod.NaidFetchFailed">尝试获取 Natayark ID 信息失败</sys:String>
-    <sys:String x:Key="Link.Mod.ReLoginRequired">请重新登录 Natayark Network 账号再试！</sys:String>
-    <sys:String x:Key="Link.Mod.RealNameRequired">请先前往 Natayark 账户中心进行实名验证再尝试操作！</sys:String>
-    <sys:String x:Key="Link.Mod.Task.CleanCache">清理缓存与冗余组件</sys:String>
-    <sys:String x:Key="Link.Mod.Task.DownloadEasyTier">下载 EasyTier</sys:String>
-    <sys:String x:Key="Link.Mod.Task.ExtractFiles">解压文件</sys:String>
-    <sys:String x:Key="Link.Mod.Task.FetchAnnouncement">大厅公告获取</sys:String>
-    <sys:String x:Key="Link.Mod.Task.InitLobby">大厅初始化</sys:String>
-    <sys:String x:Key="Link.Mod.Task.InitLobbyUi">大厅界面初始化</sys:String>
-    <sys:String x:Key="Link.Mod.Task.RefreshUi">刷新界面</sys:String>
-    <sys:String x:Key="Link.Mod.UsernameOrLogin">请先前往设置输入一个用户名，或登录至 Natayark Network 再进行联机！</sys:String>
 
     <!-- Link.Nat -->
 
     <!-- Link.Nat.Type -->
 
-    <sys:String x:Key="Link.Nat.Type.FullCone">中等（完全圆锥）</sys:String>
-    <sys:String x:Key="Link.Nat.Type.Open">开放</sys:String>
-    <sys:String x:Key="Link.Nat.Type.PortRestricted">中等（端口受限圆锥）</sys:String>
-    <sys:String x:Key="Link.Nat.Type.Restricted">中等（受限圆锥）</sys:String>
-    <sys:String x:Key="Link.Nat.Type.Symmetric">严格（对称）</sys:String>
-    <sys:String x:Key="Link.Nat.Type.SymmetricEasy">严格（宽松对称）</sys:String>
-    <sys:String x:Key="Link.Nat.Type.SymmetricFirewall">严格（对称防火墙）</sys:String>
-    <sys:String x:Key="Link.Nat.Type.UdpBlocked">严格（阻止 UDP）</sys:String>
-    <sys:String x:Key="Link.Nat.Type.Unknown">未知</sys:String>
 
     <!-- LogPage -->
 
@@ -1946,8 +1839,6 @@
     <sys:String x:Key="Main.Tab.Launch">启动</sys:String>
     <sys:String x:Key="Main.Tab.Settings">设置</sys:String>
     <sys:String x:Key="Main.Tab.Tools">工具</sys:String>
-    <sys:String x:Key="Main.Telemetry.Message">启用遥测数据收集后，启动器将会收集并上报错误与设备环境信息，这可以帮助开发者修复潜在的问题、更好的进行规划和开发。&#xA;若启用此功能，我们将会收集以下信息：&#xA;&#xA;- 启动器内出现的错误&#xA;- 启动器版本信息与识别码&#xA;- Windows 系统版本与架构&#xA;- 已安装的物理内存大小&#xA;- NAT 与 IPv6 支持情况&#xA;- 是否使用过原版 PCL、HMCL 或 BakaXL&#xA;&#xA;这些数据均不与你关联，我们也绝不会向第三方出售数据。&#xA;如果不希望启用遥测，可以选择拒绝。这不会影响其他功能的正常使用，但可能会影响开发者修复潜在 Bug。&#xA;你可以随时在启动器设置中调整这项设置。</sys:String>
-    <sys:String x:Key="Main.Telemetry.Title">启用遥测数据收集</sys:String>
     <sys:String x:Key="Main.Title.GameLog">实时日志</sys:String>
     <sys:String x:Key="Main.Title.InstanceSelect">实例选择</sys:String>
     <sys:String x:Key="Main.Title.InstanceSetup">实例设置 - {0}</sys:String>
@@ -2000,11 +1891,6 @@
     <!-- Minecraft.Download -->
 
     <sys:String x:Key="Minecraft.Download.Loader.NewForge">新版 Forge</sys:String>
-    <sys:String x:Key="Minecraft.Download.ServerBatch.InstructionEula">如果提示 "You need to agree to the EULA"，请编辑 eula.txt 同意协议!</sys:String>
-    <sys:String x:Key="Minecraft.Download.ServerBatch.InstructionJavaPath">如果服务端立即停止，请编辑脚本并确认 Java 路径（可使用 JAVA_HOME）。</sys:String>
-    <sys:String x:Key="Minecraft.Download.ServerBatch.InstructionPclSettings">你可以在 PCL CE 的 [设置 → 启动选项 → 启动器内 Java 路径] 中将此版本选为合适的 Java 并启用!</sys:String>
-    <sys:String x:Key="Minecraft.Download.ServerBatch.ServerStopped">服务端已停止。</sys:String>
-    <sys:String x:Key="Minecraft.Download.ServerBatch.Title">{0} 原版服务端</sys:String>
 
     <!-- Minecraft.Download.Error -->
 
@@ -2032,7 +1918,6 @@
     <sys:String x:Key="Minecraft.Download.Error.NoAvailableVersion">没有可用版本</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.NoJarDownloadInfo">底层实例 {0} 中无 Jar 文件下载信息</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.NoJsonDownloadAddress">无对应的 json 下载地址</sys:String>
-    <sys:String x:Key="Minecraft.Download.Error.NoOfficialServerDownload">Mojang 没有给 Minecraft {0} 提供官方服务端下载，没法下，撤退！</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.NoVanillaLoaderSpecified">如果没有指定原版下载器，则不能指定 MC 安装文件夹</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.NotFound">无可用版本</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.OperationFailed">Minecraft 下载操作失败。请查看错误详情。</sys:String>
@@ -2041,7 +1926,6 @@
     <sys:String x:Key="Minecraft.Download.Error.OptiFineInstallFailed.MethodB">安装 OptiFine（方式 B）失败</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.OptiFineInstallerRunFailed">运行 OptiFine 安装器失败</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.OptiFineTimeDataMismatch">版本与发布时间数据无法对应</sys:String>
-    <sys:String x:Key="Minecraft.Download.Error.ServerDownloading">该服务端正在下载中！</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.Timeout">下载源连接超时</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.UnknownMinecraftVersion">未知的 Minecraft 版本（{0}）</sys:String>
     <sys:String x:Key="Minecraft.Download.Error.VersionListOperationFailed">{0} 版本列表解析失败（{1}）</sys:String>
@@ -2118,7 +2002,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeRequiredAssets.Side">分析所需资源文件（副加载器）</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeVanillaAndLabyModLibrariesSide">分析原版与 LabyMod 支持库文件（副加载器）</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeVanillaLibraries.Side">分析原版支持库文件（副加载器）</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.BuildServer">构建服务端</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.CopyAssetsIndex.Background">后台复制资源文件索引</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DeleteIgnoreFlag">删除忽略标识</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadAssets">下载资源文件</sys:String>
@@ -2144,7 +2027,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.DownloadOptiFabric">下载 OptiFabric</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadOptiFineLibraries">下载 OptiFine 支持库文件</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadOptiFineMainFile">下载 OptiFine 主文件</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.DownloadServerFile">下载服务端文件</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadVanillaAndLabyModLibrariesSide">下载原版与 LabyMod 支持库文件（副加载器）</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadVanillaAssets">下载原版资源文件</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadVanillaLibraries.Side">下载原版支持库文件（副加载器）</sys:String>
@@ -2166,7 +2048,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.LoaderDownloadCombo">{0} {1} 下载</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.LoaderInstallerDownload">下载 {0} {1}</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.MinecraftDownload">Minecraft {0} 下载</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.MinecraftServerDownload">Minecraft {0} 服务端下载</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ObtainFabricMainFileUrl">获取 Fabric 主文件下载地址</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ObtainLabyModClientUrl">获取 LabyMod 客户端文件下载地址</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ObtainLegacyFabricMainFileUrl">获取 Legacy Fabric 主文件下载地址</sys:String>
@@ -2217,13 +2098,7 @@
 
     <!-- Minecraft.Launch -->
 
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Back">返回</sys:String>
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Demo">试玩</sys:String>
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Message">你必须先登录正版账号才能启动游戏！</sys:String>
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Purchase">购买正版</sys:String>
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Title">正版验证</sys:String>
     <sys:String x:Key="Minecraft.Launch.Cancelled">已取消启动！</sys:String>
-    <sys:String x:Key="Minecraft.Launch.DemoMode">游戏将以试玩模式启动！</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Decline">但是我拒绝</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Message">PCL CE 已经为你启动了 {0} 次游戏啦！&#xA;如果 PCL CE 还算好用的话，也许可以考虑赞助一下 PCL 原作者……&#xA;如果没有大家的支持，PCL 很难在免费、无任何广告的情况下维持数年的更新（磕头）……！</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Support">支持一下！</sys:String>
@@ -2233,10 +2108,6 @@
     <sys:String x:Key="Minecraft.Launch.Script.Title">启动 - {0}</sys:String>
     <sys:String x:Key="Minecraft.Launch.Script.Starting">游戏正在启动，请稍候。</sys:String>
     <sys:String x:Key="Minecraft.Launch.Script.Exited">游戏已退出。</sys:String>
-    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Later">下次一定</sys:String>
-    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Message">看起来你似乎没买正版...&#xA;如果觉得 Minecraft 还不错，可以购买正版支持一下，毕竟开发游戏也真的很不容易...不要一直白嫖啦。&#xA;&#xA;在验证一个正版账号之后，就不会出现这个提示了！</sys:String>
-    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Purchase">支持正版游戏！</sys:String>
-    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Title">考虑一下正版？</sys:String>
     <sys:String x:Key="Minecraft.Launch.Success">{0} 启动成功！</sys:String>
 
     <!-- Minecraft.Launch.Error -->
@@ -2343,7 +2214,6 @@
 
     <!-- Minecraft.Launch.Precheck -->
 
-    <sys:String x:Key="Minecraft.Launch.Precheck.AuthServerMismatch">当前档案使用的第三方验证服务器与实例要求使用的不一致，请使用符合要求的档案启动游戏！</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.Failed.WithDetail">启动前检查失败：{0}</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.InstanceError">Minecraft 存在问题：{0}</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.InvalidPathChars">游戏路径中不可包含 ! 或 ;（{0}）</sys:String>
@@ -2353,9 +2223,6 @@
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Continue">继续</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Message">欲启动实例 "{0}" 的路径中存在可能影响游戏正常运行的字符（非 ASCII 字符），是否仍旧启动游戏？&#xA;&#xA;如果不清楚具体作用，你可以先选择 "继续"，发现游戏在启动后很快出现崩溃的情况后再尝试修改游戏路径等操作</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Title">游戏路径检查</sys:String>
-    <sys:String x:Key="Minecraft.Launch.Precheck.RequireMicrosoft">当前实例要求使用正版验证，请使用正版验证档案启动游戏！</sys:String>
-    <sys:String x:Key="Minecraft.Launch.Precheck.RequireMicrosoftOrThirdParty">当前实例要求使用正版验证或第三方验证，请使用符合要求的档案启动游戏！</sys:String>
-    <sys:String x:Key="Minecraft.Launch.Precheck.RequireThirdParty">当前实例要求使用第三方验证，请使用第三方验证档案启动游戏！</sys:String>
 
     <!-- Minecraft.Launch.Stage -->
 
@@ -2396,8 +2263,6 @@
 
     <!-- Region -->
 
-    <sys:String x:Key="Region.Feature.Restricted">Minecraft 下载、补全与整合包安装功能在你所在的国家或地区不可用。</sys:String>
-    <sys:String x:Key="Region.Feature.Unknown">无法获取区域信息，暂时无法使用 Minecraft 下载、补全与整合包安装功能。</sys:String>
     <!-- Select -->
 
     <sys:String x:Key="Select.Error.OperationFailed">实例选择操作失败。请查看错误详情。</sys:String>
@@ -2594,13 +2459,11 @@
 
     <!-- Setup.About.Legal -->
 
-    <sys:String x:Key="Setup.About.Legal.CommunityLobbyPrivacy">PCL CE 联机大厅隐私政策</sys:String>
     <sys:String x:Key="Setup.About.Legal.CommunitySource">PCL CE 开源代码</sys:String>
     <sys:String x:Key="Setup.About.Legal.CopyrightText">Copyright © 2026 PCL Community &amp; 龙腾猫跃.&#xD;非 MINECRAFT 官方产品。未经 MOJANG 或 MICROSOFT 批准，也不与 MOJANG 或 MICROSOFT 关联。</sys:String>
-    <sys:String x:Key="Setup.About.Legal.NatayarkTerms">Natayark OpenID 服务条款</sys:String>
     <sys:String x:Key="Setup.About.Legal.OtherInfo">其他信息</sys:String>
     <sys:String x:Key="Setup.About.Legal.PrivacyNotice">隐私说明</sys:String>
-    <sys:String x:Key="Setup.About.Legal.PrivacyText">本软件的 User Agent 中包含启动器的版本号，以统计各版本的用户数量。&#xD;除此之外，本软件不会向开发者上传任何其他信息。&#xD;* 联机与软硬件调查相关功能遵循其自身的隐私政策，与上述说明不通用。</sys:String>
+    <sys:String x:Key="Setup.About.Legal.PrivacyText">本软件的 User Agent 中包含启动器的版本号，以统计各版本的用户数量。&#xD;除此之外，本软件不会向开发者上传任何其他信息。&#xD;* 软硬件调查相关功能遵循其自身的隐私政策，与上述说明不通用。</sys:String>
     <sys:String x:Key="Setup.About.Legal.Title">版权声明与法律信息</sys:String>
 
     <!-- Setup.About.SpecialThanks -->
@@ -2609,11 +2472,9 @@
     <sys:String x:Key="Setup.About.SpecialThanks.Info.Bmclapi">提供 BMCLAPI 镜像源和 Forge 安装工具，详见 https://bmclapi.bangbang93.com</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Info.Cloud">提供了 PCL CE 的相关云服务</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Info.IconDesign">设计并制作了 PCL CE 的图标</sys:String>
-    <sys:String x:Key="Setup.About.SpecialThanks.Info.LinkModule">提供了联机模块</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Info.Mcim">提供了 MCIM 中国模组下载镜像源和帮助库图床！</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Info.Mcmod">提供了模组名称的中文翻译和更多相关信息！</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Name.Bangbang93">bangbang93</sys:String>
-    <sys:String x:Key="Setup.About.SpecialThanks.Name.EasyTier">EasyTier</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Name.Emperormummy">Emperormummy</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Name.Mcmod">MC 百科</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Name.Pysio">Pysio @ Akaere Network</sys:String>
@@ -2626,76 +2487,15 @@
 
     <!-- Setup.Feedback -->
 
-    <sys:String x:Key="Setup.Feedback.ErrorPrompt.Submit.Action">反馈</sys:String>
-    <sys:String x:Key="Setup.Feedback.ErrorPrompt.Submit.Message">{0}&#xA;&#xA;是否反馈此问题？如果不反馈，这个问题可能永远无法得到解决！</sys:String>
-    <sys:String x:Key="Setup.Feedback.ErrorPrompt.Update.Message">{0}&#xA;&#xA;将 PCL CE 更新至最新版或许可以解决这个问题。</sys:String>
-    <sys:String x:Key="Setup.Feedback.Item.Submitter">提交者：{0}（{1}）</sys:String>
-    <sys:String x:Key="Setup.Feedback.Item.Type">类型：{0}</sys:String>
-    <sys:String x:Key="Setup.Feedback.Item.ViewDetail">查看详情</sys:String>
-    <sys:String x:Key="Setup.Feedback.LoadFailed">无法获取到内容</sys:String>
-    <sys:String x:Key="Setup.Feedback.Loading">正在获取反馈列表</sys:String>
-    <sys:String x:Key="Setup.Feedback.Reminder.Message">若要汇报 Bug，请点击“打开文件夹”并上传 Launch-{0}-[一串数字].log 中包含错误信息的文件。&#xA;&#xA;游戏崩溃一般与启动器无关，请不要因为游戏崩溃而提交启动器反馈。</sys:String>
-    <sys:String x:Key="Setup.Feedback.Reminder.NotNeeded">不需要</sys:String>
-    <sys:String x:Key="Setup.Feedback.Reminder.Title">反馈提交提醒</sys:String>
-    <sys:String x:Key="Setup.Feedback.Submit.Description">在提交反馈之前，先查找一下是否存在重复反馈，如果有重复反馈，那么请不要再次提交反馈，这样会加剧维护者的负担……&#xA;注意：此页面未展示所有的反馈，如需查看更多反馈，请前往 GitHub。</sys:String>
-    <sys:String x:Key="Setup.Feedback.Submit.Open">前往反馈</sys:String>
-    <sys:String x:Key="Setup.Feedback.Submit.Title">提交反馈</sys:String>
-    <sys:String x:Key="Setup.Feedback.Unavailable.CheckFailed.Action">重新检查更新</sys:String>
-    <sys:String x:Key="Setup.Feedback.Unavailable.CheckFailed.Message">检查更新失败，因此无法提交反馈。&#xA;请连接互联网，检查更新后确认该问题在最新版中依然存在，再提交反馈。</sys:String>
-    <sys:String x:Key="Setup.Feedback.Unavailable.NotLatest.Action">更新</sys:String>
-    <sys:String x:Key="Setup.Feedback.Unavailable.NotLatest.Message">当前 PCL CE 不是最新版，因此无法提交反馈。&#xA;请更新后确认该问题在最新版中依然存在，再提交反馈。</sys:String>
-    <sys:String x:Key="Setup.Feedback.Unavailable.Title">无法提交反馈</sys:String>
-    <sys:String x:Key="Setup.Feedback.Uncategorized">未分类</sys:String>
 
     <!-- Setup.Feedback.Status -->
 
-    <sys:String x:Key="Setup.Feedback.Status.Completed">已完成</sys:String>
-    <sys:String x:Key="Setup.Feedback.Status.Declined">已拒绝</sys:String>
-    <sys:String x:Key="Setup.Feedback.Status.Duplicate">重复</sys:String>
-    <sys:String x:Key="Setup.Feedback.Status.Ignored">已忽略</sys:String>
-    <sys:String x:Key="Setup.Feedback.Status.Paused">暂停</sys:String>
-    <sys:String x:Key="Setup.Feedback.Status.Processing">正在处理</sys:String>
-    <sys:String x:Key="Setup.Feedback.Status.UpNext">在即</sys:String>
-    <sys:String x:Key="Setup.Feedback.Status.Waiting">等待</sys:String>
-    <sys:String x:Key="Setup.Feedback.Status.WaitingProcess">等待处理</sys:String>
 
     <!-- Setup.GameLink -->
 
-    <sys:String x:Key="Setup.GameLink.CliDebugOutput">在日志中输出 Cli 信息以用于调试</sys:String>
-    <sys:String x:Key="Setup.GameLink.CliDebugOutput.ToolTip">在启动器日志中每 30s 输出一次 EasyTier Cli 信息以便于开发者和社区支持调查。&#xA;该选项仅用于调试目的，不推荐一直开启。</sys:String>
-    <sys:String x:Key="Setup.GameLink.EnableIPv6">允许使用 IPv6 通信</sys:String>
-    <sys:String x:Key="Setup.GameLink.EnableIPv6.ToolTip">IPv6 相比于 IPv4 更加容易进行 P2P 通信，能极大改善联机体验，除有特殊原因外不建议关闭。</sys:String>
-    <sys:String x:Key="Setup.GameLink.Error.ConfigChangeFailed">改变配置项失败</sys:String>
-    <sys:String x:Key="Setup.GameLink.Error.InitFailed">初始化联机页设置失败</sys:String>
-    <sys:String x:Key="Setup.GameLink.Error.NetworkTestFailed">获取网络测试结果失败。请查看错误详情。</sys:String>
-    <sys:String x:Key="Setup.GameLink.Initialized">已初始化联机页设置！</sys:String>
-    <sys:String x:Key="Setup.GameLink.LatencyFirstMode">选择最低延迟路径而不是最短路径</sys:String>
-    <sys:String x:Key="Setup.GameLink.LatencyFirstMode.ToolTip">启用后，EasyTier 将在通信时选择延迟最低的路径，而不是路由跳数最少的路径。&#xA;启用此选项在部分情况下能降低联机时的延迟，但可能会提高丢包率。</sys:String>
-    <sys:String x:Key="Setup.GameLink.PortGuessNat">对对称型 NAT 进行端口猜测</sys:String>
-    <sys:String x:Key="Setup.GameLink.PortGuessNat.ToolTip">让 EasyTier 尝试对对称型 NAT 进行端口猜测（生日悖论）。&#xA;这也许可以改善联机体验，但在部分情况下也可能导致一些问题。&#xA;一般保持开启即可。</sys:String>
-    <sys:String x:Key="Setup.GameLink.Protocol.Preference">协议偏好</sys:String>
-    <sys:String x:Key="Setup.GameLink.Protocol.Tcp">TCP</sys:String>
-    <sys:String x:Key="Setup.GameLink.Protocol.Tcp.ToolTip">让 EasyTier 优先使用 TCP 进行通信，TCP 通常能带来更好的稳定性</sys:String>
-    <sys:String x:Key="Setup.GameLink.Protocol.Udp">UDP</sys:String>
-    <sys:String x:Key="Setup.GameLink.Protocol.Udp.ToolTip">让 EasyTier 优先使用 UDP 进行通信，UDP 通常能带来更低的通信时延</sys:String>
-    <sys:String x:Key="Setup.GameLink.RestartRequired">修改此处的设置后，需要重新启动大厅以使设置生效。</sys:String>
-    <sys:String x:Key="Setup.GameLink.Username">用户名</sys:String>
-    <sys:String x:Key="Setup.GameLink.Username.ToolTip">PCL CE 会尽可能使用此处的用户名用于大厅信息展示。&#xA;若留空，则使用 Natayark ID 的用户名。&#xA;&#xA;部分情况下可能始终展示 Natayark ID 用户名，而非此处设置的名称。</sys:String>
 
     <!-- Setup.GameLink.NetworkTest -->
 
-    <sys:String x:Key="Setup.GameLink.NetworkTest.Ipv6Status">IPv6: {0}</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.Ipv6Status.NotTested">IPv6: 尚未检测</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.NotTested">尚未检测</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.Start">开始测试</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.Supported">支持</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.TcpNatType">TCP NAT 类型: {0}</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.TcpNatType.NotTested">TCP NAT 类型: 尚未检测</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.Testing">正在测试</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.Title">网络测试</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.UdpNatType">UDP NAT 类型: {0}</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.UdpNatType.NotTested">UDP NAT 类型: 尚未检测</sys:String>
-    <sys:String x:Key="Setup.GameLink.NetworkTest.Unsupported">不支持</sys:String>
 
     <!-- Setup.GameManage -->
 
@@ -2885,7 +2685,7 @@
     <sys:String x:Key="Setup.Launch.Options.IpStack.Ipv6">IPv6 优先</sys:String>
     <sys:String x:Key="Setup.Launch.Options.IpStack.JavaDefault">Java 默认</sys:String>
     <sys:String x:Key="Setup.Launch.Options.IpStack.Label">IP 协议偏好</sys:String>
-    <sys:String x:Key="Setup.Launch.Options.IpStack.ToolTip">通过设置 Java 虚拟机参数来设置 MC 的 IP 协议版本偏好。&#xA;一般建议设置为 "IPv4 优先"，这能确保 PCL CE 大厅正常工作。&#xA;如果有手动 IPv6 联机等需要，可以选择其他选项。&#xA;&#xA;IPv4 优先：-Djava.net.preferIPv4Stack=true&#xA;默认：不添加额外参数&#xA;IPv6 优先：-Djava.net.preferIPv6Stack=true</sys:String>
+    <sys:String x:Key="Setup.Launch.Options.IpStack.ToolTip">通过设置 Java 虚拟机参数来设置 MC 的 IP 协议版本偏好。&#xA;一般建议设置为 "IPv4 优先"，这能确保多数网络环境下的连接正常。&#xA;如果有手动 IPv6 联机等需要，可以选择其他选项。&#xA;&#xA;IPv4 优先：-Djava.net.preferIPv4Stack=true&#xA;默认：不添加额外参数&#xA;IPv6 优先：-Djava.net.preferIPv6Stack=true</sys:String>
     <sys:String x:Key="Setup.Launch.Options.MsAuth.DeviceCode">设备代码流</sys:String>
     <sys:String x:Key="Setup.Launch.Options.MsAuth.Label">正版验证方式</sys:String>
     <sys:String x:Key="Setup.Launch.Options.MsAuth.ToolTip">Web 账户管理器的正版验证流程更为简单，而设备代码流允许你在任意设备上打开网页进行验证。&#xA;如果使用 Web 账户管理器登录遇到问题，可以尝试使用设备代码流。&#xA;如果正在公共计算机上临时登录账号，推荐使用设备代码流。&#xA;&#xA;由于部分依赖组件存在较多问题，该选项暂时强制指定为设备代码流。</sys:String>
@@ -2940,12 +2740,7 @@
     <sys:String x:Key="Setup.Left.Category.Game">游戏</sys:String>
     <sys:String x:Key="Setup.Left.Category.Launcher">启动器</sys:String>
     <sys:String x:Key="Setup.Left.Category.Tools">工具</sys:String>
-    <sys:String x:Key="Setup.Left.Feedback.Message">在提交新反馈前，建议先搜索反馈列表，以避免重复提交。&#xA;如果无法打开该网页，请尝试使用加速器或 VPN。</sys:String>
-    <sys:String x:Key="Setup.Left.Feedback.SubmitNew">提交新反馈</sys:String>
-    <sys:String x:Key="Setup.Left.Feedback.Title">反馈</sys:String>
-    <sys:String x:Key="Setup.Left.Feedback.ViewList">查看反馈列表</sys:String>
     <sys:String x:Key="Setup.Left.Refreshing">正在刷新……</sys:String>
-    <sys:String x:Key="Setup.Left.Reset.GameLink.Message">是否要初始化 工具-联机 页面的所有设置？该操作不可撤销。</sys:String>
     <sys:String x:Key="Setup.Left.Reset.GameManage.Message">是否要初始化 游戏-管理 页面的所有设置？该操作不可撤销。</sys:String>
     <sys:String x:Key="Setup.Left.Reset.Language.Message">是否要初始化 启动器-语言 页面的所有设置？该操作不可撤销。</sys:String>
     <sys:String x:Key="Setup.Left.Reset.Launch.Message">是否要初始化 游戏-启动 页面的所有设置？该操作不可撤销。</sys:String>
@@ -2956,15 +2751,12 @@
     <!-- Setup.Left.Item -->
 
     <sys:String x:Key="Setup.Left.Item.About">软件信息</sys:String>
-    <sys:String x:Key="Setup.Left.Item.Feedback">反馈</sys:String>
-    <sys:String x:Key="Setup.Left.Item.GameLink">联机</sys:String>
     <sys:String x:Key="Setup.Left.Item.GameManage">管理</sys:String>
     <sys:String x:Key="Setup.Left.Item.Java">Java</sys:String>
     <sys:String x:Key="Setup.Left.Item.Launch">启动</sys:String>
     <sys:String x:Key="Setup.Left.Item.Log">查看日志</sys:String>
     <sys:String x:Key="Setup.Left.Item.Misc">杂项</sys:String>
     <sys:String x:Key="Setup.Left.Item.Ui">个性化</sys:String>
-    <sys:String x:Key="Setup.Left.Item.Update">软件更新</sys:String>
 
     <!-- Setup.Log -->
 
@@ -3009,6 +2801,8 @@
     <sys:String x:Key="Setup.Misc.Debug.Mode.ToolTip">显示调试信息与更多错误信息。&#xA;这会导致启动器性能略有下降，若无特殊需要不建议开启。</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.SkipCopy">禁止在下载时从其他文件夹复制文件</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.SkipCopy.ToolTip">在下载时不直接复制其他 MC 文件夹中已经存在的相同文件，而是重新下载文件。&#xA;只建议在测试下载速度时开启。</sys:String>
+    <sys:String x:Key="Setup.Misc.Debug.SkipClientDownload">启动时不补全实例缺失文件</sys:String>
+    <sys:String x:Key="Setup.Misc.Debug.SkipClientDownload.ToolTip">启动游戏时跳过补全实例缺失的文件。&#xA;仅建议在排查问题时开启，文件缺失时游戏可能无法正常启动。</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Title">调试选项</sys:String>
 
     <!-- Setup.Misc.Network -->
@@ -3057,9 +2851,6 @@
     <sys:String x:Key="Setup.Misc.System.StopUsingPclCe.Message">即将删除此电脑上与 PCL CE 有关的全部配置、缓存、已保存的账户信息及其他相关数据，并撤销已接受的许可协议。完成后，软件将自动关闭。&#xA;&#xA;但请注意，以下内容无法自动删除或注销：&#xA;- 此电脑上其他 PCL CE 实例的本地数据&#xA;- Natayark 账户&#xA;&#xA;如需同时删除 Minecraft 实例中的 PCL CE 配置文件，请选择“继续并清理实例文件夹”，这不会影响你的游戏配置、模组、存档，以及其他数据。&#xA;&#xA;此操作无法撤销。您确定要继续吗？</sys:String>
     <sys:String x:Key="Setup.Misc.System.StopUsingPclCe.Message.Final">你确定要继续操作吗？这是最后警告！&#xA;与 PCL CE 有关的一切数据将被永久消除！（真的很久！）</sys:String>
     <sys:String x:Key="Setup.Misc.System.StopUsingPclCe.Title">停止使用 PCL CE？</sys:String>
-    <sys:String x:Key="Setup.Misc.System.Telemetry">启用遥测数据收集</sys:String>
-    <sys:String x:Key="Setup.Misc.System.Telemetry.ToolTip">启用此功能后，启动器将会收集并上报错误与设备环境信息，这可以帮助开发者修复潜在的问题、更好的进行规划和开发。&#xA;若启用此功能，我们将会收集以下信息：启动器内出现的错误，启动器版本信息与识别码，使用的 Windows 系统版本与架构，已安装的物理内存大小，NAT 与 IPv6 支持情况，是否使用过原版 PCL、HMCL 或 BakaXL。&#xA;&#xA;这些数据均不与你关联，我们也绝不会向第三方出售数据。不启用此功能不会影响你使用其他功能，但可能会影响开发者修复潜在 Bug。&#xA;&#xA;此项更改将在重新启动启动器后生效。</sys:String>
-    <sys:String x:Key="Setup.Misc.System.Telemetry.Unavailable">此版本受到修改或非官方构建，Sentry 回报不可用</sys:String>
     <sys:String x:Key="Setup.Misc.System.Title">系统</sys:String>
 
     <!-- Setup.Ui -->
@@ -3143,15 +2934,12 @@
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Export">导出</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.FeatureHide">功能隐藏</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.FeatureHide.ToolTip">仅隐藏本选项卡，设置的禁用内容依然有效。&#xA;可以在保留个性化设置页面的情况下避免隐藏设置被修改。</sys:String>
-    <sys:String x:Key="Setup.Ui.FeatureHide.Item.Feedback">反馈</sys:String>
-    <sys:String x:Key="Setup.Ui.FeatureHide.Item.GameLink">联机</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.GameManage">管理</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.InstanceSelect">实例管理</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.InstanceSelect.ToolTip">隐藏启动按钮下方的实例选择与实例设置入口。</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Java">Java</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Language">语言</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Launch">启动</sys:String>
-    <sys:String x:Key="Setup.Ui.FeatureHide.Item.Lobby">联机</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Log">查看日志</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Misc">杂项</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Mod">模组</sys:String>
@@ -3161,13 +2949,11 @@
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Save">存档</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Schematic">投影原理图</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Screenshot">截图</sys:String>
-    <sys:String x:Key="Setup.Ui.FeatureHide.Item.Server">服务器</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Settings">设置</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Shader">光影包</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Toolbox">百宝箱</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Tools">工具</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Ui">个性化</sys:String>
-    <sys:String x:Key="Setup.Ui.FeatureHide.Item.Update">软件更新</sys:String>
 
     <!-- Setup.Ui.Homepage -->
 
@@ -3238,6 +3024,7 @@
     <sys:String x:Key="Setup.Ui.Music.OpenFolder.ToolTip">将背景音乐放到该文件夹，PCL CE 将会播放其中的所有音乐</sys:String>
     <sys:String x:Key="Setup.Ui.Music.Refresh">刷新背景音乐</sys:String>
     <sys:String x:Key="Setup.Ui.Music.Refresh.ToolTip">刷新播放列表，并播放列表中的音乐</sys:String>
+    <sys:String x:Key="Setup.Ui.Music.Refresh.Unavailable">暂不可用</sys:String>
     <sys:String x:Key="Setup.Ui.Music.Shuffle">随机播放</sys:String>
     <sys:String x:Key="Setup.Ui.Music.Smtc">接入系统媒体传输控制 (SMTC) 控件</sys:String>
     <sys:String x:Key="Setup.Ui.Music.Smtc.ToolTip">启用此选项后，可以使用系统控制中心和快捷键等控制 PCL CE 的媒体播放。&#xA;可以与 Lyricify Lite 或 FluentFlyout 等软件搭配使用。</sys:String>
@@ -3263,63 +3050,15 @@
 
     <!-- Setup.Update -->
 
-    <sys:String x:Key="Setup.Update.Changelog.Empty">开发者似乎忘记提供更新摘要了...也许你可以点击下方看看完整更新日志？</sys:String>
-    <sys:String x:Key="Setup.Update.Changelog.MoreInfo">有关此更新的更多信息...</sys:String>
-    <sys:String x:Key="Setup.Update.Changelog.Placeholder">PCL CE 2.14.0 带来了让人眼前一亮的新设计和 Pigeon 智能的多项功能，同时还带来了令人愉快的跨实例工作方式，助你提高工作效率。</sys:String>
-    <sys:String x:Key="Setup.Update.Changelog.Title">关于此更新</sys:String>
-    <sys:String x:Key="Setup.Update.Changelog.Unavailable">没有可用的更新日志...</sys:String>
-    <sys:String x:Key="Setup.Update.Changelog.View">查看更新日志</sys:String>
-    <sys:String x:Key="Setup.Update.CheckAgain">再次检查</sys:String>
-    <sys:String x:Key="Setup.Update.CheckFailed">检查更新时出错</sys:String>
-    <sys:String x:Key="Setup.Update.Checking">正在检查更新...</sys:String>
-    <sys:String x:Key="Setup.Update.DotNetMissing.DownloadRuntime">下载 .NET {0} 运行时</sys:String>
-    <sys:String x:Key="Setup.Update.DotNetMissing.Message">发现了启动器更新（版本 {1}），但是新版本要求你的电脑安装 .NET {0} 才可以运行。&#xA;你需要先安装 .NET {0} 才可以继续更新。&#xA;&#xA;点击下方按钮打开网页，然后选择 ⌈.NET 桌面运行时⌋ 中的 {2} 选项下载。</sys:String>
-    <sys:String x:Key="Setup.Update.DotNetMissing.Title">启动器更新 - 缺少运行环境</sys:String>
-    <sys:String x:Key="Setup.Update.Error.NetworkFailed">无法获取最新版本信息，请检查网络连接</sys:String>
-    <sys:String x:Key="Setup.Update.Install">下载并安装</sys:String>
-    <sys:String x:Key="Setup.Update.Flatpak">请通过 Flatpak 或软件中心更新</sys:String>
-    <sys:String x:Key="Setup.Update.OpenDownload">打开下载页</sys:String>
-    <sys:String x:Key="Setup.Update.Latest">已是最新版本</sys:String>
-    <sys:String x:Key="Setup.Update.MirrorChyanCdk.Get">获取 CDK</sys:String>
-    <sys:String x:Key="Setup.Update.MirrorChyanCdk.Label">Mirror 酱 CDK</sys:String>
-    <sys:String x:Key="Setup.Update.MirrorChyanCdk.ToolTip">Mirror 酱 (mirrorchyan.com) 是一个付费的第三方应用分发平台，用于提供国内有偿高速下载源。&#xA;这是一项可选服务，不填入 CDK 不影响正常使用与更新。&#xA;如果你有 Mirror 酱的 CDK，可以提供给 PCL CE，启动器会优先使用他们的高速下载源下载软件更新，也能缓解社区公益更新服务器的一些压力……</sys:String>
-    <sys:String x:Key="Setup.Update.OtherOptions.Placeholder">AquaCL 3 是 PCL CE 的第一个主要更新，带来了让人眼前一亮的新设计，使用了最新开发技术，完全重构了基础体验，并更支持 macOS、Linux 等其他平台。</sys:String>
-    <sys:String x:Key="Setup.Update.OtherOptions.Title">其他更新选项 - 升级到 AquaCL</sys:String>
-    <sys:String x:Key="Setup.Update.RestartInstall">重启安装</sys:String>
 
     <!-- Setup.Update.Auto -->
 
-    <sys:String x:Key="Setup.Update.Auto.Disabled">不自动检查更新（不推荐）</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.Disabled.ToolTip">关闭自动更新检查。这可能导致你无法及时获得更新。</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.DownloadAndInstall">自动下载并安装更新</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.DownloadAndInstall.ToolTip">启动器将会自动检查并下载可用更新，并在关闭启动器后自动安装更新。</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.DownloadAndNotify">自动下载并提示更新</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.DownloadAndNotify.ToolTip">启动器将会自动检查并下载可用更新，并在完成后提示你安装更新。</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.NotifyOnly">提示更新</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.NotifyOnly.ToolTip">启动器将会自动检查可用更新，然后提示你下载并安装更新。</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.Title">自动更新设置</sys:String>
 
     <!-- Setup.Update.Channel -->
 
-    <sys:String x:Key="Setup.Update.Channel.Beta">测试版 / Beta</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Beta.ToolTip">可能不稳定的测试版本，将会进行功能的早期测试，适合希望帮助测试且有一定技术能力的用户使用。</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Beta.Warning.Message">你正在切换启动器更新通道到测试版。&#xA;测试版可以提供下个版本更新内容的预览，但可能会包含未经充分测试的功能，稳定性欠佳。&#xA;&#xA;在升级到测试版后，你需要等待下一个正式版发布，或是手动重新下载启动器来切换到正式版。&#xA;该选项仅推荐具有一定基础知识和能力的用户选择。如果你正在制作整合包，请使用正式版！</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Common.Warning.Confirm">我已知晓</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Common.Warning.Title">继续之前...</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Release">正式版 / Release</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Release.ToolTip">较为稳定的版本，仅推送修复性更新与部分内置资源更新，适合大多数用户使用。</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Title">更新通道</sys:String>
 
     <!-- Setup.Update.Channel.Dev -->
 
-    <sys:String x:Key="Setup.Update.Channel.Dev">开发版 / Dev</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Dev.FinalConfirm.ExpectedInput">我确认切换到此分支并已知晓风险</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Dev.FinalConfirm.Message">你确定要切换到开发版通道吗？&#xA;开发版可能存在严重问题，甚至无法启动！&#xA;&#xA;在升级到开发版后，将无法切换回其他任何更新通道，只能手动重新下载启动器来切换回正式版或测试版。&#xA;&#xA;该选项仅推荐高级用户选择。如果你正在制作整合包，请使用正式版！&#xA;请输入 '{0}' 以确认。</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Dev.FinalConfirm.Submit">提交</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Dev.FinalConfirm.Title">最终确认</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Dev.FinalConfirm.WrongInput">你输入了错误的内容...</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Dev.ToolTip">可能极不稳定的开发版本，直接从最新源代码构建，适合高度技术性用户。&#xA;可能需要具备较好的互联网连接质量才能顺利获取此通道更新。</sys:String>
-    <sys:String x:Key="Setup.Update.Channel.Dev.Warning.Message">你正在切换启动器更新通道到开发版。&#xA;该通道可第一时间获取基于最新代码构建的开发版本，但可能极不稳定，甚至直接无法启动。&#xA;&#xA;在升级到开发版后，只能手动重新下载启动器来切换回正式版或测试版。&#xA;该选项仅推荐高级用户选择。如果你正在制作整合包，请使用正式版！</sys:String>
 
     <!-- Speed -->
 
@@ -3335,7 +3074,6 @@
 
     <sys:String x:Key="SystemDialog.Browser.OpenFailed.Message">PCL CE 无法打开此网页。网址已复制到剪贴板，可手动粘贴访问。&#xA;&#xA;网址：{0}</sys:String>
     <sys:String x:Key="SystemDialog.Browser.OpenFailed.Title">无法打开网页</sys:String>
-    <sys:String x:Key="SystemDialog.Fatal.Message.WithFeedbackGuidance">{0}&#xA;&#xA;如果你认为这是启动器的问题，请提交反馈，以便开发者调查。&#xA;导出日志：设置 → 查看日志 → 导出全部日志</sys:String>
     <sys:String x:Key="SystemDialog.Fatal.Title">致命错误</sys:String>
     <sys:String x:Key="SystemDialog.File.AllFilesFilter">所有文件|*.*</sys:String>
     <sys:String x:Key="SystemDialog.File.OpenFailed.Message">无法打开文件或程序。&#xA;&#xA;路径：{0}</sys:String>
@@ -3359,144 +3097,9 @@
     <!-- Tools -->
 
     <sys:String x:Key="Tools.Error.OperationFailed">工具页操作失败。请查看错误详情。</sys:String>
-    <sys:String x:Key="Tools.Left.Lobby">大厅</sys:String>
-    <sys:String x:Key="Tools.Left.Multiplayer">联机</sys:String>
     <sys:String x:Key="Tools.Left.Utilities">奇妙小工具</sys:String>
     <sys:String x:Key="Tools.Left.Utilities.Title">百宝箱</sys:String>
 
-    <!-- Tools.GameLink -->
-
-    <sys:String x:Key="Tools.GameLink.Announcement.Format">[{0}] {1}</sys:String>
-    <sys:String x:Key="Tools.GameLink.Announcement.Important">重要</sys:String>
-    <sys:String x:Key="Tools.GameLink.Announcement.Notice">提示</sys:String>
-    <sys:String x:Key="Tools.GameLink.Announcement.Warning">注意</sys:String>
-    <sys:String x:Key="Tools.GameLink.CopyIp.Back">返回</sys:String>
-    <sys:String x:Key="Tools.GameLink.CopyIp.Message">大厅创建者的游戏地址：{0}&#xA;注意：仅推荐在 MC 多人游戏列表不显示大厅广播时使用 IP 连接！通过 IP 连接将可能要求使用正版档案。</sys:String>
-    <sys:String x:Key="Tools.GameLink.CopyIp.Title">复制 IP</sys:String>
-    <sys:String x:Key="Tools.GameLink.Create.Action">创建</sys:String>
-    <sys:String x:Key="Tools.GameLink.Create.Description">1、进入世界后，在游戏菜单中选择【对局域网开放】&#xA;2、在下方选择此游戏实例，单击【创建】&#xA;3、成功创建大厅后，复制大厅编号并发送给你的朋友</sys:String>
-    <sys:String x:Key="Tools.GameLink.Create.EnterPort">请输入端口</sys:String>
-    <sys:String x:Key="Tools.GameLink.Create.ManualInput">手动输入</sys:String>
-    <sys:String x:Key="Tools.GameLink.Create.NoWorld">请先选择一个要联机的世界！</sys:String>
-    <sys:String x:Key="Tools.GameLink.Create.NotMcPort">这似乎不是个 MC 服务端口...</sys:String>
-    <sys:String x:Key="Tools.GameLink.Create.Title">创建大厅</sys:String>
-    <sys:String x:Key="Tools.GameLink.EasyTierVersion">联机双方目前使用的启动器版本不同，这可能会导致一些连接问题&#xA;强烈建议双方升级到最新版本后再继续联机</sys:String>
-    <sys:String x:Key="Tools.GameLink.Error.ConnectFailed">无法连接到大厅服务器</sys:String>
-    <sys:String x:Key="Tools.GameLink.Error.NetworkTestFailed">获取网络测试结果失败。请查看错误详情。</sys:String>
-    <sys:String x:Key="Tools.GameLink.Error.ServerExit">在服务器退出时发生了错误！</sys:String>
-    <sys:String x:Key="Tools.GameLink.Error.ServerMessage">与大厅服务器的连接出现错误。&#xA;&#xA;原始错误信息：&#xA;{0}</sys:String>
-    <sys:String x:Key="Tools.GameLink.Error.UpdateRequired">请更新到最新版 PCL CE 以使用大厅</sys:String>
-    <sys:String x:Key="Tools.GameLink.Eula.Disabled">联机功能已停用！</sys:String>
-    <sys:String x:Key="Tools.GameLink.Eula.RevokeConfirm">你确定要撤销联机协议授权吗？</sys:String>
-    <sys:String x:Key="Tools.GameLink.Eula.RevokeTitle">撤销授权确认</sys:String>
-    <sys:String x:Key="Tools.GameLink.Exit.ConfirmMessage">你确定要退出大厅吗？</sys:String>
-    <sys:String x:Key="Tools.GameLink.Exit.ConfirmMessageWithHost">你确定要退出大厅吗？&#xA;由于你是大厅创建者，退出后此大厅将会自动解散。</sys:String>
-    <sys:String x:Key="Tools.GameLink.Exit.ConfirmTitle">确认退出</sys:String>
-    <sys:String x:Key="Tools.GameLink.Exit.Disbanded">由于你关闭了联机中的 MC 实例，大厅已自动解散。</sys:String>
-    <sys:String x:Key="Tools.GameLink.Exit.DisbandedTitle">大厅已解散</sys:String>
-    <sys:String x:Key="Tools.GameLink.Exit.HostWarning">由于你是大厅创建者，退出后此大厅将会自动解散。</sys:String>
-    <sys:String x:Key="Tools.GameLink.Join.Action">加入</sys:String>
-    <sys:String x:Key="Tools.GameLink.Join.Clear">清除</sys:String>
-    <sys:String x:Key="Tools.GameLink.Join.Description">1、在下方输入朋友发送给你的大厅编号，单击【加入】&#xA;2、启动游戏，选择【多人游戏】，在局域网游戏中加入大厅</sys:String>
-    <sys:String x:Key="Tools.GameLink.Join.IdHint">编号应该长得像这样：U/NNNN-AAAA-SSSS-EEEE</sys:String>
-    <sys:String x:Key="Tools.GameLink.Join.InvalidText">大厅编号不正确，请检查后重新输入</sys:String>
-    <sys:String x:Key="Tools.GameLink.Join.Paste">粘贴</sys:String>
-    <sys:String x:Key="Tools.GameLink.Join.Title">加入大厅</sys:String>
-    <sys:String x:Key="Tools.GameLink.Link.Disable">停用联机功能</sys:String>
-    <sys:String x:Key="Tools.GameLink.Link.EasyTier">EasyTier 工具官网</sys:String>
-    <sys:String x:Key="Tools.GameLink.Link.Friends">友情链接：</sys:String>
-    <sys:String x:Key="Tools.GameLink.Link.Privacy">大厅隐私协议</sys:String>
-    <sys:String x:Key="Tools.GameLink.Link.Report">违法违规举报</sys:String>
-    <sys:String x:Key="Tools.GameLink.Link.Terms">Natayark Network 用户协议与隐私政策</sys:String>
-    <sys:String x:Key="Tools.GameLink.Loading.ConnectingServer">正在连接到大厅服务器...</sys:String>
-    <sys:String x:Key="Tools.GameLink.Loading.Creating">正在创建大厅</sys:String>
-    <sys:String x:Key="Tools.GameLink.Loading.DownloadingModule">下载联机模块中……</sys:String>
-    <sys:String x:Key="Tools.GameLink.Member.ListCount">大厅成员列表（共 {0} 人）</sys:String>
-    <sys:String x:Key="Tools.GameLink.Member.ListLoading">大厅成员列表（正在获取信息）</sys:String>
-    <sys:String x:Key="Tools.GameLink.Nat.Failed">测试失败</sys:String>
-    <sys:String x:Key="Tools.GameLink.Nat.Result">UDP: {0}, TCP: {1}</sys:String>
-    <sys:String x:Key="Tools.GameLink.Nat.Test">点击测试</sys:String>
-    <sys:String x:Key="Tools.GameLink.Nat.Testing">正在测试</sys:String>
-    <sys:String x:Key="Tools.GameLink.Nat.Title">NAT 类型</sys:String>
-    <sys:String x:Key="Tools.GameLink.Player.Details">{0} {1}</sys:String>
-    <sys:String x:Key="Tools.GameLink.Player.Host">[主机]</sys:String>
-    <sys:String x:Key="Tools.GameLink.Player.InfoMessage">用户名：{0}&#xA;联机协议客户端标识：{1}&#xA;&#xA;此处数据仅供参考，请以实际游玩体验为准。&#xA;&#xA;若想了解 NAT 类型与其如何影响联机体验，请前往界面左侧的常见问题一栏。</sys:String>
-    <sys:String x:Key="Tools.GameLink.Player.InfoTitle">玩家 {0} 的详细信息</sys:String>
-
-    <!-- Tools.GameLink.Agreement -->
-
-    <sys:String x:Key="Tools.GameLink.Agreement.Accept">我已阅读并同意</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.Body">使用大厅功能即代表你同意下列条款：&#xA;&#xA;我承诺严格遵守中国大陆相关法律法规，不会将大厅功能用于违法违规用途。&#xA;我承诺使用大厅功能带来的一切风险自行承担。&#xA;我已知晓并同意 PCL CE 收集经处理的本机识别码、Natayark ID 与其他信息并在必要时提供给执法部门。&#xA;为保护未成年人个人信息，使用联机大厅前，我确认我已满十四周岁。&#xA;&#xA;另外，你还需要同意 PCL CE 大厅相关隐私政策及《Natayark OpenID 服务条款》。</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.Description">此处列出了 PCL CE 大厅使用的相关服务文档及介绍</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.NatayarkTerms">Natayark OpenID 服务条款</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.NatayarkTermsInfo">查看 Natayark OpenID 服务条款</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.PrivacyPolicy">PCL CE 大厅相关隐私政策</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.PrivacyPolicyInfo">了解 PCL CE 如何处理您的个人信息</sys:String>
-    <sys:String x:Key="Tools.GameLink.Agreement.Title">PCL CE 联机大厅说明与条款</sys:String>
-
-    <!-- Tools.GameLink.Finish -->
-
-    <sys:String x:Key="Tools.GameLink.Finish.Actions">大厅操作</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.Checking">检测中</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.CloseLobby">关闭大厅</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.Connected">已连接</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.Connecting">连接中</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.ConnectionStatus">连接状况</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.ConnectionType">连接方式</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.CopyLobbyId">复制大厅编号</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.CopyVirtualIp">复制虚拟 IP</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.Exit">退出大厅</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.Guest">加入者</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.Host">创建者</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.InfoTitle">大厅信息</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.LobbyId">大厅编号</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.PingMs">{0}ms</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.PingToHost">与大厅创建者的延迟</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.Unavailable">暂不可用</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.UserName">用户名</sys:String>
-    <sys:String x:Key="Tools.GameLink.Finish.UserType">用户类型</sys:String>
-
-    <!-- Tools.GameLink.Natayark -->
-
-    <sys:String x:Key="Tools.GameLink.Natayark.Abnormal">（异常）</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.Account">Natayark 账户</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.AccountExpired">Natayark 账号信息已过期，请前往设置重新登录！</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.BrowserContinue">请在浏览器中继续...</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.Continue">继续</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.FetchFailed">获取信息失败</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.InvalidAuthCode">Naid 验证代码无效</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.Loading">正在加载...</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.Login">点击登录 Natayark 账户</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.LoginComplete">已完成登录操作</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.LoginFailed">Naid 登录失败，请尝试前往设置重新登录</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.LoginPrompt">PCL CE 将会打开一个登录页面，请在浏览器中完成登录操作，然后回到启动器继续操作。</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.LoginTitle">登录至 Natayark Network</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.LogoutComplete">已退出登录！</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.LogoutConfirm">你确定要退出登录吗？</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.LogoutTitle">退出登录</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.ProfileLoadFailed">获取 Natayark 用户数据失败，请尝试前往设置重新登录</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.TokenExpired">Natayark ID 令牌已过期，请重新登录</sys:String>
-    <sys:String x:Key="Tools.GameLink.Natayark.TokenInvalid">Naid Access Token 无效，尝试刷新登录</sys:String>
-
-    <!-- Tools.ServerQuery -->
-
-    <sys:String x:Key="Tools.ServerQuery.Action.Query">查询</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Address.Hint">输入服务器地址</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.State.NoInfo">未返回服务器信息</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.State.Querying">查询中...</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Title.MinecraftServer">Minecraft 服务器</sys:String>
-
-    <!-- Tools.ServerQuery.Error -->
-
-    <sys:String x:Key="Tools.ServerQuery.Error.AddressTooLong">服务器地址过长</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Error.EmptyPacket">服务器返回了空数据包</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Error.IncompleteConnection">服务器在返回完整状态数据包前提前断开连接。</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Error.InvalidResponse">服务器返回了错误的信息</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Error.PongDataLength">Pong 数据长度必须为 8 字节</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Error.StaleConnection">服务器在返回状态后提前断开连接，未返回 pong 数据包，无法计算延迟。</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Error.Timeout.Connect">连接超时</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Error.Timeout.ReadWrite">数据读写超时</sys:String>
-    <sys:String x:Key="Tools.ServerQuery.Error.UnableToConnect">无法连接: {0}</sys:String>
 
     <!-- Tools.Test -->
 
@@ -3507,12 +3110,10 @@
     <sys:String x:Key="Tools.Test.Dependency.Later">稍后</sys:String>
     <sys:String x:Key="Tools.Test.Dependency.MissingMessage">当前系统环境缺失软件运行所需依赖"{0}"&#xA;&#xA;点击确定打开微软应用商店安装</sys:String>
     <sys:String x:Key="Tools.Test.Dependency.Package.D3DMappingLayers">OpenGL 兼容包</sys:String>
-    <sys:String x:Key="Tools.Test.Dependency.Package.WebpImageExtension">WebP 组件包</sys:String>
     <sys:String x:Key="Tools.Test.Dependency.Title">依赖检查</sys:String>
     <sys:String x:Key="Tools.Test.Error.OperationFailed">测试工具操作失败。请查看错误详情。</sys:String>
     <sys:String x:Key="Tools.Test.LaunchCount.Message">PCL CE 已经为你启动了 {0} 次游戏了。</sys:String>
     <sys:String x:Key="Tools.Test.LaunchCount.Title">查看启动计数</sys:String>
-    <sys:String x:Key="Tools.Test.ServerQuery.Title">瞅眼服务器</sys:String>
     <sys:String x:Key="Tools.Test.Title">百宝箱</sys:String>
 
     <!-- Tools.Test.Achievement -->
@@ -3610,39 +3211,10 @@
 
     <!-- Update -->
 
-    <sys:String x:Key="Update.Action">更新</sys:String>
-    <sys:String x:Key="Update.Available">启动器有新版本可用（{0} -&gt; {1}）&#xA;是否立即更新？</sys:String>
-    <sys:String x:Key="Update.Check.Failed">无法获取最新版本信息，请检查网络连接</sys:String>
-    <sys:String x:Key="Update.CommunityNotice.Body">你正在使用来自 PCL-Community 的 PCL CE，遇到问题请不要向原版仓库反馈！&#xA;PCL-Community 及其成员与龙腾猫跃无从属关系，且均不会为您的使用做担保。&#xA;&#xA;如果你是意外下载的 PCL CE，建议下载原版 PCL 使用。&#xA;如果你是意外下载的 PCL CE，建议下载原版 PCL 使用。&#xA;如果你是意外下载的 PCL CE，建议下载原版 PCL 使用。&#xA;&#xA;该版本与原版的特性区别：&#xA;- 主题切换：仅部分固定蓝色系主题，没有计划新增其它主题。&#xA;- 百宝箱：缺失部分原版中的内容（回声洞、千万别点）。&#xA;&#xA;此提示会在启动器更新后展示一次。</sys:String>
-    <sys:String x:Key="Update.CommunityNotice.Confirm">我知道了</sys:String>
-    <sys:String x:Key="Update.CommunityNotice.Title">PCL CE 版本说明</sys:String>
-    <sys:String x:Key="Update.Error.FetchFailed">获取启动器更新失败，请检查网络连接</sys:String>
-    <sys:String x:Key="Update.Error.FileNotFound">找不到更新文件</sys:String>
-    <sys:String x:Key="Update.Error.OperationFailed">更新操作失败。请查看错误详情。</sys:String>
-    <sys:String x:Key="Update.Error.Sha256Mismatch">更新文件 SHA256 不正确，应该为 {0}，实际为 {1}</sys:String>
-    <sys:String x:Key="Update.Error.UnableToGetUpdate">无法获取更新</sys:String>
-    <sys:String x:Key="Update.Error.UpdateBlocked">更新失败</sys:String>
-    <sys:String x:Key="Update.Error.UpdateBlockedMessage">由于被 Windows 安全中心拦截，或者存在权限问题，导致 PCL CE 无法更新。&#xA;请将 PCL CE 所在文件夹加入白名单，或者手动用 {0}PCL\Plain Craft Launcher Community Edition.exe 替换当前文件！</sys:String>
-    <sys:String x:Key="Update.Service.PclCe">PCL CE 服务</sys:String>
-    <sys:String x:Key="Update.Title">启动器更新</sys:String>
-    <sys:String x:Key="Update.ManualDownloadRequired">当前平台暂不支持应用内安装更新，请前往发布页手动下载。</sys:String>
+    <sys:String x:Key="Announcement.Service">PCL CE 服务</sys:String>
 
     <!-- Update.Task -->
 
-    <sys:String x:Key="Update.Task.ApplyFile">应用文件</sys:String>
-    <sys:String x:Key="Update.Task.Check">校验更新</sys:String>
-    <sys:String x:Key="Update.Task.DownloadFile">下载文件</sys:String>
-    <sys:String x:Key="Update.Task.DownloadLatestStable">下载最新稳定版</sys:String>
-    <sys:String x:Key="Update.Task.DownloadUpdateFile">下载更新文件</sys:String>
-    <sys:String x:Key="Update.Task.GetAnnouncementFailed">获取公告信息失败</sys:String>
-    <sys:String x:Key="Update.Task.GetDownloadInfo">获取下载信息</sys:String>
-    <sys:String x:Key="Update.Task.GetVersionInfo">获取版本信息</sys:String>
-    <sys:String x:Key="Update.Task.GetVersionInfoFailed">获取版本信息失败</sys:String>
-    <sys:String x:Key="Update.Task.Install">安装更新</sys:String>
-    <sys:String x:Key="Update.Task.Prepare">准备更新</sys:String>
-    <sys:String x:Key="Update.Task.RefreshSettings">刷新设置 UI</sys:String>
-    <sys:String x:Key="Update.Task.RestartInstall">重启安装</sys:String>
-    <sys:String x:Key="Update.Task.ShowButton">显示按钮</sys:String>
 
     <!-- Watcher -->
 
@@ -3702,7 +3274,6 @@
     <sys:String x:Key="PageLaunch.Login.ProfileEdit.Unavailable">当前账户不支持修改名称</sys:String>
     <sys:String x:Key="PageLaunch.Login.SkinUpload.Unavailable">当前账户不支持更换皮肤</sys:String>
     <sys:String x:Key="Select.Instance.Delete.RecycleBinUnavailable">回收站不可用，将永久删除</sys:String>
-    <sys:String x:Key="Tools.GameLink.Unavailable.NatTest">NAT 检测不可用</sys:String>
     <sys:String x:Key="Setup.Ui.Error.BackgroundVideoUnsupported">刷新背景内容失败。该视频文件可能并非 H.264（AVC）格式。请使用视频转码工具将其转码为 H.264（AVC）后再试。</sys:String>
     <sys:String x:Key="Setup.Ui.Background.ImageLoadFailed">图片加载失败，尝试将文件作为视频播放：{0}</sys:String>
     <sys:String x:Key="Setup.Ui.Background.PauseVideo">游戏启动后暂停视频背景，游戏退出后重新播放</sys:String>

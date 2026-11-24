@@ -125,7 +125,11 @@ public class MyPageRight : Decorator, IPageView, IPageRightContainer
             {
                 while (PageState is PageStates.PageExit or PageStates.ContentExit)
                     Thread.Sleep(10); // 不在退出动画时执行 UI 线程操作，避免退出动画被重置
-                LauncherCommon.RunInUiWait(() => finishedInvoke(realLoader));
+                // 这里运行在加载器的工作线程上，绝不能阻塞等待 UI 线程：
+                // 若有调用方在 UI 线程同步等待该加载器结束（LoaderBase.WaitForExit），
+                // UI 线程会停在等待循环里不再处理调度队列，双方互相等待即永久死锁（界面无响应）。
+                // 投递到 UI 线程后，其执行顺序与随后由 State 改变投递的状态更新保持一致。
+                LauncherCommon.RunInUi(() => finishedInvoke(realLoader));
                 Thread.Sleep(20); // 由于大量初始化控件会导致掉帧，延迟触发 State 改变事件
             };
         realLoader.OnStateChangedUi += (loader, newState, oldState) =>

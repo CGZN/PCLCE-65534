@@ -542,9 +542,12 @@ internal sealed class InstallLoaderSelector : IDisposable
         LocalizedText.Bind(
             card.Info,
             TextBlock.TextProperty,
-            () => GetSelectedText(card.Kind)
-                ?? GetCardError(card)
-                ?? Lang.Text("Download.Install.State.CanAdd"));
+            () => GetSelectedText(card.Kind) is { } selectedText
+                ? GetOptiFineForgeNotice(card.Kind) is { } notice
+                    ? $"{selectedText}  |  {notice}"
+                    : selectedText
+                : GetCardError(card)
+                  ?? Lang.Text("Download.Install.State.CanAdd"));
         card.Host.SetStatusSelected(selected is not null);
         card.Host.SyncCollapsedHeader(card.Card.IsSwapped);
         if (!card.Card.IsSwapped)
@@ -555,6 +558,24 @@ internal sealed class InstallLoaderSelector : IDisposable
     private bool CanExpand(CardState card)
     {
         return GetCardError(card) is null;
+    }
+
+    /// <summary>
+    ///     已选 OptiFine 与 Forge 组合的兼容性说明（版本号不匹配，或处于 1.13～1.14.3 这一已知不兼容区间）。
+    ///     仅作为提示展示，不再阻止选择或安装。
+    /// </summary>
+    private string? GetOptiFineForgeNotice(InstallLoaderKind kind)
+    {
+        if (kind is not (InstallLoaderKind.Forge or InstallLoaderKind.OptiFine))
+            return null;
+        if (Selection.OptiFine is not { } optiFine || Selection.Forge is not { } forge)
+            return null;
+        if (McVersionComparer.CompareVersionGe(MinecraftName ?? "", "1.13")
+            && McVersionComparer.CompareVersionGe("1.14.3", MinecraftName ?? ""))
+            return Lang.Text("Download.Install.Compat.IncompatibleWithLoader", "Forge");
+        return IsOptiFineSuitForForge(optiFine, forge)
+            ? null
+            : Lang.Text("Download.Install.Compat.CompatForgeSpecificOnly");
     }
 
     private string? GetSelectedText(InstallLoaderKind kind)
@@ -699,11 +720,8 @@ internal sealed class InstallLoaderSelector : IDisposable
         var versions = GetForgeVersions();
         if (versions.Count == 0)
             return Lang.Text("Download.Install.State.NoVersion");
-        if (Selection.OptiFine is null)
-            return null;
-        return versions.Any(version => IsOptiFineSuitForForge(Selection.OptiFine, version))
-            ? null
-            : Lang.Text("Download.Install.Compat.CompatForgeSpecificOnly");
+        // OptiFine 与 Forge 的版本对应关系仅作为列表中的提示，不再阻止选择。
+        return null;
     }
 
     private string? GetCleanroomError()
@@ -818,10 +836,6 @@ internal sealed class InstallLoaderSelector : IDisposable
                     : Selection.Cleanroom is not null
                         ? "Cleanroom"
                         : "LabyMod");
-        if (Selection.Forge is not null
-            && McVersionComparer.CompareVersionGe(MinecraftName ?? "", "1.13")
-            && McVersionComparer.CompareVersionGe("1.14.3", MinecraftName ?? ""))
-            return Lang.Text("Download.Install.Compat.IncompatibleWithLoader", "Forge");
         if (Selection.FabricVersion is not null
             && McVersionComparer.CompareVersionGe(MinecraftName ?? "", "1.20.5")
             && Selection.OptiFabric is null)
@@ -832,11 +846,8 @@ internal sealed class InstallLoaderSelector : IDisposable
         var versions = GetOptiFineVersions();
         if (versions.Count == 0)
             return Lang.Text("Download.Install.State.NoVersion");
-        if (Selection.Forge is null)
-            return null;
-        return versions.Any(version => IsOptiFineSuitForForge(version, Selection.Forge))
-            ? null
-            : Lang.Text("Download.Install.Compat.CompatForgeSpecificOnly");
+        // 与已选 Forge 的对应关系仅作为列表中的提示，不再阻止选择。
+        return null;
     }
 
     private string? GetOptiFabricError()
@@ -1615,9 +1626,7 @@ internal sealed class InstallLoaderSelector : IDisposable
                 break;
             case InstallLoaderKind.OptiFine:
                 Selection.OptiFine = (GameDownload.DlOptiFineListEntry)entry;
-                if (Selection.Forge is not null
-                    && !IsOptiFineSuitForForge(Selection.OptiFine, Selection.Forge))
-                    Selection.Forge = null;
+                // 不再因版本不匹配强制清空已选 Forge，兼容性仅作为提示展示。
                 _autoOptiFabric = false;
                 break;
             case InstallLoaderKind.LiteLoader:
@@ -1861,11 +1870,12 @@ internal sealed class InstallLoaderSelector : IDisposable
             .Where(version => version.Category is not ("universal" or "client"))
             .OrderByDescending(version => version)
             .ToList();
+        // 与已选 OptiFine 对应的 Forge 版本排到最前，其余版本仍然可选。
         if (Selection.OptiFine is not null)
             versions =
             [
                 .. versions
-                    .Where(version => IsOptiFineSuitForForge(Selection.OptiFine, version))
+                    .OrderByDescending(version => IsOptiFineSuitForForge(Selection.OptiFine, version))
             ];
         return versions;
     }
@@ -1898,13 +1908,14 @@ internal sealed class InstallLoaderSelector : IDisposable
             .Where(version => (version.DisplayName ?? "").StartsWith(
                 $"{MinecraftName} ",
                 StringComparison.OrdinalIgnoreCase))
-            .Where(version =>
-                Selection.Forge is null || IsOptiFineSuitForForge(version, Selection.Forge))
             .ToList();
+        var forge = Selection.Forge;
         return
         [
             .. versions
                 .OrderBy(version => version.IsPreview)
+                .ThenByDescending(version =>
+                    forge is not null && IsOptiFineSuitForForge(version, forge))
                 .ThenByDescending(
                     version => version.DisplayName ?? version.NameVersion ?? "",
                     new McVersionComparer.VersionComparer())

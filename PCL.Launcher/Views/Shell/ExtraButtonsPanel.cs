@@ -28,11 +28,7 @@ public sealed class ExtraButtonsPanel : StackPanel
     private readonly MyExtraButton _shutdown;
     private readonly DispatcherTimer _stateTimer;
 
-    private readonly MyExtraButton _updateRestart;
     private ScrollViewer? _hookedScroll;
-    private object?[]? _updateRestartTooltipArgs;
-
-    private string? _updateRestartTooltipKey;
 
     public ExtraButtonsPanel()
     {
@@ -43,10 +39,6 @@ public sealed class ExtraButtonsPanel : StackPanel
         VerticalAlignment = VerticalAlignment.Bottom;
         Margin = new Thickness(15d);
 
-        _updateRestart = CreateButton(
-            "lucide/refresh-cw",
-            "Main.Extra.UpdateRestart.ToolTip",
-            UpdateRestart);
         _backToTop = CreateButton(
             "lucide/arrow-up-to-line",
             "Main.Extra.BackToTop.ToolTip",
@@ -65,7 +57,6 @@ public sealed class ExtraButtonsPanel : StackPanel
         _music.CanRightClick = true;
         _music.RightClick += (_, _) => MusicNextAction?.Invoke();
 
-        _updateRestart.showCheck = () => UpdateManager.isUpdateWaitingRestart;
         _backToTop.showCheck = CanScrollToTop;
         _download.showCheck = () => NetFacade.HasDownloadingTask()
             && PageRouter.Current.Page != PageIds.TaskManager;
@@ -118,20 +109,6 @@ public sealed class ExtraButtonsPanel : StackPanel
         _download.Progress = Math.Clamp(Loading.loaderTaskbarProgress, 0d, 1d);
     }
 
-    public void ShowUpdateRestartButton(string tooltipKey, params object?[] args)
-    {
-        if (!Dispatcher.UIThread.CheckAccess())
-        {
-            Dispatcher.UIThread.Post(() => ShowUpdateRestartButton(tooltipKey, args));
-            return;
-        }
-
-        _updateRestartTooltipKey = tooltipKey;
-        _updateRestartTooltipArgs = args;
-        _updateRestart.Show = true;
-        ApplyUpdateRestartTooltip();
-    }
-
     public void RefreshShutdownButton()
     {
         if (!Dispatcher.UIThread.CheckAccess())
@@ -166,8 +143,6 @@ public sealed class ExtraButtonsPanel : StackPanel
         try
         {
             UpdateScrollHook();
-            _updateRestart.ShowRefresh();
-            RefreshUpdateRestartTooltip();
             _backToTop.ShowRefresh();
             _download.ShowRefresh();
             _april.ShowRefresh();
@@ -215,31 +190,6 @@ public sealed class ExtraButtonsPanel : StackPanel
         button.Click += (_, _) => action();
         Children.Add(button);
         return button;
-    }
-
-    private void RefreshUpdateRestartTooltip()
-    {
-        if (_updateRestartTooltipKey is not null)
-        {
-            ApplyUpdateRestartTooltip();
-            return;
-        }
-
-        _updateRestart.SetLocalizedValue(
-            ToolTip.TipProperty,
-            "Main.Extra.UpdateRestart.ToolTip");
-    }
-
-    private void ApplyUpdateRestartTooltip()
-    {
-        if (_updateRestartTooltipKey is null) return;
-
-        var key = _updateRestartTooltipKey;
-        var args = _updateRestartTooltipArgs ?? [];
-        LocalizedText.Bind(
-            _updateRestart,
-            ToolTip.TipProperty,
-            () => Lang.Text(key, args));
     }
 
     private void RefreshMusicAppearance()
@@ -302,11 +252,6 @@ public sealed class ExtraButtonsPanel : StackPanel
     private static void ShowGameLog()
     {
         PageRouter.Navigate(PageIds.GameLog);
-    }
-
-    private static void UpdateRestart()
-    {
-        UpdateManager.UpdateRestart(true);
     }
 
     private static void AprilGiveUp()

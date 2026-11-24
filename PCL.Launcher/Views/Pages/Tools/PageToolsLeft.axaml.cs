@@ -5,7 +5,7 @@ using PCL.Views.Shell;
 
 namespace PCL.Views.Pages.Tools;
 
-/// <summary>联机与工具页左栏：由页面描述生成联机大厅 / 测试工具导航项。</summary>
+/// <summary>工具页左栏：由页面描述生成工具导航项。</summary>
 public partial class PageToolsLeft : MyPageLeft
 {
     private static readonly PageDescriptor Page = PageCatalog.RequirePage(PageIds.Tools);
@@ -96,9 +96,8 @@ public partial class PageToolsLeft : MyPageLeft
             },
             onRefresh: _ =>
             {
-                Select(SubPageIds.ToolsGameLink);
-                PageSelected?.Invoke(SubPageIds.ToolsGameLink);
-                PageToolsGameLink.Current?.Reload();
+                Select(SubPageIds.ToolsTest);
+                PageSelected?.Invoke(SubPageIds.ToolsTest);
             });
         _items.Clear();
         _items.AddRange(result.Items);

@@ -27,17 +27,13 @@ public sealed partial class DependencyCheckService
             return;
         }
 
-        if (RuntimeInformation.OSArchitecture.Equals(Architecture.Arm64))
-            await _CheckAndAskAsync(
-                    "Microsoft.D3DMappingLayers",
-                    Lang.Text("Tools.Test.Dependency.Package.D3DMappingLayers"),
-                    "9nqpsl29bfff")
-                .ConfigureAwait(false);
+        if (!RuntimeInformation.OSArchitecture.Equals(Architecture.Arm64))
+            return;
 
         await _CheckAndAskAsync(
-                "Microsoft.WebpImageExtension",
-                Lang.Text("Tools.Test.Dependency.Package.WebpImageExtension"),
-                "9pg2dk419drg")
+                "Microsoft.D3DMappingLayers",
+                Lang.Text("Tools.Test.Dependency.Package.D3DMappingLayers"),
+                "9nqpsl29bfff")
             .ConfigureAwait(false);
     }
 

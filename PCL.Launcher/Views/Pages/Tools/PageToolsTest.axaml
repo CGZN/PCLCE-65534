@@ -157,11 +157,6 @@
                 </StackPanel>
             </ui:MyCard>
 
-            <ui:MyCard Margin="0,0,0,15"
-                       Title="{loc:Loc Tools.Test.ServerQuery.Title}">
-                <ui:MinecraftServerQuery Margin="15,40,15,15" />
-            </ui:MyCard>
-
             <ui:MyCard x:Name="CardAchievement"
                        Margin="0,0,0,15"
                        CanSwap="True"
