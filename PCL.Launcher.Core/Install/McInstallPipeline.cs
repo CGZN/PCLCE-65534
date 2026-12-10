@@ -23,7 +23,8 @@ public static class McInstallPipeline
 
     /// <summary>
     /// 校验安装组合。返回本地化错误信息；返回 <see langword="null" /> 表示组合可安装。
-    /// 该方法不是“功能白名单”，只拒绝会互相破坏或物理上无法共存的组合。
+    /// 该方法不是“功能白名单”：只拒绝“缺少必需依赖”或“该版本不存在”的情况，
+    /// 多个加载器（含 OptiFine）共存时的兼容性问题只在选择界面提示，不影响安装。
     /// </summary>
     public static string? GetCombinationError(McInstallRequest request)
     {
@@ -39,10 +40,6 @@ public static class McInstallPipeline
             ("LabyMod", request.labyModCommitRef is not null)
         };
         var selectedMain = mainLoaders.Where(loader => loader.Selected).ToList();
-        if (selectedMain.Count > 1)
-            return Lang.Text(
-                "Download.Install.Compat.IncompatibleWithLoader",
-                selectedMain[1].Name);
 
         if (selectedMain.Any(loader => loader.Name == "Cleanroom")
             && !string.Equals(minecraftName, "1.12.2", StringComparison.Ordinal))
@@ -58,33 +55,7 @@ public static class McInstallPipeline
         if (request.legacyFabricApi is not null && request.legacyFabricVersion is null)
             return Lang.Text("Download.Install.Compat.RequiresLegacyFabric");
 
-        if (request.liteLoaderEntry is not null
-            && (request.neoForgeEntry is not null
-                || request.neoForgeVersion is not null
-                || request.legacyFabricVersion is not null
-                || request.labyModCommitRef is not null
-                || request.cleanroomEntry is not null
-                || request.cleanroomVersion is not null))
-            return Lang.Text(
-                "Download.Install.Compat.IncompatibleWithLoader",
-                "LiteLoader");
-
-        var hasOptiFine = request.optiFineEntry is not null || request.optiFineVersion is not null;
-        if (hasOptiFine
-            && (request.neoForgeEntry is not null
-                || request.neoForgeVersion is not null
-                || request.labyModCommitRef is not null
-                || request.cleanroomEntry is not null
-                || request.cleanroomVersion is not null))
-            return Lang.Text(
-                "Download.Install.Compat.IncompatibleWithLoader",
-                "OptiFine");
-
-        if (hasOptiFine
-            && request.fabricVersion is not null
-            && McVersionComparer.CompareVersionGe(minecraftName, "1.20.5"))
-            return Lang.Text("Download.Install.Compat.IncompatibleWithOptiFine");
-
+        // 多个加载器（含 OptiFine）共存时的兼容性问题只在选择界面提示，这里不再阻止安装。
         return null;
     }
 
@@ -287,6 +258,7 @@ public static class McInstallPipeline
                     NameVersion = existingOptiFine.NameVersion,
                     ReleaseTime = existingOptiFine.ReleaseTime,
                     RequiredForgeVersion = existingOptiFine.RequiredForgeVersion,
+                    RequiredNeoForgeVersion = existingOptiFine.RequiredNeoForgeVersion,
                     Inherit = inherit
                 };
         }

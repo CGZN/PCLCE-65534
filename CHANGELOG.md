@@ -4,6 +4,26 @@
 
 版本号规则见 [README](README.md#版本号)。
 
+## 65534.10.0.0 — 2026-12-15
+
+### 变更（本分支策略）
+
+- **不再阻止加载器组合**：选择界面不再因兼容性问题拒绝选择或置灰卡片，两个主加载器、OptiFine 与任意加载器都可以同时选中；安装管线的组合校验只保留「缺少必需依赖」与「该版本不存在」两类，其余交给用户自己判断。
+- **不再清空已选项**：选中某个加载器时不再自动清空其它已选加载器及其附属组件。
+- **兼容性只作提示**：卡片上以「已选版本 | 提示」的形式展示，例如「仅兼容特定版本的 Forge」「与 NeoForge 不兼容」。
+
+### 修复（同步上游）
+
+- **OptiFine 对 NeoForge 的兼容**：解析 OptiFine 列表里的 `NeoForge #N` 标记为独立的 `RequiredNeoForgeVersion`，不再把 `NeoN` 塞进 `RequiredForgeVersion`。这同时消除了一处格式化异常——26.3 的 OptiFine K3 声明的是 `NeoForge #118/#119`，旧代码会把 `"Neo118"` 交给 `Convert.ToDouble`；该转换改为 `int.TryParse`。
+- OptiFine 版本列表按已选 Forge / NeoForge 的版本要求排序（符合要求的排在前面，但不隐藏其余版本）；NeoForge 版本列表同理。
+- OptiFine 版本详情新增「仅兼容 NeoForge {0}」；原文案「兼容 Forge {0}」改为「仅兼容 Forge {0}」。
+- `RequiredNeoForgeVersion` 非空时，不再提示「与 OptiFine 不兼容」；仅在声明的版本与所选 NeoForge 对不上时提示「仅兼容特定版本的 NeoForge」。
+
+### 说明
+
+- 以 cherry-pick 方式同步自上游 `10ff8d74`（#4031），保留原作者信息；冲突处按上述「只提示不阻断」策略改写。
+- 新增语言键只补入中英四个完整语言包，`es-ES` / `fr-FR` / `ja-JP` 仍走回退。
+
 ## 65534.9.1.0 — 2026-12-15
 
 ### 修复（同步上游）

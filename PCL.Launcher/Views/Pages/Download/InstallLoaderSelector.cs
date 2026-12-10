@@ -543,7 +543,7 @@ internal sealed class InstallLoaderSelector : IDisposable
             card.Info,
             TextBlock.TextProperty,
             () => GetSelectedText(card.Kind) is { } selectedText
-                ? GetOptiFineForgeNotice(card.Kind) is { } notice
+                ? GetLoaderCombinationNotice(card.Kind) is { } notice
                     ? $"{selectedText}  |  {notice}"
                     : selectedText
                 : GetCardError(card)
@@ -561,21 +561,73 @@ internal sealed class InstallLoaderSelector : IDisposable
     }
 
     /// <summary>
-    ///     已选 OptiFine 与 Forge 组合的兼容性说明（版本号不匹配，或处于 1.13～1.14.3 这一已知不兼容区间）。
-    ///     仅作为提示展示，不再阻止选择或安装。
+    ///     已选加载器之间的兼容性说明，只作提示，不阻止选择、也不清空已选项。
+    ///     OptiFine 自带 NeoForge 版本要求（<see cref="GameDownload.DlOptiFineListEntry.RequiredNeoForgeVersion" />）时，
+    ///     不再提示与 OptiFine 不兼容；仅在声明的版本与当前选择对不上时说明“仅兼容特定版本”。
     /// </summary>
-    private string? GetOptiFineForgeNotice(InstallLoaderKind kind)
+    private string? GetLoaderCombinationNotice(InstallLoaderKind kind)
     {
-        if (kind is not (InstallLoaderKind.Forge or InstallLoaderKind.OptiFine))
-            return null;
-        if (Selection.OptiFine is not { } optiFine || Selection.Forge is not { } forge)
-            return null;
-        if (McVersionComparer.CompareVersionGe(MinecraftName ?? "", "1.13")
-            && McVersionComparer.CompareVersionGe("1.14.3", MinecraftName ?? ""))
-            return Lang.Text("Download.Install.Compat.IncompatibleWithLoader", "Forge");
-        return IsOptiFineSuitForForge(optiFine, forge)
-            ? null
-            : Lang.Text("Download.Install.Compat.CompatForgeSpecificOnly");
+        if (Selection.OptiFine is { } optiFine)
+        {
+            if ((kind is InstallLoaderKind.NeoForge or InstallLoaderKind.OptiFine)
+                && Selection.NeoForge is { } neoForge)
+                return optiFine.RequiredNeoForgeVersion is null
+                    ? Lang.Text("Download.Install.Compat.IncompatibleWithOptiFine")
+                    : IsOptiFineSuitForNeoForge(optiFine, neoForge)
+                        ? null
+                        : Lang.Text("Download.Install.Compat.CompatNeoForgeSpecificOnly");
+
+            if ((kind is InstallLoaderKind.Forge or InstallLoaderKind.OptiFine)
+                && Selection.Forge is { } forge)
+            {
+                if (McVersionComparer.CompareVersionGe(MinecraftName ?? "", "1.13")
+                    && McVersionComparer.CompareVersionGe("1.14.3", MinecraftName ?? ""))
+                    return Lang.Text("Download.Install.Compat.IncompatibleWithLoader", "Forge");
+                return IsOptiFineSuitForForge(optiFine, forge)
+                    ? null
+                    : Lang.Text("Download.Install.Compat.CompatForgeSpecificOnly");
+            }
+        }
+
+        if (GetMainLoaderConflict(kind) is { } conflict)
+            return Lang.Text("Download.Install.Compat.IncompatibleWithLoader", conflict);
+        return GetIncompatiblePartner(kind) switch
+        {
+            null => null,
+            "OptiFine" => Lang.Text("Download.Install.Compat.IncompatibleWithOptiFine"),
+            "LiteLoader" => Lang.Text("Download.Install.Compat.IncompatibleWithLiteLoader"),
+            var partner => Lang.Text("Download.Install.Compat.IncompatibleWithLoader", partner)
+        };
+    }
+
+    /// <summary>与当前卡片已知存在兼容性问题、且已选中的另一个组件名；没有则返回 <see langword="null" />。</summary>
+    private string? GetIncompatiblePartner(InstallLoaderKind kind)
+    {
+        var hasOptiFine = Selection.OptiFine is not null;
+        var hasLiteLoader = Selection.LiteLoader is not null;
+        var hasCleanroom = Selection.Cleanroom is not null;
+        var hasLabyMod = Selection.LabyModCommitRef is not null;
+        var modernFabricWithOptiFine = Selection.FabricVersion is not null
+            && McVersionComparer.CompareVersionGe(MinecraftName ?? "", "1.20.5");
+        return kind switch
+        {
+            InstallLoaderKind.OptiFine when hasCleanroom => "Cleanroom",
+            InstallLoaderKind.OptiFine when hasLabyMod => "LabyMod",
+            InstallLoaderKind.OptiFine when hasLiteLoader => "LiteLoader",
+            InstallLoaderKind.OptiFine when modernFabricWithOptiFine => "Fabric",
+            InstallLoaderKind.Cleanroom when hasOptiFine => "OptiFine",
+            InstallLoaderKind.Cleanroom when hasLiteLoader => "LiteLoader",
+            InstallLoaderKind.LabyMod when hasOptiFine => "OptiFine",
+            InstallLoaderKind.LabyMod when hasLiteLoader => "LiteLoader",
+            InstallLoaderKind.LiteLoader when hasOptiFine => "OptiFine",
+            InstallLoaderKind.LiteLoader when Selection.NeoForge is not null => "NeoForge",
+            InstallLoaderKind.LiteLoader when Selection.LegacyFabricVersion is not null =>
+                "Legacy Fabric",
+            InstallLoaderKind.LiteLoader when hasLabyMod => "LabyMod",
+            InstallLoaderKind.LiteLoader when hasCleanroom => "Cleanroom",
+            InstallLoaderKind.LegacyFabric when hasLiteLoader => "LiteLoader",
+            _ => null
+        };
     }
 
     private string? GetSelectedText(InstallLoaderKind kind)
@@ -652,10 +704,6 @@ internal sealed class InstallLoaderSelector : IDisposable
         if (MinecraftName is null)
             return null;
 
-        var conflict = GetMainLoaderConflict(card.Kind);
-        if (conflict is not null)
-            return Lang.Text("Download.Install.Compat.IncompatibleWithLoader", conflict);
-
         return card.Kind switch
         {
             InstallLoaderKind.Forge => GetForgeError(),
@@ -728,10 +776,6 @@ internal sealed class InstallLoaderSelector : IDisposable
     {
         if (MinecraftName != "1.12.2")
             return Lang.Text("Download.Install.State.NoVersion");
-        if (Selection.OptiFine is not null)
-            return Lang.Text("Download.Install.Compat.IncompatibleWithOptiFine");
-        if (Selection.LiteLoader is not null)
-            return Lang.Text("Download.Install.Compat.IncompatibleWithLiteLoader");
         var loaderError = GetListError(InstallLoaderKind.Cleanroom);
         if (loaderError is not null)
             return loaderError;
@@ -742,8 +786,6 @@ internal sealed class InstallLoaderSelector : IDisposable
 
     private string? GetNeoForgeError()
     {
-        if (Selection.OptiFine is not null)
-            return Lang.Text("Download.Install.Compat.IncompatibleWithOptiFine");
         var loaderError = GetListError(InstallLoaderKind.NeoForge);
         if (loaderError is not null)
             return loaderError;
@@ -754,9 +796,6 @@ internal sealed class InstallLoaderSelector : IDisposable
 
     private string? GetFabricError()
     {
-        if (Selection.OptiFine is not null
-            && McVersionComparer.CompareVersionGe(MinecraftName ?? "", "1.20.5"))
-            return Lang.Text("Download.Install.Compat.IncompatibleWithOptiFine");
         var loaderError = GetListError(InstallLoaderKind.Fabric);
         if (loaderError is not null)
             return loaderError;
@@ -772,8 +811,6 @@ internal sealed class InstallLoaderSelector : IDisposable
 
     private string? GetLegacyFabricError()
     {
-        if (Selection.LiteLoader is not null)
-            return Lang.Text("Download.Install.Compat.IncompatibleWithLiteLoader");
         var loaderError = GetListError(InstallLoaderKind.LegacyFabric);
         if (loaderError is not null)
             return loaderError;
@@ -812,10 +849,6 @@ internal sealed class InstallLoaderSelector : IDisposable
 
     private string? GetLabyModError()
     {
-        if (Selection.OptiFine is not null)
-            return Lang.Text("Download.Install.Compat.IncompatibleWithOptiFine");
-        if (Selection.LiteLoader is not null)
-            return Lang.Text("Download.Install.Compat.IncompatibleWithLiteLoader");
         var loaderError = GetListError(InstallLoaderKind.LabyMod);
         if (loaderError is not null)
             return loaderError;
@@ -826,28 +859,14 @@ internal sealed class InstallLoaderSelector : IDisposable
 
     private string? GetOptiFineError()
     {
-        if (Selection.NeoForge is not null
-            || Selection.Cleanroom is not null
-            || Selection.LabyModCommitRef is not null)
-            return Lang.Text(
-                "Download.Install.Compat.IncompatibleWithLoader",
-                Selection.NeoForge is not null
-                    ? "NeoForge"
-                    : Selection.Cleanroom is not null
-                        ? "Cleanroom"
-                        : "LabyMod");
-        if (Selection.FabricVersion is not null
-            && McVersionComparer.CompareVersionGe(MinecraftName ?? "", "1.20.5")
-            && Selection.OptiFabric is null)
-            return Lang.Text("Download.Install.Compat.IncompatibleWithOptiFine");
         var loaderError = GetListError(InstallLoaderKind.OptiFine);
         if (loaderError is not null)
             return loaderError;
+        // 与已选加载器的兼容性只作为提示展示（见 GetLoaderCombinationNotice），不阻止选择，也不清空已选项。
         var versions = GetOptiFineVersions();
-        if (versions.Count == 0)
-            return Lang.Text("Download.Install.State.NoVersion");
-        // 与已选 Forge 的对应关系仅作为列表中的提示，不再阻止选择。
-        return null;
+        return versions.Count == 0
+            ? Lang.Text("Download.Install.State.NoVersion")
+            : null;
     }
 
     private string? GetOptiFabricError()
@@ -871,19 +890,6 @@ internal sealed class InstallLoaderSelector : IDisposable
 
     private string? GetLiteLoaderError()
     {
-        if (Selection.NeoForge is not null
-            || Selection.LegacyFabricVersion is not null
-            || Selection.LabyModCommitRef is not null
-            || Selection.Cleanroom is not null)
-            return Lang.Text(
-                "Download.Install.Compat.IncompatibleWithLoader",
-                Selection.NeoForge is not null
-                    ? "NeoForge"
-                    : Selection.LegacyFabricVersion is not null
-                        ? "Legacy Fabric"
-                        : Selection.LabyModCommitRef is not null
-                            ? "LabyMod"
-                            : "Cleanroom");
         var loaderError = GetListError(InstallLoaderKind.LiteLoader);
         if (loaderError is not null)
             return loaderError;
@@ -1368,8 +1374,13 @@ internal sealed class InstallLoaderSelector : IDisposable
                 Lang.Text(
                     "Download.Version.ReleaseDate",
                     Lang.Date(releaseTime, "d")));
-        if (entry.RequiredForgeVersion is null)
+        if (entry.RequiredForgeVersion is null && entry.RequiredNeoForgeVersion is null)
             parts.Add(Lang.Text("Download.Version.Optifine.IncompatibleForge"));
+        else if (entry.RequiredNeoForgeVersion is { } neoVersion)
+            parts.Add(
+                Lang.Text(
+                    "Download.Version.Optifine.CompatibleNeoForge",
+                    neoVersion));
         else if (!string.IsNullOrEmpty(entry.RequiredForgeVersion))
             parts.Add(
                 Lang.Text(
@@ -1585,24 +1596,19 @@ internal sealed class InstallLoaderSelector : IDisposable
         {
             case InstallLoaderKind.Forge:
                 Selection.Forge = (GameDownload.DlForgeVersionEntry)entry;
-                ClearMainOtherThan(kind);
                 break;
             case InstallLoaderKind.Cleanroom:
                 Selection.Cleanroom = (GameDownload.DlCleanroomListEntry)entry;
-                ClearMainOtherThan(kind);
                 break;
             case InstallLoaderKind.NeoForge:
                 Selection.NeoForge = (GameDownload.DlNeoForgeListEntry)entry;
-                ClearMainOtherThan(kind);
                 break;
             case InstallLoaderKind.Fabric:
                 Selection.FabricVersion = ((JsonObject)entry)["version"]?.ToString();
-                ClearMainOtherThan(kind);
                 _autoFabricApi = false;
                 break;
             case InstallLoaderKind.LegacyFabric:
                 Selection.LegacyFabricVersion = ((JsonObject)entry)["version"]?.ToString();
-                ClearMainOtherThan(kind);
                 _autoLegacyFabricApi = false;
                 break;
             case InstallLoaderKind.FabricApi:
@@ -1622,7 +1628,6 @@ internal sealed class InstallLoaderSelector : IDisposable
                 Selection.LabyModChannel = choice.Channel;
                 Selection.LabyModCommitRef = choice.CommitReference;
                 Selection.LabyModVersion = choice.Version;
-                ClearMainOtherThan(kind);
                 break;
             case InstallLoaderKind.OptiFine:
                 Selection.OptiFine = (GameDownload.DlOptiFineListEntry)entry;
@@ -1641,37 +1646,6 @@ internal sealed class InstallLoaderSelector : IDisposable
         NotifyChanged();
     }
 
-    private void ClearMainOtherThan(InstallLoaderKind selected)
-    {
-        if (selected != InstallLoaderKind.Forge)
-            Selection.Forge = null;
-        if (selected != InstallLoaderKind.Cleanroom)
-            Selection.Cleanroom = null;
-        if (selected != InstallLoaderKind.NeoForge)
-            Selection.NeoForge = null;
-        if (selected != InstallLoaderKind.Fabric)
-        {
-            Selection.FabricVersion = null;
-            Selection.FabricApi = null;
-            Selection.OptiFabric = null;
-            _autoFabricApi = false;
-            _autoOptiFabric = false;
-        }
-
-        if (selected != InstallLoaderKind.LegacyFabric)
-        {
-            Selection.LegacyFabricVersion = null;
-            Selection.LegacyFabricApi = null;
-            _autoLegacyFabricApi = false;
-        }
-
-        if (selected != InstallLoaderKind.LabyMod)
-        {
-            Selection.LabyModChannel = null;
-            Selection.LabyModCommitRef = null;
-            Selection.LabyModVersion = null;
-        }
-    }
 
     private void ClearKind(InstallLoaderKind kind)
     {
@@ -1882,11 +1856,15 @@ internal sealed class InstallLoaderSelector : IDisposable
 
     private List<GameDownload.DlNeoForgeListEntry> GetNeoForgeVersions()
     {
+        var optiFine = Selection.OptiFine;
         return
         [
             .. (GameDownload.DlNeoForgeListLoader.output.Value ?? [])
             .Where(version => version.Inherit == MinecraftName)
-            .OrderByDescending(version => version)
+            // 符合已选 OptiFine 要求的版本排在前面，但不隐藏其余版本。
+            .OrderByDescending(version =>
+                optiFine is not null && IsOptiFineSuitForNeoForge(optiFine, version))
+            .ThenByDescending(version => version)
         ];
     }
 
@@ -1910,12 +1888,15 @@ internal sealed class InstallLoaderSelector : IDisposable
                 StringComparison.OrdinalIgnoreCase))
             .ToList();
         var forge = Selection.Forge;
+        var neoForge = Selection.NeoForge;
         return
         [
             .. versions
                 .OrderBy(version => version.IsPreview)
                 .ThenByDescending(version =>
                     forge is not null && IsOptiFineSuitForForge(version, forge))
+                .ThenByDescending(version =>
+                    neoForge is not null && IsOptiFineSuitForNeoForge(version, neoForge))
                 .ThenByDescending(
                     version => version.DisplayName ?? version.NameVersion ?? "",
                     new McVersionComparer.VersionComparer())
@@ -2047,8 +2028,24 @@ internal sealed class InstallLoaderSelector : IDisposable
                     forge.version.ToString(),
                     optiFine.RequiredForgeVersion)
                 == 0;
-        return Math.Abs(forge.version.Revision - Convert.ToDouble(optiFine.RequiredForgeVersion))
-            < 0.01d;
+        return int.TryParse(optiFine.RequiredForgeVersion, out var revision)
+            && forge.version.Revision == revision;
+    }
+
+    private static bool IsOptiFineSuitForNeoForge(
+        GameDownload.DlOptiFineListEntry optiFine,
+        GameDownload.DlNeoForgeListEntry neoForge)
+    {
+        if (!string.Equals(neoForge.Inherit ?? "", optiFine.Inherit ?? "", StringComparison.Ordinal))
+            return false;
+        var neoVersion = optiFine.RequiredNeoForgeVersion;
+        if (neoVersion is null)
+            return false;
+        if (neoVersion.Contains('.'))
+            return McVersionComparer.CompareVersion(neoForge.version.ToString(), neoVersion) == 0;
+        return int.TryParse(neoVersion, out var revision)
+            && int.TryParse(neoForge.version.ToString().Split('.').Last(), out var last)
+            && last == revision;
     }
 
     private static string NormalizeGameVersion(string version)
