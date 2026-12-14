@@ -2245,6 +2245,7 @@
     <sys:String x:Key="Minecraft.Launch.Stage.ExtractNatives">Extract natives</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.GetArguments">Get launch arguments</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.GetJava">Get Java</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Stage.LoggingConfig">Fetch logging config</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.Login">Login</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.PreLaunch">Pre-launch processing</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.Root">Minecraft launch</sys:String>

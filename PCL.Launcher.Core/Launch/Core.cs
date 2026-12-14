@@ -13,6 +13,7 @@ public static partial class GameLaunch
 
     public const string LaunchStageLoginId = "Launch:Login";
     public const string LaunchStageGetJavaId = "Launch:GetJava";
+    public const string LaunchStageLoggingConfigId = "Launch:LoggingConfig";
     public const string LaunchStageCompleteFilesId = "Launch:CompleteFiles";
     public const string LaunchStageGetArgumentsId = "Launch:GetArguments";
     public const string LaunchStageExtractNativesId = "Launch:ExtractNatives";
@@ -381,8 +382,8 @@ public static partial class GameLaunch
 
     private static List<Loading.LoaderBase> _CreateGameFileLoaders(bool skipClientDownloads)
     {
-        return
-        [
+        var loaders = new List<Loading.LoaderBase>
+        {
             new Loading.LoaderTask<int, int>(
                 Lang.Text("Minecraft.Launch.Stage.GetJava"),
                 McLaunchJava)
@@ -392,7 +393,18 @@ public static partial class GameLaunch
                 Identifier = LaunchStageGetJavaId,
                 DisplayNameFactory = () => Lang.Text("Minecraft.Launch.Stage.GetJava")
             },
-            mcLoginLoader,
+            mcLoginLoader
+        };
+
+        // 官方日志配置需在装配启动参数前就绪，否则无法把配置路径传给 JVM
+        if (!skipClientDownloads)
+        {
+            var loggingLoader = _CreateLoggingConfigLoader();
+            if (loggingLoader is not null)
+                loaders.Add(loggingLoader);
+        }
+
+        loaders.Add(
             new Loading.LoaderCombo<string>(
                 Lang.Text("Minecraft.Launch.Stage.CompleteFiles"),
                 skipClientDownloads
@@ -406,7 +418,8 @@ public static partial class GameLaunch
                 show = false,
                 Identifier = LaunchStageCompleteFilesId,
                 DisplayNameFactory = () => Lang.Text("Minecraft.Launch.Stage.CompleteFiles")
-            },
+            });
+        loaders.Add(
             new Loading.LoaderTask<string, List<Libraries.McLibToken>>(
                 Lang.Text("Minecraft.Launch.Stage.GetArguments"),
                 McLaunchArgumentMain)
@@ -414,8 +427,35 @@ public static partial class GameLaunch
                 ProgressWeight = 2d,
                 Identifier = LaunchStageGetArgumentsId,
                 DisplayNameFactory = () => Lang.Text("Minecraft.Launch.Stage.GetArguments")
-            }
-        ];
+            });
+
+        return loaders;
+    }
+
+    /// <summary>
+    /// 版本 JSON 声明了 <c>logging.client</c> 且本地缺失时，启动前确保官方日志配置就绪。
+    /// 下载失败只记录日志，不中断启动。
+    /// </summary>
+    private static Loading.LoaderBase? _CreateLoggingConfigLoader()
+    {
+        var instance = InstanceList.McMcInstanceSelected!;
+        if (LoggingConfig.GetClientConfig(instance) is null || LoggingConfig.IsReady(instance))
+            return null;
+
+        return new Loading.LoaderTask<string, string>(
+            Lang.Text("Minecraft.Launch.Stage.LoggingConfig"),
+            task =>
+            {
+                if (LoggingConfig.TryEnsure(instance))
+                    task.output = "";
+            })
+        {
+            ProgressWeight = 1d,
+            block = false,
+            show = false,
+            Identifier = LaunchStageLoggingConfigId,
+            DisplayNameFactory = () => Lang.Text("Minecraft.Launch.Stage.LoggingConfig")
+        };
     }
 
     private static List<Loading.LoaderBase> _CreateProcessLoaders()

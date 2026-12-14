@@ -2190,6 +2190,7 @@
     <sys:String x:Key="Minecraft.Launch.Stage.ExtractNatives">解壓縮檔</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.GetArguments">取得啟動參數</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.GetJava">取得 Java</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Stage.LoggingConfig">取得日誌設定</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.Login">登入</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.PreLaunch">預啟動處理</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.Root">Minecraft 啟動</sys:String>

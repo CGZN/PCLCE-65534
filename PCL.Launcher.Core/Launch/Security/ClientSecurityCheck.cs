@@ -41,7 +41,14 @@ public static class ClientSecurityCheck
         if (!vulnerable)
             return;
 
-        // 已注入官方修补配置时风险已被缓解，只在日志里说明，不再打扰用户
+        // 版本 JSON 已声明官方日志配置（Mojang 的修复通道）时，直接按官方配置处理
+        if (LoggingConfig.GetArgument(instance) is not null)
+        {
+            GameLaunch.McLaunchLog("[Security] 已使用版本 JSON 的官方日志配置，跳过提示");
+            return;
+        }
+
+        // 已注入内置修补配置时风险已被缓解，只在日志里说明，不再打扰用户
         if (Log4jSecurity.GetMitigationConfigPath(instance) is not null)
         {
             GameLaunch.McLaunchLog("[Security] 已为当前实例注入 Log4j 修补配置，跳过提示");

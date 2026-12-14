@@ -36,8 +36,8 @@ public static partial class GameLaunch
         dataList.Add("-cp ${classpath}");
 
         _AddAuthlibInjectorJvmArgsOld(dataList);
-        _AddLegacyLog4jFixJvmArgs(dataList, instance);
         _AddDebugLog4jConfigJvmArgs(dataList, instance);
+        _AddLog4jMitigationJvmArgs(dataList, instance);
         _AddRendererJvmArgs(dataList);
         _AddProxyJvmArgs(dataList, instance);
         _AddLegacyFixJvmArgs(dataList, instance);
@@ -122,13 +122,22 @@ public static partial class GameLaunch
     }
 
     /// <summary>
-    /// 为 1.7.2–1.16.5 注入 Log4j 修补配置，缓解 <c>-Dlog4j2.formatMsgNoLookups</c> 无效的问题。
+    /// 装配 Log4j 日志配置参数：优先使用版本 JSON 声明的官方配置（<c>logging</c> 字段），
+    /// 其次为 1.7.2–1.16.5 注入内置的修补配置。
     /// </summary>
-    private static void _AddLegacyLog4jFixJvmArgs(List<string> dataList, McInstance instance)
+    private static void _AddLog4jMitigationJvmArgs(List<string> dataList, McInstance instance)
     {
-        // 用户或整合包已自行指定配置时不干预
+        // 用户/整合包已指定配置，或已由调试级配置占用时不再干预
         if (dataList.Any(arg => arg.Contains("-Dlog4j.configurationFile", StringComparison.OrdinalIgnoreCase)))
             return;
+
+        var officialArgument = LoggingConfig.GetArgument(instance);
+        if (officialArgument is not null)
+        {
+            LauncherCommon.Log($"[Security] 使用版本 JSON 的日志配置：{officialArgument}", LauncherLogLevel.Debug);
+            dataList.Insert(0, officialArgument);
+            return;
+        }
 
         var configPath = Log4jSecurity.GetMitigationConfigPath(instance);
         if (configPath is null)
@@ -236,8 +245,8 @@ public static partial class GameLaunch
 
         _AddAuthlibInjectorJvmArgsNew(dataList);
         _AddLwjglUnsafeAgentJvmArgs(dataList);
-        _AddLegacyLog4jFixJvmArgs(dataList, instance);
         _AddDebugLog4jConfigJvmArgs(dataList, instance);
+        _AddLog4jMitigationJvmArgs(dataList, instance);
         _AddRendererJvmArgs(dataList);
         _AddProxyJvmArgs(dataList, instance);
         _AddJavaWrapperJvmArgs(dataList);
