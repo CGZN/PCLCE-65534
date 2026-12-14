@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="PCL.Launcher/Assets/Images/icon.svg" alt="Logo" width="80" height="80">
+<img src="PCL.Launcher/Assets/Images/brand-wordmark.svg" alt="PCLCE-65534" width="320" height="56">
 
 # PCLCE-65534
 
