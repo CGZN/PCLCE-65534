@@ -40,10 +40,9 @@ This branch currently tracks **PCL CE 2.12.1**.
 ### Privacy and network access
 
 - Removed telemetry reporting, the region policy module, and the Link / EasyTier multiplayer modules.
-- With announcements set to "disable all", the launcher no longer contacts the announcement data source. DoH no longer uses community resolvers either — only `doh.pub` and `cloudflare-dns.com` remain.
 - Removed the community notice card on the launch page, the snapshot-build promo banner in Personalization, and the "let's go international" banner plus translation platform entry in Language settings.
 
-> The DoH server list is fixed when the process starts, so changing the announcement setting requires a restart.
+The announcement data source and the community DoH server (`doh.pysio.online`) are used normally; no domain-level restrictions are applied.
 
 ### Launch security
 
@@ -68,6 +67,7 @@ This addresses "version JSON never refreshes after installation". For example, a
 
 ### Other
 
+- The title bar brand is now plain white `PCLCE-65534` text in DengXian; the PCL mark and CE badge are gone.
 - The About page shows `PCLCE-65534` and links source code to this repository.
 - The Minecraft purchase prompt required by the PCL license is kept: skipped when a Microsoft profile exists, otherwise shown with a "maybe later" option that does not block launch.
 

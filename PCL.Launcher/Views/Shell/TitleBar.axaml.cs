@@ -36,6 +36,7 @@ public partial class TitleBar : UserControl
     {
         InitializeComponent();
         _defaultHeight = PanTitle.Height;
+        LabBranchLogo.FontFamily = LaunchFonts.TitleBrandFont;
         BuildMainTabs();
         AddHandler(
             PointerPressedEvent,
@@ -92,12 +93,11 @@ public partial class TitleBar : UserControl
     public void RefreshTitleAppearance()
     {
         var type = EffectiveTitleType();
-        ShapeTitleLogo.IsVisible = type == 1;
+        LabBranchLogo.IsVisible = type == 1;
         ShapeHMCLTitleLogo.IsVisible = type == 4;
         BtnTitleHelp.IsVisible = type == 4;
         LabTitleLogo.IsVisible = type == 2;
         ImageTitleLogo.IsVisible = type == 3;
-        if (type != 4) CELogo.IsVisible = type != 0;
 
         if (type == 2) LabTitleLogo.Text = Config.Preference.WindowTitleCustomText;
         if (type == 3)

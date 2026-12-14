@@ -28,8 +28,8 @@ public static class AnnouncementService
 
     public static void Load()
     {
-        // 关闭全部公告时必须直接返回：两个公告数据源（含 staticassets.naids.com）
-        // 以及社区 DoH 服务器都不得被访问，因此这里不能做任何预热或连通性探测。
+        // 关闭全部公告时无需拉取：公告数据源（含 staticassets.naids.com）按用户设置正常工作，
+        // 此处仅遵循「关闭所有公告」的语义，不涉及任何域名层面的限制。
         if (States.System.AnnounceSolution > 1)
             return;
 

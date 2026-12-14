@@ -4,6 +4,17 @@
 
 版本号规则见 [README](README.md#版本号)。
 
+## 65534.8 — 2026-12-15
+
+### 变更
+
+- 标题栏左侧品牌标识改为白色等线体（DengXian）文字 `PCLCE-65534`，替换原有的 PCL 图形标识并移除 CE 徽章。字体缺失时依次回退到微软雅黑与内嵌字体。
+
+### 恢复
+
+- 恢复对社区 DoH 服务器 `doh.pysio.online` 的访问，DoH 重新使用 `doh.pub`、`doh.pysio.online`、`cloudflare-dns.com` 三源竞速，不再按公告设置裁剪。
+- 公告数据源（含 `staticassets.naids.com`）恢复为不受额外限制的正常访问。
+
 ## 65534.7 — 2026-12-14
 
 ### 移除

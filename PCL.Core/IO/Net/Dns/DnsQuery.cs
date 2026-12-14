@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -10,7 +9,6 @@ using Ae.Dns.Client;
 using Ae.Dns.Protocol;
 using Ae.Dns.Protocol.Enums;
 using Ae.Dns.Protocol.Records;
-using PCL.Core.App;
 using PCL.Core.IO.Net.Http;
 using PCL.Core.Logging;
 
@@ -30,31 +28,22 @@ public class DnsQuery : IDisposable
         {
             Proxy = HttpProxyManager.Instance
         };
-        // 公告被完全关闭时，不再访问 PCL CE 社区提供的 DoH 服务器，
-        // 保证此时的联网行为与社区服务无关（设置在启动时读取，修改后需重启生效）。
-        var useCommunityDoh = States.System.AnnounceSolution <= 1;
-
-        var clients = new List<HttpClient>
-        {
-            new(proxyHandler)
+        // 使用Ae.Dns创建DoH客户端，支持多个DoH服务器
+        _httpClients =
+        [
+            new HttpClient(proxyHandler)
             {
                 BaseAddress = new Uri("https://doh.pub/")
-            }
-        };
-        if (useCommunityDoh)
-            clients.Add(
-                new HttpClient(proxyHandler)
-                {
-                    BaseAddress = new Uri("https://doh.pysio.online/")
-                });
-        clients.Add(
+            },
+            new HttpClient(proxyHandler)
+            {
+                BaseAddress = new Uri("https://doh.pysio.online/")
+            },
             new HttpClient(proxyHandler)
             {
                 BaseAddress = new Uri("https://cloudflare-dns.com/")
-            });
-
-        _httpClients = [.. clients];
-        // 使用Ae.Dns创建DoH客户端，支持多个DoH服务器
+            }
+        ];
         _resolver = new DnsCachingClient(
             new WeightedDnsRacerClient(2, _httpClients.Select(static x => new DnsHttpClient(x)).ToArray<IDnsClient>()),
             new MemoryCache("DoH Query Cache"));
