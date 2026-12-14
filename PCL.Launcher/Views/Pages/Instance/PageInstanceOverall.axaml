@@ -206,6 +206,15 @@
                                          Command="{Binding CheckFilesCommand}"
                                          Text="{loc:Loc Instance.Overall.Manage.RepairFiles}"
                                          ToolTip.Tip="{loc:Loc Instance.Overall.Manage.RepairFiles.ToolTip}" />
+                            <ui:MyButton x:Name="BtnManageSyncJson"
+                                         MinWidth="140"
+                                         Height="35"
+                                         Margin="0,7,20,0"
+                                         Padding="13,0"
+                                         Command="{Binding SyncVersionJsonCommand}"
+                                         IsEnabled="{Binding SyncVersionJsonButtonEnabled}"
+                                         Text="{loc:Loc Instance.Overall.Manage.SyncVersionJson}"
+                                         ToolTip.Tip="{loc:Loc Instance.Overall.Manage.SyncVersionJson.ToolTip}" />
                             <ui:MyButton x:Name="BtnManageRestore"
                                          MinWidth="140"
                                          Height="35"

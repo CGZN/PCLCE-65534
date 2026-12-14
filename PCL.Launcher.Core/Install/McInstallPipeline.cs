@@ -237,6 +237,14 @@ public static class McInstallPipeline
                 });
         loaders.Add(
             new Loading.LoaderTask<int, int>(
+                Lang.Text("Minecraft.Download.Stage.CheckVersionSecurity"),
+                _ => VersionJsonSync.WarnIfFreeTypeOutdated(new McInstance(instanceFolder)))
+            {
+                ProgressWeight = 0.1d,
+                show = false
+            });
+        loaders.Add(
+            new Loading.LoaderTask<int, int>(
                 Lang.Text("Minecraft.Download.Stage.DeleteIgnoreFlag"),
                 _ => DeleteIgnoreFlag(instanceFolder))
             {

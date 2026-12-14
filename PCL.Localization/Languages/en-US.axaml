@@ -1067,6 +1067,18 @@
     <sys:String x:Key="Instance.Overall.Manage.Reinstall.ToolTip">Re-download installation information for this instance from the internet and perform automatic installation.&#xA;Your saves, mods, resource packs, etc. will not be lost.&#xA;If the game cannot start due to missing Libraries or other resources, try this option.</sys:String>
     <sys:String x:Key="Instance.Overall.Manage.RepairFiles">Repair files</sys:String>
     <sys:String x:Key="Instance.Overall.Manage.RepairFiles.ToolTip">Check whether the dependencies of the instance are intact, and re-download the missing or corrupted index and assets files.&#xA;If you encounter missing sounds in game, try this option.</sys:String>
+    <sys:String x:Key="Instance.Overall.Manage.SyncVersionJson">Verify version file</sys:String>
+    <sys:String x:Key="Instance.Overall.Manage.SyncVersionJson.ToolTip">Compare the vanilla JSON of this instance with the official version manifest. Only libraries, asset index, download info and logging config are synced.&#xA;Loaders, modpack contents and personal settings are left untouched.</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Dialog.Title">Version file differences</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Dialog.Content">The version file of vanilla {0} differs from the official manifest:&#xA;&#xA;{1}&#xA;&#xA;Only the fields above will be updated; loaders and personal settings are not affected. A .pclbak backup is created next to the file. Continue?</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Hint.UpToDate">The version file of {0} already matches the official one</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Hint.Success">Updated the version file of {0}; it takes effect on the next launch</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Hint.Failed">Failed to update the version file: {0}</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Hint.Unavailable">Unable to verify the version file: {0}</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Reason.NoVanilla">Could not determine the vanilla version of this instance</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Reason.NoLocalJson">Vanilla version file is missing: {0}.json</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Reason.NotFoundInManifest">Version {0} is not present in the official manifest</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Reason.NothingToApply">There is nothing to write</sys:String>
     <sys:String x:Key="Instance.Overall.Manage.TestGame">Test game</sys:String>
     <sys:String x:Key="Instance.Overall.Manage.Title">Advanced options</sys:String>
 
@@ -2064,6 +2076,7 @@
     <sys:String x:Key="Minecraft.Download.Stage.VanillaJsonDownload">Download Vanilla JSON</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.VanillaLibrariesDownload">Download Vanilla libraries</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.WaitVanillaDownload">Wait for Vanilla download</sys:String>
+    <sys:String x:Key="Minecraft.Download.Stage.CheckVersionSecurity">Check version security</sys:String>
 
     <!-- Minecraft.Error -->
 

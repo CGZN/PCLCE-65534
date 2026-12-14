@@ -58,6 +58,9 @@ public partial class PageInstanceOverallViewModel : ViewModelBase
 
     [ObservableProperty] public partial bool DeleteButtonEnabled { get; set; } = true;
 
+    /// <summary>校验版本文件期间禁用按钮，避免重复触发联网对比。</summary>
+    [ObservableProperty] public partial bool SyncVersionJsonButtonEnabled { get; set; } = true;
+
     public McInstance? Instance { get; private set; }
 
     public Comp.CompProject? ModpackProject { get; private set; }
@@ -574,6 +577,75 @@ public partial class PageInstanceOverallViewModel : ViewModelBase
         catch (Exception ex)
         {
             ReportError(ex);
+        }
+    }
+
+    /// <summary>
+    /// 对照官方版本清单检查原版版本文件，仅同步库、资源索引、下载信息与日志配置。
+    /// 不会自动升级整组原生库，也不会触碰加载器与个人设置。
+    /// </summary>
+    [RelayCommand]
+    public async Task SyncVersionJsonAsync()
+    {
+        if (Instance is not { } instance)
+            return;
+
+        try
+        {
+            SyncVersionJsonButtonEnabled = false;
+            var result = await Task.Run(() => VersionJsonSync.Check(instance));
+            switch (result.State)
+            {
+                case VersionJsonSyncState.UpToDate:
+                    HintService.Show(
+                        Hints.Success(
+                            Lang.Text(
+                                "Instance.Overall.SyncVersionJson.Hint.UpToDate",
+                                result.VanillaName)));
+                    return;
+
+                case VersionJsonSyncState.Unavailable:
+                    HintService.Show(
+                        Hints.Error(
+                            Lang.Text(
+                                "Instance.Overall.SyncVersionJson.Hint.Unavailable",
+                                result.Reason ?? string.Empty)));
+                    return;
+            }
+
+            var dialog = await DialogService.Instance.ShowAsync(new TextDialogRequest
+            {
+                Title = Lang.Text("Instance.Overall.SyncVersionJson.Dialog.Title"),
+                Content = Lang.Text(
+                    "Instance.Overall.SyncVersionJson.Dialog.Content",
+                    result.VanillaName,
+                    string.Join("\n", result.Changes)),
+                Buttons = DialogButtons.OkCancel,
+                IsWarn = true
+            });
+            if (!dialog.IsConfirmed)
+                return;
+
+            var error = await Task.Run(() => VersionJsonSync.Apply(result));
+            if (error is not null)
+            {
+                HintService.Show(
+                    Hints.Error(Lang.Text("Instance.Overall.SyncVersionJson.Hint.Failed", error)));
+                return;
+            }
+
+            HintService.Show(
+                Hints.Success(
+                    Lang.Text("Instance.Overall.SyncVersionJson.Hint.Success", result.VanillaName)));
+            ReloadInstance(instance.Name);
+        }
+        catch (Exception ex)
+        {
+            ReportError(ex);
+        }
+        finally
+        {
+            SyncVersionJsonButtonEnabled = true;
         }
     }
 

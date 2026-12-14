@@ -1067,6 +1067,18 @@
     <sys:String x:Key="Instance.Overall.Manage.Reinstall.ToolTip">重新从互联网获取此实例的安装信息，并执行自动安装。&#xA;你的存档、模组、资源包等信息不会丢失。&#xA;若游戏因 Libraries 等资源缺失无法启动，请尝试此项。</sys:String>
     <sys:String x:Key="Instance.Overall.Manage.RepairFiles">补全文件</sys:String>
     <sys:String x:Key="Instance.Overall.Manage.RepairFiles.ToolTip">校验实例依赖文件是否完整，并重新下载 Assets 索引与缺失、校验失败的文件。&#xA;若游戏缺失音效，请尝试此项。</sys:String>
+    <sys:String x:Key="Instance.Overall.Manage.SyncVersionJson">校验版本文件</sys:String>
+    <sys:String x:Key="Instance.Overall.Manage.SyncVersionJson.ToolTip">对照官方版本清单检查该实例的原版 Json，仅同步库、资源索引、下载信息与日志配置。&#xA;不会改动加载器、整合包内容与个人设置。</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Dialog.Title">版本文件差异</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Dialog.Content">原版 {0} 的版本文件与官方清单存在以下差异：&#xA;&#xA;{1}&#xA;&#xA;仅会更新上述字段，加载器与个人设置不受影响。更新前会在同目录备份为 .pclbak 文件。是否继续？</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Hint.UpToDate">{0} 的版本文件已与官方一致</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Hint.Success">已更新 {0} 的版本文件，下次启动生效</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Hint.Failed">更新版本文件失败：{0}</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Hint.Unavailable">无法校验版本文件：{0}</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Reason.NoVanilla">未能确定该实例对应的原版版本号</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Reason.NoLocalJson">缺少原版版本文件：{0}.json</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Reason.NotFoundInManifest">官方版本清单中没有 {0}</sys:String>
+    <sys:String x:Key="Instance.Overall.SyncVersionJson.Reason.NothingToApply">没有可写入的变更</sys:String>
     <sys:String x:Key="Instance.Overall.Manage.TestGame">测试游戏</sys:String>
     <sys:String x:Key="Instance.Overall.Manage.Title">高级管理</sys:String>
 
@@ -2064,6 +2076,7 @@
     <sys:String x:Key="Minecraft.Download.Stage.VanillaJsonDownload">下载原版 Json 文件</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.VanillaLibrariesDownload">下载原版支持库文件</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.WaitVanillaDownload">等待原版下载</sys:String>
+    <sys:String x:Key="Minecraft.Download.Stage.CheckVersionSecurity">检查版本安全性</sys:String>
 
     <!-- Minecraft.Error -->
 
