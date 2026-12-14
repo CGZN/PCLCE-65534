@@ -13,6 +13,7 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
 [下载](https://github.com/CGZN/PCLCE-65534/releases) |
+[更新日志](CHANGELOG.md) |
 [提交问题](https://github.com/CGZN/PCLCE-65534/issues) |
 [上游 PCL CE](https://github.com/PCL-Community/PCL-CE) |
 [PCL 原版](https://github.com/Meloong-Git/PCL)

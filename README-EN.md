@@ -12,7 +12,8 @@
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
-[Downloads](https://github.com/CGZN/PCLCE-65534/releases) |
+[Download](https://github.com/CGZN/PCLCE-65534/releases) |
+[Changelog](CHANGELOG.md) |
 [Issues](https://github.com/CGZN/PCLCE-65534/issues) |
 [Upstream PCL CE](https://github.com/PCL-Community/PCL-CE) |
 [PCL original](https://github.com/Meloong-Git/PCL)
@@ -30,7 +31,7 @@ The goal of this fork is subtraction and hardening: drop the community services 
 
 ## Versioning
 
-Versions look like `65534.<build>`, for example `65534.7`. The `65534` prefix is fixed so versions never collide with upstream; the suffix increases with each change.
+Versions look like `65534.<build>`. The `65534` prefix is fixed; the suffix increases with each change.
 
 This branch currently tracks **PCL CE 2.12.1**.
 
@@ -74,12 +75,12 @@ This addresses "version JSON never refreshes after installation". For example, a
 
 | Platform | Architecture | Status |
 |---|---|---|
-| Windows 10 1809 (17763)+ / Windows 11 | x64 | ✅ Primary target |
-| Windows 10 1809+ / Windows 11 | ARM64 | ⚠️ Buildable, no artifacts provided |
-| Linux (glibc desktop distributions) | x64 / ARM64 | ⚠️ Buildable, untested |
-| macOS 12+ | ARM64 / x64 | ⚠️ Buildable, untested |
+| Windows 10 1809 (17763)+ / Windows 11 | x64 | ✅ Maintained |
+| Windows 10 1809+ / Windows 11 | ARM64 | ⚠️ Untested |
+| Linux (glibc desktop distributions) | x64 / ARM64 | ⚠️ Untested |
+| macOS 12+ | ARM64 / x64 | ⚠️ Untested |
 
-Requires [.NET 10 Runtime](https://get.dot.net/10). Only framework-dependent Windows x64 builds are published here. Windows 8.1 / 7 and earlier are not supported.
+Requires [.NET 10 Runtime](https://get.dot.net/10). Only framework-dependent Windows x64 builds are published here. Windows 8.1 / 7 and earlier are untested.
 
 ## Building
 
