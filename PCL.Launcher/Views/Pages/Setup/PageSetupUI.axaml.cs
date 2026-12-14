@@ -154,7 +154,6 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
         ComboUiMotdFont.SelectionChanged += (_, _) =>
             WriteIfReady(() => Config.Preference.MotdFont = ComboUiMotdFont.SelectedFontTag);
 
-        BtnLauncherDonate.Click += (_, _) => Basics.OpenPath("https://afdian.com/a/LTCat");
         BtnLogoChange.Click += (_, _) => OnChangeLogo();
         BtnLogoDelete.Click += (_, _) => OnDeleteLogo();
         BtnBackgroundOpen.Click += (_, _) => OpenBackgroundFolder();
@@ -197,7 +196,6 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
             if (_loaded) return;
             _loaded = true;
             Reload();
-            ViewModel.ShowLauncherHint();
         };
     }
 
