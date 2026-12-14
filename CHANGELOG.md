@@ -4,6 +4,14 @@
 
 版本号规则见 [README](README.md#版本号)。
 
+## 65534.10.1.0 — 2026-12-15
+
+### 修复
+
+- **兼容性提示会互相顶掉**：卡片提示改为逐条收集后合并展示（多条用「；」连接），不再只显示最先命中的那一条。此前同时选中 Forge 与 NeoForge 再叠加 OptiFine 时，「与 NeoForge 不兼容」会被 OptiFine 的版本口径提示顶掉，Forge 卡片显示「仅兼容特定版本的 Forge」，NeoForge 卡片则什么也不显示。
+- **要求 NeoForge 的 OptiFine 不再对 Forge 报版本口径**：`RequiredNeoForgeVersion` 非空说明该 OptiFine 构建面向 NeoForge，Forge 一侧不再显示「仅兼容特定版本的 Forge」。
+- OptiFine 既未声明 Forge 版本要求、也未声明 NeoForge 版本要求时，Forge 一侧改显示「不兼容 Forge 和 NeoForge」，不再笼统写成「仅兼容特定版本的 Forge」。
+
 ## 65534.10.0.0 — 2026-12-15
 
 ### 变更（本分支策略）

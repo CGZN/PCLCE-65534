@@ -562,42 +562,62 @@ internal sealed class InstallLoaderSelector : IDisposable
 
     /// <summary>
     ///     已选加载器之间的兼容性说明，只作提示，不阻止选择、也不清空已选项。
+    ///     多条同时成立时一并列出，避免后一条提示顶掉前一条（例如 Forge × NeoForge 与 OptiFine 版本口径）。
     ///     OptiFine 自带 NeoForge 版本要求（<see cref="GameDownload.DlOptiFineListEntry.RequiredNeoForgeVersion" />）时，
-    ///     不再提示与 OptiFine 不兼容；仅在声明的版本与当前选择对不上时说明“仅兼容特定版本”。
+    ///     该构建面向 NeoForge，Forge 一侧不再给出版本口径提示。
     /// </summary>
     private string? GetLoaderCombinationNotice(InstallLoaderKind kind)
     {
+        var notices = new List<string>();
+
+        if (GetMainLoaderConflict(kind) is { } conflict)
+            notices.Add(Lang.Text("Download.Install.Compat.IncompatibleWithLoader", conflict));
+
         if (Selection.OptiFine is { } optiFine)
         {
-            if ((kind is InstallLoaderKind.NeoForge or InstallLoaderKind.OptiFine)
-                && Selection.NeoForge is { } neoForge)
-                return optiFine.RequiredNeoForgeVersion is null
-                    ? Lang.Text("Download.Install.Compat.IncompatibleWithOptiFine")
-                    : IsOptiFineSuitForNeoForge(optiFine, neoForge)
-                        ? null
-                        : Lang.Text("Download.Install.Compat.CompatNeoForgeSpecificOnly");
-
+            // Forge 一侧：要求了 NeoForge 的构建不在这里比版本，其余情况区分“根本不兼容”与“仅兼容特定版本”。
             if ((kind is InstallLoaderKind.Forge or InstallLoaderKind.OptiFine)
-                && Selection.Forge is { } forge)
+                && Selection.Forge is { } forge
+                && optiFine.RequiredNeoForgeVersion is null)
             {
                 if (McVersionComparer.CompareVersionGe(MinecraftName ?? "", "1.13")
                     && McVersionComparer.CompareVersionGe("1.14.3", MinecraftName ?? ""))
-                    return Lang.Text("Download.Install.Compat.IncompatibleWithLoader", "Forge");
-                return IsOptiFineSuitForForge(optiFine, forge)
-                    ? null
-                    : Lang.Text("Download.Install.Compat.CompatForgeSpecificOnly");
+                    notices.Add(
+                        Lang.Text("Download.Install.Compat.IncompatibleWithLoader", "Forge"));
+                else if (optiFine.RequiredForgeVersion is null)
+                    notices.Add(
+                        Lang.Text("Download.Install.Compat.IncompatibleWithForgeAndNeoForge"));
+                else if (!IsOptiFineSuitForForge(optiFine, forge))
+                    notices.Add(Lang.Text("Download.Install.Compat.CompatForgeSpecificOnly"));
+            }
+
+            if ((kind is InstallLoaderKind.NeoForge or InstallLoaderKind.OptiFine)
+                && Selection.NeoForge is { } neoForge)
+            {
+                if (optiFine.RequiredNeoForgeVersion is null)
+                    notices.Add(Lang.Text("Download.Install.Compat.IncompatibleWithOptiFine"));
+                else if (!IsOptiFineSuitForNeoForge(optiFine, neoForge))
+                    notices.Add(
+                        Lang.Text("Download.Install.Compat.CompatNeoForgeSpecificOnly"));
             }
         }
 
-        if (GetMainLoaderConflict(kind) is { } conflict)
-            return Lang.Text("Download.Install.Compat.IncompatibleWithLoader", conflict);
-        return GetIncompatiblePartner(kind) switch
+        switch (GetIncompatiblePartner(kind))
         {
-            null => null,
-            "OptiFine" => Lang.Text("Download.Install.Compat.IncompatibleWithOptiFine"),
-            "LiteLoader" => Lang.Text("Download.Install.Compat.IncompatibleWithLiteLoader"),
-            var partner => Lang.Text("Download.Install.Compat.IncompatibleWithLoader", partner)
-        };
+            case null:
+                break;
+            case "OptiFine":
+                notices.Add(Lang.Text("Download.Install.Compat.IncompatibleWithOptiFine"));
+                break;
+            case "LiteLoader":
+                notices.Add(Lang.Text("Download.Install.Compat.IncompatibleWithLiteLoader"));
+                break;
+            case var partner:
+                notices.Add(Lang.Text("Download.Install.Compat.IncompatibleWithLoader", partner));
+                break;
+        }
+
+        return notices.Count == 0 ? null : string.Join("；", notices.Distinct());
     }
 
     /// <summary>与当前卡片已知存在兼容性问题、且已选中的另一个组件名；没有则返回 <see langword="null" />。</summary>
