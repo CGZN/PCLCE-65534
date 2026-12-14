@@ -177,9 +177,14 @@ public partial class PageInstanceOverall : MyPageRight
                 if (raw is not MyComboBoxItem item)
                     continue;
                 var tag = item.Tag as string ?? string.Empty;
+                // 配置里可能存相对路径（旧数据）或已补全的资源 URI，两种形态都算命中
                 var matches = ReferenceEquals(item, ItemDisplayLogoCustom)
                     ? string.Equals(logo, customTag, StringComparison.OrdinalIgnoreCase)
-                    : string.Equals(tag, logo, StringComparison.OrdinalIgnoreCase);
+                    : string.Equals(tag, logo, StringComparison.OrdinalIgnoreCase)
+                      || string.Equals(
+                          McInstance.NormalizeLogoPath(tag),
+                          logo,
+                          StringComparison.OrdinalIgnoreCase);
                 if (!matches)
                     continue;
                 ComboDisplayLogo.SelectedItem = item;

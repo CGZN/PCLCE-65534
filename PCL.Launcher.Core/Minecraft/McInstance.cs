@@ -132,6 +132,22 @@ public class McInstance
         }
     }
 
+    /// <summary>
+    ///     规范化实例图标取值，使其可以直接交给图片控件加载： 预设图标（<c>Blocks/xxx.png</c>）补全为打包资源 URI；
+    ///     自定义图标（<c>PCL/Logo.png</c>）、绝对路径与已经是 URI 的取值保持原样。
+    /// </summary>
+    public static string? NormalizeLogoPath(string? logo)
+    {
+        if (string.IsNullOrWhiteSpace(logo))
+            return logo;
+        var normalized = logo.Replace('\\', '/');
+        if (normalized.Contains("://", StringComparison.Ordinal) || Path.IsPathRooted(normalized))
+            return logo;
+        return normalized.StartsWith("Blocks/", StringComparison.OrdinalIgnoreCase)
+            ? LauncherPaths.ImageRoot + normalized
+            : logo;
+    }
+
     /// <summary>该实例的实例文件夹名称。</summary>
     public string Name
     {
@@ -981,6 +997,9 @@ public class McInstance
                         break;
                     }
                 }
+
+            // 预设图标在配置里存的是相对路径（Blocks/xxx.png），交给图片控件前补全为打包资源 URI
+            Logo = NormalizeLogoPath(Logo);
 
             _descNotLoaded = false;
             if (state != McInstanceState.Error)

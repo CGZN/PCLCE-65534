@@ -1,7 +1,7 @@
 {
   "name": "Plain Craft Launcher Community Edition",
   "version": {
-    "base": "65534.10.1.0",
+    "base": "65534.11.0.0",
     "upstream": "2.12.1",
     "suffix": "",
     "code": 524

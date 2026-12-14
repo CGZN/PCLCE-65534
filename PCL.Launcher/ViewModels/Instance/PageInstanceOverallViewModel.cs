@@ -82,7 +82,7 @@ public partial class PageInstanceOverallViewModel : ViewModelBase
         CardTypeIndex = Math.Clamp(States.Instance.CardType[path], 0, 5);
         OnPropertyChanged(nameof(StarText));
         ModsFolderVisible = Instance.Modable;
-        LogoTag = States.Instance.LogoPath[path] ?? string.Empty;
+        LogoTag = McInstance.NormalizeLogoPath(States.Instance.LogoPath[path]) ?? string.Empty;
         IsCustomLogo = States.Instance.IsLogoCustom[path];
     }
 
@@ -302,7 +302,8 @@ public partial class PageInstanceOverallViewModel : ViewModelBase
             {
                 if (File.Exists(customLogoFile))
                     File.Delete(customLogoFile);
-                newLogo = tag;
+                // 预设图标统一存成可直接加载的打包资源 URI，避免配置里留下相对路径导致图标显示不出来
+                newLogo = McInstance.NormalizeLogoPath(tag) ?? tag;
             }
         }
         catch (Exception ex)

@@ -64,7 +64,8 @@ public static partial class InstanceList
                         var hasCachedInfo = false;
 
                         if (!instanceCfg.LogoPathConfig.IsDefault(instance.PathInstance))
-                            instance.Logo = instanceCfg.LogoPath[instance.PathInstance];
+                            instance.Logo = McInstance.NormalizeLogoPath(
+                                instanceCfg.LogoPath[instance.PathInstance]);
 
                         if (!instanceCfg.ReleaseTimeConfig.IsDefault(instance.PathInstance))
                             instance.releaseTime = DateTime.Parse(

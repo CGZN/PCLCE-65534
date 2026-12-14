@@ -47,7 +47,7 @@ internal static class InstanceVersionItem
         {
             item.Logo = instance.Logo.EndsWith(Path.Combine("PCL", "Logo.png"))
                 ? Path.Combine(instance.PathInstance, "PCL", "Logo.png")
-                : instance.Logo;
+                : McInstance.NormalizeLogoPath(instance.Logo) ?? instance.Logo;
         }
         catch (Exception ex)
         {
