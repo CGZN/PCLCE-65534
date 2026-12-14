@@ -2215,14 +2215,25 @@
     <!-- Minecraft.Launch.Precheck -->
 
     <sys:String x:Key="Minecraft.Launch.Precheck.Failed.WithDetail">Launch precheck failed: {0}</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.FreeType.Message">Instance "{0}" uses lwjgl-freetype {1} (FreeType 2.13.2), which is affected by Minecraft2Shell — a native code execution risk triggered by fonts in resource packs.&#xA;&#xA;Do not load resource packs from untrusted sources. In multiplayer, set server resource packs to "Prompt" or "Disabled" and avoid untrusted servers.&#xA;&#xA;The game will still start normally this time.</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.FreeType.Title">Resource pack security notice</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.InstanceError">Minecraft has a problem: {0}</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.InvalidPathChars">Game path cannot contain ! or ; ({0})</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.Log4J.Message">Instance "{0}" uses a Log4j2 version below 2.10, which is affected by Log4Shell (CVE-2021-44228), a remote code execution risk. The -Dlog4j2.formatMsgNoLookups flag injected by the launcher has no effect on this version.&#xA;&#xA;Update Forge or the modpack of this instance to a fixed build (Forge 14.23.5.2856+ for 1.12.2, 36.2.20+ for 1.16.5), or switch to 1.18.1 or newer.&#xA;&#xA;The game will still start normally this time.</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.Log4J.Title">Log4j security notice</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NoInstance">No Minecraft instance selected!</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NoProfile">Please select a profile before launching!</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Back">Back</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Continue">Continue</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Message">The path of instance "{0}" contains characters that may affect the game (non-ASCII characters). Do you still want to launch?&#xA;&#xA;If you are unsure, you can choose "Continue" first, and try modifying the game path if the game crashes shortly after launch.</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Title">Game path check</sys:String>
+
+    <!-- Minecraft.Launch.PurchaseHint -->
+
+    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Later">Nah, maybe next time</sys:String>
+    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Message">It looks like you haven't purchased the game...&#xA;If you think Minecraft is good, consider purchasing it to support the developers... Don't keep freeloading.&#xA;&#xA;This prompt will no longer appear after you verify a valid Microsoft account!</sys:String>
+    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Purchase">Purchase!</sys:String>
+    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Title">Purchase the game?</sys:String>
 
     <!-- Minecraft.Launch.Stage -->
 

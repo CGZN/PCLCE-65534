@@ -109,6 +109,16 @@ public static partial class States
         [ConfigItem<bool>("HintDisableGamePathCheckTip", false)] public partial bool NonAsciiGamePath { get; set; }
 
         /// <summary>
+        /// 启动前的 Log4j 安全提示。
+        /// </summary>
+        [ConfigItem<bool>("HintLaunchLog4J", false)] public partial bool LaunchLog4J { get; set; }
+
+        /// <summary>
+        /// 启动前的 FreeType（Minecraft2Shell）安全提示。
+        /// </summary>
+        [ConfigItem<bool>("HintLaunchFreeType", false)] public partial bool LaunchFreeType { get; set; }
+
+        /// <summary>
         /// 启动时的社区版提示。
         /// </summary>
         [ConfigItem<bool>("UiLauncherCEHint", true)] public partial bool CEMessage { get; set; }

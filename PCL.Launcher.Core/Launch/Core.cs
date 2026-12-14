@@ -31,8 +31,15 @@ public static partial class GameLaunch
         _ValidateLaunchPath();
         _ValidateLaunchInstance();
 
+        // 安全检查只提示、不拦截，任何异常都不应影响启动
+        ClientSecurityCheck.Run(InstanceList.McMcInstanceSelected!);
+
 #if BETA
         _ShowDonateHint();
+#endif
+
+#if !DEBUG && !DEBUGCI
+        _ShowPurchaseHint();
 #endif
     }
 
@@ -150,6 +157,25 @@ public static partial class GameLaunch
             "Donate");
     }
 #endif
+
+    /// <summary>
+    ///     正版购买劝导。固定按中国大陆环境的情况处理，不再判定系统时区与区域设置，始终使用较温和的两按钮提示。
+    /// </summary>
+    private static void _ShowPurchaseHint()
+    {
+        if (ProfileService.HasMicrosoftProfile)
+            return;
+
+        if (LaunchUi.ShowMessageBox(
+                Lang.Text("Minecraft.Launch.PurchaseHint.Message"),
+                Lang.Text("Minecraft.Launch.PurchaseHint.Title"),
+                Lang.Text("Minecraft.Launch.PurchaseHint.Purchase"),
+                Lang.Text("Minecraft.Launch.PurchaseHint.Later")
+            )
+            == 1)
+            LauncherUi.Interaction?.OpenWebsite(
+                "https://www.xbox.com/zh-cn/games/store/minecraft-java-bedrock-edition-for-pc/9nxp44l49shj");
+    }
 
     public static bool isLaunching;
     public static McLaunchOptions? currentLaunchOptions;

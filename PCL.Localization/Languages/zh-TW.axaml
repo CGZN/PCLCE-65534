@@ -2160,14 +2160,25 @@
     <!-- Minecraft.Launch.Precheck -->
 
     <sys:String x:Key="Minecraft.Launch.Precheck.Failed.WithDetail">啟動前檢查失敗：{0}</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.FreeType.Message">實例 "{0}" 使用的 lwjgl-freetype 為 {1}（FreeType 2.13.2），存在 Minecraft2Shell 透過資源包字型觸發原生程式碼執行的風險。&#xA;&#xA;請勿載入來源不明的資源包；在多人遊戲中把伺服器資源包設為「詢問」或「禁用」，並避免進入不信任的伺服器。&#xA;&#xA;本次啟動不受影響，遊戲仍會正常開啟。</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.FreeType.Title">資源包安全提示</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.InstanceError">Minecraft 存在問題：{0}</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.InvalidPathChars">遊戲路徑中不可包含「!」或「;」（{0}）</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.Log4J.Message">實例 "{0}" 使用的 Log4j2 版本低於 2.10，存在 Log4Shell（CVE-2021-44228）遠端程式碼執行風險，啟動器注入的 -Dlog4j2.formatMsgNoLookups 對該版本無效。&#xA;&#xA;建議將該實例的 Forge 或整合包更新到已修復的版本（1.12.2 需 Forge 14.23.5.2856 或更高，1.16.5 需 36.2.20 或更高），或改用 1.18.1 及更高版本。&#xA;&#xA;本次啟動不受影響，遊戲仍會正常開啟。</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.Log4J.Title">Log4j 安全提示</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NoInstance">未選擇 Minecraft 實例！</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NoProfile">請先選擇一個檔案再啟動遊戲！</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Back">返回處理</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Continue">繼續</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Message">欲啟動實例 "{0}" 的路徑中存在可能影響遊戲正常執行的字元（非 ASCII 字元），是否仍舊啟動遊戲？&#xA;&#xA;如果不清楚具體作用，你可以先選擇 "繼續"，發現遊戲在啟動後很快出現崩潰的情況後再嘗試修改遊戲路徑等操作</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Title">遊戲路徑檢查</sys:String>
+
+    <!-- Minecraft.Launch.PurchaseHint -->
+
+    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Later">下次一定</sys:String>
+    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Message">看起來你似乎沒買游戲...&#xA;如果覺得 Minecraft 還不錯，可以購買支援一下，畢竟開發遊戲也真的很不容易...不要一直接嫖啦。&#xA;&#xA;在驗證一個微軟帳戶後，就不會出現這個提示了！</sys:String>
+    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Purchase">支援！</sys:String>
+    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Title">考慮購買一下游戲？</sys:String>
 
     <!-- Minecraft.Launch.Stage -->
 

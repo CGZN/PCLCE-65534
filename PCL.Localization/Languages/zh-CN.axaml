@@ -2215,14 +2215,25 @@
     <!-- Minecraft.Launch.Precheck -->
 
     <sys:String x:Key="Minecraft.Launch.Precheck.Failed.WithDetail">启动前检查失败：{0}</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.FreeType.Message">实例 "{0}" 使用的 lwjgl-freetype 为 {1}（FreeType 2.13.2），存在 Minecraft2Shell 通过资源包字体触发原生代码执行的风险。&#xA;&#xA;请勿加载来源不明的资源包；在多人游戏中把服务器资源包设为 "询问" 或 "禁用"，并避免进入不信任的服务器。&#xA;&#xA;本次启动不受影响，游戏仍会正常打开。</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.FreeType.Title">资源包安全提示</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.InstanceError">Minecraft 存在问题：{0}</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.InvalidPathChars">游戏路径中不可包含 ! 或 ;（{0}）</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.Log4J.Message">实例 "{0}" 使用的 Log4j2 版本低于 2.10，存在 Log4Shell（CVE-2021-44228）远程代码执行风险，启动器注入的 -Dlog4j2.formatMsgNoLookups 对该版本无效。&#xA;&#xA;建议将该实例的 Forge 或整合包更新到已修复的版本（1.12.2 需 Forge 14.23.5.2856 或更高，1.16.5 需 36.2.20 或更高），或改用 1.18.1 及更高版本。&#xA;&#xA;本次启动不受影响，游戏仍会正常打开。</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Precheck.Log4J.Title">Log4j 安全提示</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NoInstance">未选择 Minecraft 实例！</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NoProfile">请先选择一个档案再启动游戏！</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Back">返回处理</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Continue">继续</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Message">欲启动实例 "{0}" 的路径中存在可能影响游戏正常运行的字符（非 ASCII 字符），是否仍旧启动游戏？&#xA;&#xA;如果不清楚具体作用，你可以先选择 "继续"，发现游戏在启动后很快出现崩溃的情况后再尝试修改游戏路径等操作</sys:String>
     <sys:String x:Key="Minecraft.Launch.Precheck.NonAsciiPath.Title">游戏路径检查</sys:String>
+
+    <!-- Minecraft.Launch.PurchaseHint -->
+
+    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Later">下次一定</sys:String>
+    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Message">看起来你似乎没买正版...&#xA;如果觉得 Minecraft 还不错，可以购买正版支持一下，毕竟开发游戏也真的很不容易...不要一直白嫖啦。&#xA;&#xA;在验证一个正版账号之后，就不会出现这个提示了！</sys:String>
+    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Purchase">支持正版游戏！</sys:String>
+    <sys:String x:Key="Minecraft.Launch.PurchaseHint.Title">考虑一下正版？</sys:String>
 
     <!-- Minecraft.Launch.Stage -->
 
