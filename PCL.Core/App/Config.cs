@@ -462,6 +462,11 @@ public static partial class Config
         [ConfigItem<bool>("LaunchAdvanceDisableLwjglUnsafeAgent", false)] public partial bool DisableLwjglUnsafeAgent { get; set; }
 
         /// <summary>
+        /// 禁用旧版本 Log4j 修复配置注入（1.7.2–1.16.5 的 Log4Shell 缓解）。
+        /// </summary>
+        [ConfigItem<bool>("LaunchAdvanceDisableLegacyLog4jFix", false)] public partial bool DisableLegacyLog4jFix { get; set; }
+
+        /// <summary>
         /// 禁用自动崩溃分析。
         /// </summary>
         [ConfigItem<bool>("LaunchAdvanceDisableCrashAnalysis", false, ConfigSource.Local)] public partial bool DisableCrashAnalysis { get; set; }
@@ -544,6 +549,7 @@ public static partial class Config
         [ConfigItem<bool>("VersionAdvanceDisableLF", false)] public partial ArgConfig<bool> DisableLF { get; }
         [ConfigItem<bool>("VersionAdvanceDisableModUpdate", false)] public partial ArgConfig<bool> DisableModUpdate { get; }
         [ConfigItem<bool>("VersionUseDebugLog4j2Config", false)] public partial ArgConfig<bool> UseDebugLof4j2Config { get; }
+        [ConfigItem<bool>("VersionAdvanceDisableLegacyLog4jFix", false)] public partial ArgConfig<bool> DisableLegacyLog4jFix { get; }
         [ConfigItem<int>("VersionRamType", 2)] public partial ArgConfig<int> MemorySolution { get; }
         [ConfigItem<int>("VersionRamCustom", 15)] public partial ArgConfig<int> CustomMemorySize { get; }
         [ConfigItem<int>("VersionRamCustomInitial", 0)] public partial ArgConfig<int> CustomInitialMemorySize { get; }

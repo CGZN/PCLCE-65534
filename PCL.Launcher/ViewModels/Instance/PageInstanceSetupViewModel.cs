@@ -71,6 +71,8 @@ public partial class PageInstanceSetupViewModel : ViewModelBase
 
     [ObservableProperty] public partial bool UseDebugLog4j { get; set; }
 
+    [ObservableProperty] public partial bool DisableLegacyLog4jFix { get; set; }
+
     [ObservableProperty] public partial bool DisableLf { get; set; }
 
     public string TitleHintText =>
@@ -181,6 +183,7 @@ public partial class PageInstanceSetupViewModel : ViewModelBase
             IsArm64System = SystemInfo.IsArm64System;
             DisableJlw = IsArm64System || Config.Instance.DisableJlw[path];
             UseDebugLog4j = Config.Instance.UseDebugLof4j2Config[path];
+            DisableLegacyLog4jFix = Config.Instance.DisableLegacyLog4jFix[path];
             DisableLf = Config.Instance.DisableLF[path];
             RefreshRunWait();
         }
@@ -402,6 +405,14 @@ public partial class PageInstanceSetupViewModel : ViewModelBase
             return;
         DisableLf = value;
         Config.Instance.DisableLF[Instance.PathInstance] = value;
+    }
+
+    public void SetDisableLegacyLog4jFix(bool value)
+    {
+        if (Instance is null)
+            return;
+        DisableLegacyLog4jFix = value;
+        Config.Instance.DisableLegacyLog4jFix[Instance.PathInstance] = value;
     }
 
     public void SetUseDebugLog4jOnReload(bool value)

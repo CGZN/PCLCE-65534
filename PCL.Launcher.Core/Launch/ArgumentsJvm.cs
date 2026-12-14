@@ -23,6 +23,7 @@ public static partial class GameLaunch
         if (string.IsNullOrEmpty(argumentJvm))
             argumentJvm = Config.Launch.JvmArgs;
 
+        // 该参数仅对 Log4j ≥ 2.10 生效；更早的版本由 _AddLegacyLog4jFixJvmArgs 注入配置文件缓解
         if (!argumentJvm.Contains("-Dlog4j2.formatMsgNoLookups=true"))
             argumentJvm += " -Dlog4j2.formatMsgNoLookups=true";
 
@@ -35,6 +36,7 @@ public static partial class GameLaunch
         dataList.Add("-cp ${classpath}");
 
         _AddAuthlibInjectorJvmArgsOld(dataList);
+        _AddLegacyLog4jFixJvmArgs(dataList, instance);
         _AddDebugLog4jConfigJvmArgs(dataList, instance);
         _AddRendererJvmArgs(dataList);
         _AddProxyJvmArgs(dataList, instance);
@@ -117,6 +119,23 @@ public static partial class GameLaunch
                 Lang.Text("Minecraft.Launch.Error.CannotConnectAuthServer", server ?? null),
                 ex);
         }
+    }
+
+    /// <summary>
+    /// 为 1.7.2–1.16.5 注入 Log4j 修补配置，缓解 <c>-Dlog4j2.formatMsgNoLookups</c> 无效的问题。
+    /// </summary>
+    private static void _AddLegacyLog4jFixJvmArgs(List<string> dataList, McInstance instance)
+    {
+        // 用户或整合包已自行指定配置时不干预
+        if (dataList.Any(arg => arg.Contains("-Dlog4j.configurationFile", StringComparison.OrdinalIgnoreCase)))
+            return;
+
+        var configPath = Log4jSecurity.GetMitigationConfigPath(instance);
+        if (configPath is null)
+            return;
+
+        LauncherCommon.Log($"[Security] 已注入 Log4j 修补配置：{configPath}", LauncherLogLevel.Debug);
+        dataList.Insert(0, $"-Dlog4j.configurationFile=\"{configPath}\"");
     }
 
     private static void _AddDebugLog4jConfigJvmArgs(List<string> dataList, McInstance instance)
@@ -217,6 +236,7 @@ public static partial class GameLaunch
 
         _AddAuthlibInjectorJvmArgsNew(dataList);
         _AddLwjglUnsafeAgentJvmArgs(dataList);
+        _AddLegacyLog4jFixJvmArgs(dataList, instance);
         _AddDebugLog4jConfigJvmArgs(dataList, instance);
         _AddRendererJvmArgs(dataList);
         _AddProxyJvmArgs(dataList, instance);

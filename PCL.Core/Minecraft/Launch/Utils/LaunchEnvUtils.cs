@@ -9,11 +9,22 @@ public static class LaunchEnvUtils {
     private const string DebugLegacyLog4J2ConfigResource = "Resources/log4j2-legacy-debug.xml";
     private const string DebugLog4J2ConfigResource = "Resources/log4j2-debug.xml";
 
+    /// <summary>1.7–1.11.2 的 Log4Shell 缓解配置（与 Mojang 发布的 client-1.7.xml 一致）。</summary>
+    private const string FixLegacyLog4J2ConfigResource = "Resources/log4j2_17-111.xml";
+
+    /// <summary>1.12–1.16.5 的 Log4Shell 缓解配置（与 Mojang 发布的 client-1.12.xml 一致）。</summary>
+    private const string FixLog4J2ConfigResource = "Resources/log4j2_112-116.xml";
+
     private static readonly object _ExtractLegacyDebugLog4J2ConfigLock = new();
     private static readonly object _ExtractDebugLog4J2ConfigLock = new();
+    private static readonly object _ExtractLegacyFixLog4J2ConfigLock = new();
+    private static readonly object _ExtractFixLog4J2ConfigLock = new();
 
     public static string ExtractLegacyDebugLog4j2Config() => _ExtractFile(DebugLegacyLog4J2ConfigResource, "log4j2-legacy-debug.xml", _ExtractLegacyDebugLog4J2ConfigLock);
     public static string ExtractDebugLog4j2Config() => _ExtractFile(DebugLog4J2ConfigResource, "log4j2-debug.xml", _ExtractDebugLog4J2ConfigLock);
+
+    public static string ExtractLegacyFixLog4j2Config() => _ExtractFile(FixLegacyLog4J2ConfigResource, "log4j2_17-111.xml", _ExtractLegacyFixLog4J2ConfigLock);
+    public static string ExtractFixLog4j2Config() => _ExtractFile(FixLog4J2ConfigResource, "log4j2_112-116.xml", _ExtractFixLog4J2ConfigLock);
 
     private static string _ExtractFile(string resourceName, string fileName, object lockObj) {
         var filePath = Path.Combine(Paths.Temp, fileName);

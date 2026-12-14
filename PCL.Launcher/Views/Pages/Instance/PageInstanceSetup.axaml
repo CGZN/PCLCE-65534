@@ -449,6 +449,10 @@
                         <ui:MyCheckBox x:Name="CheckUseDebugLog4j2Config"
                                        Height="28"
                                        Text="{loc:Loc Instance.Setup.Advanced.UseDebugLog4j}" />
+                        <ui:MyCheckBox x:Name="CheckDisableLegacyLog4jFix"
+                                       Height="28"
+                                       Text="{loc:Loc Instance.Setup.Advanced.DisableLegacyLog4jFix}"
+                                       ToolTip.Tip="{loc:Loc Instance.Setup.Advanced.DisableLegacyLog4jFix.ToolTip}" />
                         <ui:MyCheckBox x:Name="CheckAdvanceDisableLwjglUnsafeAgent"
                                        Height="28"
                                        Text="{loc:Loc Setup.Launch.Advanced.DisableLwjglUnsafeAgent}"

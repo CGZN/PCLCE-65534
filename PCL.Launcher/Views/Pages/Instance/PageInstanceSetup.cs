@@ -17,6 +17,7 @@ public partial class PageInstanceSetup : MyPageRight
     private MyButton _btnLittleSkin = null!;
     private MyButton _btnNewProfile = null!;
     private MyCheckBox _checkDebugLog4J = null!;
+    private MyCheckBox _checkDisableLegacyLog4jFix = null!;
     private MyCheckBox _checkDisableAssets = null!;
     private MyCheckBox _checkDisableJlw = null!;
     private MyCheckBox _checkDisableLf = null!;
@@ -105,6 +106,7 @@ public partial class PageInstanceSetup : MyPageRight
         _btnLittleSkin = BtnServerAuthLittle;
         _btnNewProfile = BtnServerNewProfile;
         _checkDebugLog4J = CheckUseDebugLog4j2Config;
+        _checkDisableLegacyLog4jFix = CheckDisableLegacyLog4jFix;
         _checkDisableAssets = CheckAdvanceAssetsV2;
         _checkDisableJlw = CheckAdvanceDisableJLW;
         _checkDisableLf = CheckAdvanceDisableLF;
@@ -260,6 +262,11 @@ public partial class PageInstanceSetup : MyPageRight
             if (_syncing) return;
             ViewModel.SetDisableLf(_checkDisableLf.Checked == true);
         };
+        _checkDisableLegacyLog4jFix.Change += (_, _) =>
+        {
+            if (_syncing) return;
+            ViewModel.SetDisableLegacyLog4jFix(_checkDisableLegacyLog4jFix.Checked == true);
+        };
         _checkDisableLwjglAgent.Change += (_, _) =>
         {
             if (_syncing) return;
@@ -316,6 +323,7 @@ public partial class PageInstanceSetup : MyPageRight
                 ? "Setup.Launch.Advanced.DisableJlw.Arm64ToolTip"
                 : "Setup.Launch.Advanced.DisableJlw.ToolTip");
         _checkDebugLog4J.Checked = ViewModel.UseDebugLog4j;
+        _checkDisableLegacyLog4jFix.Checked = ViewModel.DisableLegacyLog4jFix;
         _checkDisableLf.Checked = ViewModel.DisableLf;
         RefreshRunWait();
     }

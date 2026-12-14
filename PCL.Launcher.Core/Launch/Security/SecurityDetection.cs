@@ -1,0 +1,54 @@
+namespace PCL;
+
+/// <summary>
+/// 安全检查共用的版本探测工具。
+/// </summary>
+internal static class SecurityDetection
+{
+    /// <summary>从实例的库列表中读取指定坐标的版本号；未声明则返回空。</summary>
+    internal static string? GetLibraryVersion(McInstance instance, string group, string artifact)
+    {
+        foreach (var library in Libraries.McLibListGet(instance, false))
+        {
+            if (string.IsNullOrWhiteSpace(library.OriginalName))
+                continue;
+
+            var parts = library.OriginalName.Split(':');
+            if (parts.Length < 3)
+                continue;
+            if (!parts[0].Equals(group, StringComparison.OrdinalIgnoreCase))
+                continue;
+            if (!parts[1].Equals(artifact, StringComparison.OrdinalIgnoreCase))
+                continue;
+            return parts[2];
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// 解析形如 <c>3.4.3-mojang-2.15.0</c>、<c>2.8.1</c> 的版本号，忽略后缀。
+    /// </summary>
+    internal static bool TryParseVersion(string? raw, out Version version)
+    {
+        version = new Version(0, 0);
+        if (string.IsNullOrWhiteSpace(raw))
+            return false;
+
+        var numbers = new List<int>();
+        foreach (var part in raw.Split('-')[0].Split('.'))
+        {
+            if (!int.TryParse(part, out var value))
+                break;
+            numbers.Add(value);
+        }
+
+        if (numbers.Count == 0)
+            return false;
+        while (numbers.Count < 3)
+            numbers.Add(0);
+
+        version = new Version(numbers[0], numbers[1], numbers[2]);
+        return true;
+    }
+}
