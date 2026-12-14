@@ -4,88 +4,132 @@
 
 <img src="PCL.Launcher/Assets/Images/icon.svg" alt="Logo" width="80" height="80">
 
-# PCL Community Edition
+# PCLCE-65534
 
-[![Stars](https://img.shields.io/github/stars/PCL-Community/PCL-CE?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHBhdGggZD0iTTggLjI1YS43NS43NSAwIDAgMSAuNjczLjQxOGwxLjg4MiAzLjgxNSA0LjIxLjYxMmEuNzUuNzUgMCAwIDEgLjQxNiAxLjI3OWwtMy4wNDYgMi45Ny43MTkgNC4xOTJhLjc1MS43NTEgMCAwIDEtMS4wODguNzkxTDggMTIuMzQ3bC0zLjc2NiAxLjk4YS43NS43NSAwIDAgMS0xLjA4OC0uNzlsLjcyLTQuMTk0TC44MTggNi4zNzRhLjc1Ljc1IDAgMCAxIC40MTYtMS4yOGw0LjIxLS42MTFMNy4zMjcuNjY4QS43NS43NSAwIDAgMSA4IC4yNVoiIGZpbGw9IiNlYWM1NGYiLz48L3N2Zz4=&logoSize=auto&label=stars&labelColor=444444&color=eac54f)](https://github.com/PCL-Community/PCL-CE/)
-![GitHub Release](https://img.shields.io/github/v/release/PCL-Community/PCL-CE?label=release&logo=github&style=for-the-badge)
-![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/PCL-Community/PCL-CE/build-test.yml?style=for-the-badge)
+**A personally maintained fork of PCL Community Edition**
 
-[![Issues](https://img.shields.io/github/issues/PCL-Community/PCL-CE?style=for-the-badge&label=issues&labelColor=444444&color=1F883D&logo=github)](https://github.com/PCL-Community/PCL-CE/issues)
-[![Pull requests](https://img.shields.io/github/issues-pr/PCL-Community/PCL-CE?style=for-the-badge&label=pull%20requests&labelColor=444444&color=1F883D&logo=github)](https://github.com/PCL-Community/PCL-CE/pulls)
-![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/PCL-Community/PCL-CE/total?style=for-the-badge)
-[![Bilibili](https://img.shields.io/badge/Threads-bilibili-00A4DB?style=for-the-badge&labelColor=444444&logo=bilibili)](https://space.bilibili.com/3546847192811755/dynamic) <br />
+![Version](https://img.shields.io/badge/version-65534.7-2f6fd0?style=for-the-badge)
+![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
+![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
-<a href="https://trendshift.io/repositories/21800?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-21800" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/21800/daily?language=C%23" alt="PCL-Community%2FPCL-CE | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/21800" target="_blank"><img src="https://trendshift.io/api/badge/repositories/21800" alt="PCL-Community%2FPCL-CE | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
-
-[Download](https://github.com/PCL-Community/PCL-CE/releases/latest) |
-[Upstream repo](https://github.com/Meloong-Git/PCL)
-
-[Submit issues](https://github.com/PCL-Community/PCL-CE/issues/new/choose) |
-[Contribution Guidelines](https://github.com/PCL-Community/PCL-CE/wiki/开发指南)
+[Downloads](https://github.com/CGZN/PCLCE-65534/releases) |
+[Issues](https://github.com/CGZN/PCLCE-65534/issues) |
+[Upstream PCL CE](https://github.com/PCL-Community/PCL-CE) |
+[PCL original](https://github.com/Meloong-Git/PCL)
 
 </div>
 
-PCL CE is a community edition developed as a secondary project based on PCL’s open-source code. It includes features and improvements that have not yet been implemented in the main branch.
+## What is this
 
-The version numbers of the community edition do not strictly correspond to those of the main branch, so please do not report community edition issues to the official repository.
+PCLCE-65534 is maintained by **CGZN**. It is a secondary development based on [PCL Community Edition](https://github.com/PCL-Community/PCL-CE), which in turn derives from [Plain Craft Launcher 2](https://github.com/Meloong-Git/PCL).
 
-Everyone is welcome to try it out!
+The goal of this fork is subtraction and hardening: drop the community services and promotional modules this build does not need, fill in security protections missing upstream, and simplify a few screens.
 
-**Developing group:** [599620549](https://qm.qq.com/q/PNQA4Md8wc) | **User group 1:** [1028074835](https://qm.qq.com/q/qrMGJo8BQQ) | **User group 2:** [1070029541](https://qm.qq.com/q/lBywbDMWhG)
+> ⚠️ This is a **third-party personal fork**. It is not published by the PCL authors or the PCL CE team.
+> Please report problems to [this repository](https://github.com/CGZN/PCLCE-65534/issues), **not** to PCL or PCL CE upstream.
 
-## 💻 Supported Platforms
+## Versioning
 
-### Windows
+Versions look like `65534.<build>`, for example `65534.7`. The `65534` prefix is fixed so versions never collide with upstream; the suffix increases with each change.
 
-| Version | Architecture | Support | Requirements |
-|---|---|---|---|
-| Windows 10 1809 (17763) or later, or Windows 11 | x64, ARM64 | ✅ Fully supported | [.NET 10 Runtime](https://get.dot.net/10) |
-| Windows 10 1607 (E) | x64 | ⚠️ Expected to run; community support offered at discretion | [.NET 10 Runtime](https://get.dot.net/10) |
-| Windows 8.1, 8, 7 or earlier | / | ❌ Not supported | / |
+This branch currently tracks **PCL CE 2.12.1**.
 
-<small>`(E)` means Enterprise or ESU editions. .NET 10 officially supports Windows 10 1607 and 1809 only on these editions.</small>
+## Differences from upstream
 
-### Linux
+### Privacy and network access
 
-| Distribution | Architecture | Support | Requirements |
-|---|---|---|---|
-| Common glibc desktop distributions<br>(Ubuntu 22.04 or later, Fedora 43 or later, Arch Linux, etc.) | x64 | ✅ Supported | [.NET 10 Runtime](https://get.dot.net/10), X11, Wayland experimental |
-| Same as above | ARM64 | ✅ Supported | [.NET 10 Runtime](https://get.dot.net/10), X11 |
-| Other glibc desktop distributions | x64, ARM64 | ⚠️ Expected to run; community support offered at discretion | Requires glibc 2.27 or later and a working X11 desktop |
-| Alpine and other musl distributions | x64, ARM64 | ❌ Not supported | Current artifacts have not been tested on musl |
+- Removed telemetry reporting, the region policy module, and the Link / EasyTier multiplayer modules.
+- With announcements set to "disable all", the launcher no longer contacts the announcement data source. DoH no longer uses community resolvers either — only `doh.pub` and `cloudflare-dns.com` remain.
+- Removed the community notice card on the launch page, the snapshot-build promo banner in Personalization, and the "let's go international" banner plus translation platform entry in Language settings.
 
-<small>X11 is used by default. Set `PCL_USE_WAYLAND=1` to try native Wayland. If initialization fails, it falls back to X11 automatically. Wayland also requires `libwayland-client` and `libxkbcommon`.</small>
+> The DoH server list is fixed when the process starts, so changing the announcement setting requires a restart.
 
-### macOS
+### Launch security
 
-| Version | Architecture | Support | Requirements |
-|---|---|---|---|
-| macOS 12 or later | Apple Silicon (ARM64), Intel (x64) | ✅ Supported | [.NET 10 Runtime](https://get.dot.net/10) |
+| Feature | Description |
+|---|---|
+| Pre-launch security check | Detects instances using vulnerable Log4j2 (< 2.10) or `lwjgl-freetype` (< 3.4) before launch. Notice only, never blocks; "don't show again" is available |
+| Legacy Log4j mitigation | Injects `-Dlog4j.configurationFile` for 1.7.2–1.16.5, pointing at Mojang's official patch configs (bundled `client-1.12.xml` / `client-1.7.xml`). Covers the gap where `-Dlog4j2.formatMsgNoLookups` is a no-op on those versions |
+| Version JSON `logging` field | Implements the official `logging.client` channel: downloads the config into `assets/log_configs`, verifies SHA1, then injects the argument. Falls back to the bundled config on failure without interrupting launch |
+| Argument precedence | User / modpack supplied > debug-level log4j config > version JSON official config > bundled mitigation |
 
-**✅ Fully supported**: We will provide as much support as possible. Please make sure you are using the latest version.
+The legacy Log4j fix can be disabled per instance under Instance settings → Advanced ("disable legacy Log4j mitigation"), or globally via `LaunchAdvanceDisableLegacyLog4jFix`.
 
-**⚠️ Expected to run; community support offered at discretion**: These platforms usually work, but we cannot guarantee that every feature will work correctly. The community will help when possible. Upgrading to a supported OS version gives you more complete support.
+### Version file maintenance
 
-**❌ Not supported**: These platforms generally cannot run PCL CE, and may not even start. Please upgrade your system before using PCL CE.
+The Manage card on the instance overview page gains **Verify version files**:
 
-**Note**:
-- The community only supports the latest version of the launcher.
-- Some issues depend on the system environment. For example, if system components are incomplete, you may still need to upgrade your system to get further support.
-- We recommend a newer OS for a better experience.
-- You can still try running PCL CE on unsupported systems, but you may run into more problems.
+- Walks `inheritsFrom` down to the base vanilla version and compares `libraries`, `assetIndex`, `downloads`, and `logging` against Mojang's manifest;
+- Shows the diff as a list and only writes after confirmation, keeping a `.pclbak` backup alongside;
+- Preserves loader sections, `inheritsFrom`, and personal edits — only official fields are synced.
 
-## 🔒 License
+This addresses "version JSON never refreshes after installation". For example, after the November 2026 `lwjgl-freetype` fix, old instances stayed on the vulnerable `3.3.3`. Only the version file is updated; native libraries are fetched by the file completion pass on the next launch.
 
-- `PCL.Launcher/` and `PCL.Launcher.Core/` use [Custom License](https://github.com/PCL-Community/PCL-CE/blob/dev/PCL.Launcher.Core/LICENCE)
-- `All other directories` use [Apache License 2.0](https://github.com/PCL-Community/PCL-CE/blob/dev/LICENSE)
+### Other
 
-## 🌟 Statistic
-![Alt](https://repobeats.axiom.co/api/embed/3e46296e6e3a134991a783480fd2f62723bb0353.svg "Repobeats analytics image")
+- The About page shows `PCLCE-65534` and links source code to this repository.
+- The Minecraft purchase prompt required by the PCL license is kept: skipped when a Microsoft profile exists, otherwise shown with a "maybe later" option that does not block launch.
 
-[![Star History Chart](https://api.star-history.com/svg?repos=PCL-Community/PCL-CE&type=Date)](https://www.star-history.com/#PCL-Community/PCL-CE&Date)
+## Supported platforms
 
-**Views** (Total / Today): [![Hits](https://hits.zkitefly.eu.org/?tag=https://github.com/PCL-Community/PCL-CE)](https://hits.zkitefly.eu.org/?tag=https://github.com/PCL-Community/PCL-CE&web=true)
-## ❤️ Contributors
+| Platform | Architecture | Status |
+|---|---|---|
+| Windows 10 1809 (17763)+ / Windows 11 | x64 | ✅ Primary target |
+| Windows 10 1809+ / Windows 11 | ARM64 | ⚠️ Buildable, no artifacts provided |
+| Linux (glibc desktop distributions) | x64 / ARM64 | ⚠️ Buildable, untested |
+| macOS 12+ | ARM64 / x64 | ⚠️ Buildable, untested |
 
-[![](https://contrib.rocks/image?repo=PCL-Community/PCL-CE)](https://github.com/PCL-Community/PCL-CE/graphs/contributors)
+Requires [.NET 10 Runtime](https://get.dot.net/10). Only framework-dependent Windows x64 builds are published here. Windows 8.1 / 7 and earlier are not supported.
+
+## Building
+
+```bash
+# Restore
+dotnet restore "PCL Community Edition.slnx"
+
+# Build
+dotnet build "PCL Community Edition.slnx" -c Beta
+
+# Publish for a single platform
+dotnet publish PCL.Launcher/PCL.Launcher.csproj \
+  -c Beta -r win-x64 -p:Platform=x64 --no-self-contained \
+  -o dist/win-x64
+```
+
+Then run `scripts/verify-artifact.sh win-x64 dist/win-x64` to validate the output.
+
+`Beta` is the release configuration; `Debug` / `DebugCI` exclude the purchase and donation prompts.
+
+> If `dotnet restore` fails with `NU1301` (SSL EOF), a system proxy is usually intercepting `api.nuget.org`:
+> `NO_PROXY="api.nuget.org,*.nuget.org,nuget.org" HTTPS_PROXY="" HTTP_PROXY="" ALL_PROXY="" dotnet restore ...`
+
+## Project layout
+
+| Directory | Contents |
+|---|---|
+| `PCL.Launcher/` | Avalonia UI layer: pages, controls, view models |
+| `PCL.Launcher.Core/` | Launch, download, and install logic; security checks live in `Launch/Security` |
+| `PCL.Core/` | Infrastructure: configuration, logging, networking, Minecraft models |
+| `PCL.Core.UI/`, `PCL.Platform/` | Cross-platform UI abstractions and platform adapters |
+| `PCL.Localization/` | Localization resources (`Languages/*.axaml`) |
+| `PCL.Core.Test/` | Unit tests |
+| `scripts/` | Packaging, publishing, and artifact verification scripts |
+
+## License and compliance
+
+- `PCL.Launcher/`, `PCL.Launcher.Core/`: [PCL custom license](PCL.Launcher.Core/LICENCE)
+- Everything else: [Apache License 2.0](LICENSE)
+
+As required by the PCL license, this fork:
+
+1. States clearly that it is an independent third-party work based on PCL, with a name starting with "PCL" plus a third-party suffix;
+2. Keeps the original author **龙腾猫跃 (Meloong)** credited on the About page together with the donation link;
+3. Publishes its source and continues to follow the original license;
+4. Keeps the Minecraft purchase prompt;
+5. Keeps blue as the interface's primary hue and offers no donation-unlock-like features.
+
+## Credits
+
+- [龙腾猫跃](https://github.com/Meloong-Git) — author of Plain Craft Launcher
+- [PCL Community](https://github.com/PCL-Community) — maintainers of PCL Community Edition
+- Every third-party component listed in `PCL.Launcher/Resources/metadata.json`

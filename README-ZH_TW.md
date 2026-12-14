@@ -4,88 +4,132 @@
 
 <img src="PCL.Launcher/Assets/Images/icon.svg" alt="Logo" width="80" height="80">
 
-# PCL Community Edition
+# PCLCE-65534
 
-[![Stars](https://img.shields.io/github/stars/PCL-Community/PCL-CE?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHBhdGggZD0iTTggLjI1YS43NS43NSAwIDAgMSAuNjczLjQxOGwxLjg4MiAzLjgxNSA0LjIxLjYxMmEuNzUuNzUgMCAwIDEgLjQxNiAxLjI3OWwtMy4wNDYgMi45Ny43MTkgNC4xOTJhLjc1MS43NTEgMCAwIDEtMS4wODguNzkxTDggMTIuMzQ3bC0zLjc2NiAxLjk4YS43NS43NSAwIDAgMS0xLjA4OC0uNzlsLjcyLTQuMTk0TC44MTggNi4zNzRhLjc1Ljc1IDAgMCAxIC40MTYtMS4yOGw0LjIxLS42MTFMNy4zMjcuNjY4QS43NS43NSAwIDAgMSA4IC4yNVoiIGZpbGw9IiNlYWM1NGYiLz48L3N2Zz4=&logoSize=auto&label=stars&labelColor=444444&color=eac54f)](https://github.com/PCL-Community/PCL-CE/)
-![GitHub Release](https://img.shields.io/github/v/release/PCL-Community/PCL-CE?label=release&logo=github&style=for-the-badge)
-![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/PCL-Community/PCL-CE/build-test.yml?style=for-the-badge)
+**PCL Community Edition 的個人維護分支**
 
-[![Issues](https://img.shields.io/github/issues/PCL-Community/PCL-CE?style=for-the-badge&label=issues&labelColor=444444&color=1F883D&logo=github)](https://github.com/PCL-Community/PCL-CE/issues)
-[![Pull requests](https://img.shields.io/github/issues-pr/PCL-Community/PCL-CE?style=for-the-badge&label=pull%20requests&labelColor=444444&color=1F883D&logo=github)](https://github.com/PCL-Community/PCL-CE/pulls)
-![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/PCL-Community/PCL-CE/total?style=for-the-badge)
-[![嗶哩嗶哩](https://img.shields.io/badge/貼文-bilibili-00A4DB?style=for-the-badge&labelColor=444444&logo=bilibili)](https://space.bilibili.com/3546847192811755/dynamic) <br />
+![Version](https://img.shields.io/badge/version-65534.7-2f6fd0?style=for-the-badge)
+![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
+![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
-<a href="https://trendshift.io/repositories/21800?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-21800" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/21800/daily?language=C%23" alt="PCL-Community%2FPCL-CE | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/21800" target="_blank"><img src="https://trendshift.io/api/badge/repositories/21800" alt="PCL-Community%2FPCL-CE | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
-
-[社群版下載](https://github.com/PCL-Community/PCL-CE/releases/latest) |
-[上游儲存庫](https://github.com/Meloong-Git/PCL)
-
-[提交問題](https://github.com/PCL-Community/PCL-CE/issues/new/choose) |
-[貢獻指南](https://github.com/PCL-Community/PCL-CE/wiki/开发指南)
+[下載建置](https://github.com/CGZN/PCLCE-65534/releases) |
+[提交問題](https://github.com/CGZN/PCLCE-65534/issues) |
+[上游 PCL CE](https://github.com/PCL-Community/PCL-CE) |
+[PCL 原版](https://github.com/Meloong-Git/PCL)
 
 </div>
 
-PCL CE 是基於 PCL 開放原始碼二次開發的社群版本，包括了主線暫未製作的功能和改進！
+## 這是什麼
 
-社群版的版本號與主線並非嚴格對應關係，也請不要向官方儲存庫回饋社群版問題。
+PCLCE-65534 由 **CGZN** 維護，基於 [PCL Community Edition](https://github.com/PCL-Community/PCL-CE) 二次開發，而 PCL CE 本身源自 [Plain Craft Launcher 2](https://github.com/Meloong-Git/PCL)。
 
-歡迎大家來用用看！
+本分支的定位是「在原版基礎上做減法與加固」：移除用不到的社群服務與推廣模組，補齊上游缺少的安全防護，並精簡若干介面。
 
-**開發群:** [599620549](https://qm.qq.com/q/PNQA4Md8wc) | **使用者 1 群:** [1028074835](https://qm.qq.com/q/qrMGJo8BQQ) | **使用者 2 群:** [1070029541](https://qm.qq.com/q/lBywbDMWhG)
+> ⚠️ 這是**第三方個人分支**，不是 PCL 官方或 PCL 社群版官方發佈的產物。
+> 遇到問題請提到[本儲存庫](https://github.com/CGZN/PCLCE-65534/issues)，**不要**向 PCL 或 PCL CE 上游儲存庫回饋。
 
-## 💻 支援平台
+## 版本號
 
-### Windows
+採用 `65534.<建置號>` 的形式，例如 `65534.7`。前面的 `65534` 固定，用於與上游版本號區分；後綴隨每次改動遞增。
 
-| 版本 | 架構 | 支援情況 | 環境要求 |
-|---|---|---|---|
-| Windows 10 1809 (17763) 及以上，或 Windows 11 | x64、ARM64 | ✅ 完整支援 | [.NET 10 Runtime](https://get.dot.net/10) |
-| Windows 10 1607 (E) | x64 | ⚠️ 理論能跑，酌情提供社群支援 | [.NET 10 Runtime](https://get.dot.net/10) |
-| Windows 8.1、8、7 及更低版本 | / | ❌ 不支援 | / |
+目前分支對應的上游版本為 **PCL CE 2.12.1**。
 
-`(E)` 指 Enterprise 或 ESU 版本。.NET 10 對 Windows 10 1607 和 1809 的官方支援僅限這些版本。
+## 與上游的差異
 
-### Linux
+### 隱私與連線
 
-| 發行版 | 架構 | 支援情況 | 環境要求 |
-|---|---|---|---|
-| 常見 glibc 桌面發行版<br>（Ubuntu 22.04 及以上、Fedora 43 及以上、Arch Linux 等） | x64 | ✅ 支援 | [.NET 10 Runtime](https://get.dot.net/10)、X11、Wayland 實驗 |
-| 同上 | ARM64 | ✅ 支援 | [.NET 10 Runtime](https://get.dot.net/10)、X11 |
-| 其他 glibc 桌面發行版 | x64、ARM64 | ⚠️ 理論能跑，酌情提供社群支援 | 需要 glibc 2.27 及以上，並能使用 X11 桌面 |
-| Alpine 等 musl 發行版 | x64、ARM64 | ❌ 不支援 | 目前產物尚未在 musl 環境驗證 |
+- 移除遙測回報、地區策略模組，以及 Link / EasyTier 連線模組。
+- 啟動器公告設為「關閉所有公告」後，不再存取公告資料來源；DoH 也不再使用社群伺服器，僅保留 `doh.pub` 與 `cloudflare-dns.com`。
+- 移除啟動頁的社群提示卡、個人化頁的快照版推廣橫幅、語言設定頁的「走向國際化」橫幅與翻譯平台入口。
 
-預設使用 X11。設定 `PCL_USE_WAYLAND=1` 可以嘗試原生 Wayland。如果初始化失敗，會自動回退到 X11。使用 Wayland 還需要安裝 `libwayland-client` 和 `libxkbcommon`。
+> DoH 伺服器清單在行程啟動時決定，修改公告設定後需重新啟動啟動器才會生效。
 
-### macOS
+### 啟動安全
 
-| 版本 | 架構 | 支援情況 | 環境要求 |
-|---|---|---|---|
-| macOS 12 及以上 | Apple Silicon (ARM64)、Intel (x64) | ✅ 支援 | [.NET 10 Runtime](https://get.dot.net/10) |
+| 能力 | 說明 |
+|---|---|
+| 啟動前安全預檢查 | 啟動前偵測實例是否使用存在已知漏洞的 Log4j2（< 2.10）與 `lwjgl-freetype`（< 3.4）。只提示、不阻擋，可勾選「不再提示」 |
+| 舊版 Log4j 緩解 | 為 1.7.2–1.16.5 注入 `-Dlog4j.configurationFile`，指向 Mojang 官方修補設定（內建 `client-1.12.xml` / `client-1.7.xml`），補上 `-Dlog4j2.formatMsgNoLookups` 對這些舊版無效的缺口 |
+| 版本 JSON `logging` 欄位 | 實作官方的 `logging.client` 通道：將設定下載到 `assets/log_configs` 並注入參數，校驗 SHA1 後才使用。失敗會自動回退內建設定，不中斷啟動 |
+| 參數優先順序 | 使用者／整合包自帶 > 除錯級 log4j 設定 > 版本 JSON 官方設定 > 內建修補設定 |
 
-**✅ 完整支援**：會盡量提供支援，但請先確保使用最新版本。
+舊版 Log4j 修復可在「實例設定 → 進階」中按實例關閉（「停用舊版本 Log4j 修復設定」），全域開關為設定項 `LaunchAdvanceDisableLegacyLog4jFix`。
 
-**⚠️ 理論能跑，酌情提供社群支援**：這些平台通常可以執行，但無法保證所有功能正常。遇到問題時，社群會視情況協助。升級到受支援的系統版本可以獲得更完整的支援。
+### 版本檔案維護
 
-**❌ 不支援**：這些平台基本無法正常使用，甚至可能無法啟動。請升級系統後再執行 PCL CE。
+實例概覽頁的「管理」卡片新增**校驗版本檔案**：
 
-**注**：
-- 社群只為最新版本提供支援。
-- 有些問題與系統環境有關。例如系統元件不完整時，仍需升級系統才能繼續獲得支援。
-- 建議使用較新的作業系統，以獲得更好的體驗。
-- 在不受支援的系統上仍可嘗試執行，但可能遇到更多問題。
+- 沿 `inheritsFrom` 找到最底層原版版本，對照 Mojang 官方清單比較 `libraries`、`assetIndex`、`downloads`、`logging` 四個欄位；
+- 差異以清單呈現，確認後才寫入，寫入前在同目錄保留 `.pclbak` 備份；
+- 載入器區段、`inheritsFrom`、個人改動全部保留，只同步官方欄位。
 
-## 🔒 授權條款
+這一項用於解決「安裝後版本 JSON 永不刷新」的問題 —— 例如 2026 年 11 月 `lwjgl-freetype` 修復發布後，舊實例仍停留在存在漏洞的 `3.3.3`。更新只改版本檔案，原生程式庫在下次啟動時由補全流程下載。
 
-- `PCL.Launcher/` 和 `PCL.Launcher.Core/` 使用 [自訂授權條款](https://github.com/PCL-Community/PCL-CE/blob/dev/PCL.Launcher.Core/LICENCE)
-- `其餘所有目錄` 使用 [Apache License 2.0](https://github.com/PCL-Community/PCL-CE/blob/dev/LICENSE)
+### 其他
 
-## 🌟 統計資料
-![Alt](https://repobeats.axiom.co/api/embed/3e46296e6e3a134991a783480fd2f62723bb0353.svg "Repobeats analytics image")
+- 關於頁顯示名稱為 `PCLCE-65534`，「檢視原始碼」指向本儲存庫。
+- 保留 PCL 授權條款要求的 Minecraft 正版購買勸導：已有 Microsoft 設定檔時跳過，否則提示支持正版，選擇「下次再說」不會阻擋啟動。
 
-[![Star History Chart](https://api.star-history.com/svg?repos=PCL-Community/PCL-CE&type=Date)](https://www.star-history.com/#PCL-Community/PCL-CE&Date)
+## 支援平台
 
-**此頁瀏覽量**（總計 / 今日）：[![Hits](https://hits.zkitefly.eu.org/?tag=https://github.com/PCL-Community/PCL-CE)](https://hits.zkitefly.eu.org/?tag=https://github.com/PCL-Community/PCL-CE&web=true)
-## ❤️ 貢獻者
+| 平台 | 架構 | 狀態 |
+|---|---|---|
+| Windows 10 1809 (17763) 及以上 / Windows 11 | x64 | ✅ 主要維護目標 |
+| Windows 10 1809 及以上 / Windows 11 | ARM64 | ⚠️ 可自行建置，未提供產物 |
+| Linux（glibc 桌面發行版） | x64 / ARM64 | ⚠️ 可自行建置，未驗證 |
+| macOS 12 及以上 | ARM64 / x64 | ⚠️ 可自行建置，未驗證 |
 
-[![](https://contrib.rocks/image?repo=PCL-Community/PCL-CE)](https://github.com/PCL-Community/PCL-CE/graphs/contributors)
+需要 [.NET 10 Runtime](https://get.dot.net/10)。本儲存庫目前只提供 Windows x64 的框架相依建置；Windows 8.1 / 7 及更早版本不支援。
+
+## 建置
+
+```bash
+# 還原
+dotnet restore "PCL Community Edition.slnx"
+
+# 編譯
+dotnet build "PCL Community Edition.slnx" -c Beta
+
+# 發佈單一平台產物
+dotnet publish PCL.Launcher/PCL.Launcher.csproj \
+  -c Beta -r win-x64 -p:Platform=x64 --no-self-contained \
+  -o dist/win-x64
+```
+
+發佈後可執行 `scripts/verify-artifact.sh win-x64 dist/win-x64` 校驗產物完整性。
+
+`Beta` 為發佈設定；`Debug` / `DebugCI` 會排除正版勸導與贊助提示。
+
+> 若 `dotnet restore` 回報 `NU1301`（SSL EOF），通常是系統代理攔截了 `api.nuget.org`：
+> `NO_PROXY="api.nuget.org,*.nuget.org,nuget.org" HTTPS_PROXY="" HTTP_PROXY="" ALL_PROXY="" dotnet restore ...`
+
+## 專案結構
+
+| 目錄 | 內容 |
+|---|---|
+| `PCL.Launcher/` | Avalonia 介面層，頁面、控制項、檢視模型 |
+| `PCL.Launcher.Core/` | 啟動、下載、安裝等核心業務；含 `Launch/Security` 下的安全檢查 |
+| `PCL.Core/` | 基礎設施：設定、日誌、網路、Minecraft 模型 |
+| `PCL.Core.UI/`、`PCL.Platform/` | 跨平台 UI 抽象與平台適配 |
+| `PCL.Localization/` | 在地化資源（`Languages/*.axaml`） |
+| `PCL.Core.Test/` | 單元測試 |
+| `scripts/` | 打包、發佈與產物校驗腳本 |
+
+## 授權條款與合規
+
+- `PCL.Launcher/`、`PCL.Launcher.Core/`：[PCL 自訂授權條款](PCL.Launcher.Core/LICENCE)
+- 其餘目錄：[Apache License 2.0](LICENSE)
+
+依 PCL 授權條款的要求，本分支：
+
+1. 明確標註為第三方基於 PCL 的獨立二次創作，名稱以 PCL 開頭並帶有可辨識的第三方後綴；
+2. 在關於頁保留原作者**龍騰貓躍**的署名與贊助連結；
+3. 公開原始碼，並繼續以原授權條款作為使用指南；
+4. 保留 Minecraft 正版購買勸導邏輯；
+5. 介面主色相維持藍色，不提供與贊助解鎖類似的功能。
+
+## 致謝
+
+- [龍騰貓躍](https://github.com/Meloong-Git) —— Plain Craft Launcher 原作者
+- [PCL Community](https://github.com/PCL-Community) — PCL Community Edition 維護團隊
+- `PCL.Launcher/Resources/metadata.json` 中列出的所有第三方元件作者
