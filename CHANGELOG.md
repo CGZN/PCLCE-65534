@@ -4,6 +4,12 @@
 
 版本号规则见 [README](README.md#版本号)。
 
+## 65534.11.1.0 — 2026-12-15
+
+### 修复
+
+- **Forge 卡片重新给出 OptiFine 的 NeoForge 版本要求**：OptiFine 声明了 `RequiredNeoForgeVersion` 时，Forge 一侧不再显示「仅兼容特定版本的 Forge」，改为用它要求的版本号提示「仅兼容 NeoForge 119」（复用 `Download.Version.Optifine.CompatibleNeoForge`），不再留下空白。
+
 ## 65534.11.0.0 — 2026-12-15
 
 ### 修复

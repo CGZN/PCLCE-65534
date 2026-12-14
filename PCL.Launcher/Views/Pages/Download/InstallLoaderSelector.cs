@@ -575,13 +575,18 @@ internal sealed class InstallLoaderSelector : IDisposable
 
         if (Selection.OptiFine is { } optiFine)
         {
-            // Forge 一侧：要求了 NeoForge 的构建不在这里比版本，其余情况区分“根本不兼容”与“仅兼容特定版本”。
+            // Forge 一侧：要求了 NeoForge 的构建不在这里比 Forge 版本，改为提示它要求的 NeoForge 版本；
+            // 其余情况区分“根本不兼容”与“仅兼容特定版本”。
             if ((kind is InstallLoaderKind.Forge or InstallLoaderKind.OptiFine)
-                && Selection.Forge is { } forge
-                && optiFine.RequiredNeoForgeVersion is null)
+                && Selection.Forge is { } forge)
             {
-                if (McVersionComparer.CompareVersionGe(MinecraftName ?? "", "1.13")
-                    && McVersionComparer.CompareVersionGe("1.14.3", MinecraftName ?? ""))
+                if (optiFine.RequiredNeoForgeVersion is { } requiredNeoForgeVersion)
+                    notices.Add(
+                        Lang.Text(
+                            "Download.Version.Optifine.CompatibleNeoForge",
+                            requiredNeoForgeVersion));
+                else if (McVersionComparer.CompareVersionGe(MinecraftName ?? "", "1.13")
+                         && McVersionComparer.CompareVersionGe("1.14.3", MinecraftName ?? ""))
                     notices.Add(
                         Lang.Text("Download.Install.Compat.IncompatibleWithLoader", "Forge"));
                 else if (optiFine.RequiredForgeVersion is null)
