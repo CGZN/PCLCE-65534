@@ -12,7 +12,7 @@
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
-[下载构建](https://github.com/CGZN/PCLCE-65534/releases) |
+[下载](https://github.com/CGZN/PCLCE-65534/releases) |
 [提交问题](https://github.com/CGZN/PCLCE-65534/issues) |
 [上游 PCL CE](https://github.com/PCL-Community/PCL-CE) |
 [PCL 原版](https://github.com/Meloong-Git/PCL)
@@ -30,7 +30,7 @@ PCLCE-65534 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.
 
 ## 版本号
 
-采用 `65534.<构建号>` 的形式，例如 `65534.7`。前面的 `65534` 固定，用于与上游版本号区分；后缀随每次改动递增。
+采用 `65534.<构建号>` 的形式。前面的 `65534` 固定，后缀随每次改动递增。
 
 当前分支对应的上游版本为 **PCL CE 2.12.1**。
 
@@ -74,12 +74,12 @@ PCLCE-65534 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.
 
 | 平台 | 架构 | 状态 |
 |---|---|---|
-| Windows 10 1809 (17763) 及以上 / Windows 11 | x64 | ✅ 主要维护目标 |
-| Windows 10 1809 及以上 / Windows 11 | ARM64 | ⚠️ 可自行构建，未提供产物 |
-| Linux（glibc 桌面发行版） | x64 / ARM64 | ⚠️ 可自行构建，未验证 |
-| macOS 12 及以上 | ARM64 / x64 | ⚠️ 可自行构建，未验证 |
+| Windows 10 1809 (17763) 及以上 / Windows 11 | x64 | ✅ 维护 |
+| Windows 10 1809 及以上 / Windows 11 | ARM64 | ⚠️ 未验证 |
+| Linux（glibc 桌面发行版） | x64 / ARM64 | ⚠️ 未验证 |
+| macOS 12 及以上 | ARM64 / x64 | ⚠️ 未验证 |
 
-需要 [.NET 10 Runtime](https://get.dot.net/10)。本仓库目前只提供 Windows x64 的框架依赖构建；Windows 8.1 / 7 及更早版本不受支持。
+需要 [.NET 10 Runtime](https://get.dot.net/10)。本仓库目前只提供 Windows x64 的框架依赖构建；Windows 8.1 / 7 及更早版本未验证。
 
 ## 构建
 
