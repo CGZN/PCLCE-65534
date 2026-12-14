@@ -18,13 +18,8 @@ public partial class PageSetupLauncherLanguage : MyPageRight, ISetupResetPage
         InitializeComponent();
         PanScroll = PanBack;
         DataContext = ViewModel;
-        LabBannerTitle.FontFamily = LaunchFonts.BannerFont;
 
         ViewModel.ReloadRequested += OnReloadRequested;
-        BtnTranslateWebsite.Click += (_, _) =>
-            Basics.OpenPath("https://translate.pclc.cc/projects/pcl-ce/");
-        BtnSubmitPullRequest.Click += (_, _) =>
-            Basics.OpenPath("https://github.com/PCL-Community/PCL-CE/pulls");
 
         Loaded += (_, _) =>
         {

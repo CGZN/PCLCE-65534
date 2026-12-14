@@ -21,12 +21,13 @@ public partial class PageSetupAbout : MyPageRight
         PanScroll = PanBack;
         DataContext = ViewModel;
 
-        ItemAboutPcl.Title = Basics.Metadata.Name;
+        // 本分支的显示名固定为仓库名，不再跟随 metadata.json 的上游名称
+        ItemAboutPcl.Title = "PCLCE-65534";
 
         BtnSponsorOriginalAuthor.Click += (_, _) => Basics.OpenPath("https://ifdian.net/a/LTCat");
         BtnGitHubHome.Click += (_, _) => Basics.OpenPath("https://github.com/PCL-Community");
         BtnSourceCode.Click +=
-            (_, _) => Basics.OpenPath("https://github.com/PCL-Community/PCL2-CE");
+            (_, _) => Basics.OpenPath("https://github.com/CGZN/PCLCE-65534");
         BtnContributors.Click += (_, _) =>
             Basics.OpenPath("https://github.com/PCL-Community/PCL2-CE/graphs/contributors");
         BtnCommunitySource.Click +=
