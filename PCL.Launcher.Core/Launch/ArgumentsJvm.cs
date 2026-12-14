@@ -23,7 +23,7 @@ public static partial class GameLaunch
         if (string.IsNullOrEmpty(argumentJvm))
             argumentJvm = Config.Launch.JvmArgs;
 
-        // 该参数仅对 Log4j ≥ 2.10 生效；更早的版本由 _AddLegacyLog4jFixJvmArgs 注入配置文件缓解
+        // 该参数仅对 Log4j ≥ 2.10 生效；更早的版本由 _AddLog4jMitigationJvmArgs 改用配置文件缓解
         if (!argumentJvm.Contains("-Dlog4j2.formatMsgNoLookups=true"))
             argumentJvm += " -Dlog4j2.formatMsgNoLookups=true";
 

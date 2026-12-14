@@ -434,7 +434,7 @@ public static partial class GameLaunch
 
     /// <summary>
     /// 版本 JSON 声明了 <c>logging.client</c> 且本地缺失时，启动前确保官方日志配置就绪。
-    /// 下载失败只记录日志，不中断启动。
+    /// 该加载器必须阻塞后续任务，否则装配参数时配置尚未落盘；下载失败只记录日志，不中断启动。
     /// </summary>
     private static Loading.LoaderBase? _CreateLoggingConfigLoader()
     {
@@ -446,12 +446,11 @@ public static partial class GameLaunch
             Lang.Text("Minecraft.Launch.Stage.LoggingConfig"),
             task =>
             {
-                if (LoggingConfig.TryEnsure(instance))
-                    task.output = "";
+                LoggingConfig.TryEnsure(instance);
+                task.output = "";
             })
         {
             ProgressWeight = 1d,
-            block = false,
             show = false,
             Identifier = LaunchStageLoggingConfigId,
             DisplayNameFactory = () => Lang.Text("Minecraft.Launch.Stage.LoggingConfig")

@@ -4,10 +4,12 @@ using PCL.Core.Minecraft.Launch.Utils;
 namespace PCL;
 
 /// <summary>
-/// 旧版本 Log4j2 漏洞的检测与缓解配置注入。
+/// 旧版本 Log4j2 漏洞的检测与内置缓解配置。
 /// <para>
 /// 1.7.2–1.16.5 使用的 Log4j 低于 2.10，<c>-Dlog4j2.formatMsgNoLookups</c> 对这些版本无效，
 /// 只能通过 <c>-Dlog4j.configurationFile</c> 指定与官方一致的修补配置来缓解 Log4Shell。
+/// 版本 JSON 声明了 <c>logging</c> 字段时优先使用官方配置（见 <see cref="LoggingConfig" />），
+/// 本类只负责官方配置不可用时的内置兜底。
 /// </para>
 /// </summary>
 public static class Log4jSecurity
@@ -44,6 +46,7 @@ public static class Log4jSecurity
     /// <summary>
     /// 是否可以对实例注入缓解配置。用户关闭开关、启用了调试级 log4j 配置、或实例自带
     /// <c>log4j2.xml</c> 时一律不注入，以免覆盖使用者的配置。
+    /// <para>调试配置的判定必须与 <c>_AddDebugLog4jConfigJvmArgs</c> 使用同一个键，否则会出现两边都判定为“不需要 / 不能用”而漏掉防护。</para>
     /// </summary>
     public static bool CanMitigate(McInstance instance)
     {
@@ -53,13 +56,13 @@ public static class Log4jSecurity
             return false;
         if (Config.Instance.DisableLegacyLog4jFix[instance.PathInstance])
             return false;
-        if (Config.Instance.UseDebugLof4j2Config[instance.PathInstance])
+        if (Config.Instance.UseDebugLof4j2Config[instance.PathIndie])
             return false;
         return !_HasOwnLoggingConfig(instance);
     }
 
     /// <summary>
-    /// 释放并返回适配当前实例的修补配置路径；无法或无需缓解时返回空。
+    /// 释放并返回内置修补配置的路径；无法或无需缓解时返回空。调用方需先确认版本 JSON 没有官方配置。
     /// </summary>
     public static string? GetMitigationConfigPath(McInstance instance)
     {

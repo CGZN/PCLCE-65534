@@ -4,7 +4,7 @@ using PCL.Core.App.Localization;
 namespace PCL;
 
 /// <summary>
-/// 启动前的客户端安全检查（P0 阶段）。
+/// 启动前的客户端安全检查。
 /// 仅做检测与提示，任何情况下都不会中断启动流程。
 /// <para>覆盖两类问题：Log4j2 远程代码执行（Log4Shell）与 Minecraft2Shell（lwjgl-freetype 字体越界写）。</para>
 /// </summary>
@@ -41,17 +41,17 @@ public static class ClientSecurityCheck
         if (!vulnerable)
             return;
 
-        // 版本 JSON 已声明官方日志配置（Mojang 的修复通道）时，直接按官方配置处理
+        // 版本 JSON 声明的官方日志配置已落盘并通过校验时，参数装配阶段会直接使用它
         if (LoggingConfig.GetArgument(instance) is not null)
         {
             GameLaunch.McLaunchLog("[Security] 已使用版本 JSON 的官方日志配置，跳过提示");
             return;
         }
 
-        // 已注入内置修补配置时风险已被缓解，只在日志里说明，不再打扰用户
+        // 官方配置尚未就绪（首次启动的下载阶段由加载器完成），但内置修补配置可用，装配参数时会注入兜底
         if (Log4jSecurity.GetMitigationConfigPath(instance) is not null)
         {
-            GameLaunch.McLaunchLog("[Security] 已为当前实例注入 Log4j 修补配置，跳过提示");
+            GameLaunch.McLaunchLog("[Security] 已准备好内置 Log4j 修补配置，跳过提示");
             return;
         }
 

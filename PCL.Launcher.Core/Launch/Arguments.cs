@@ -32,7 +32,7 @@ public static partial class GameLaunch
 
         _ApplyMemoryArgs(dataList);
 
-        // 该参数仅对 Log4j ≥ 2.10 生效；1.7.2–1.16.5 由 _AddLegacyLog4jFixJvmArgs 注入配置文件缓解
+        // 该参数仅对 Log4j ≥ 2.10 生效；更早的版本由 _AddLog4jMitigationJvmArgs 改用配置文件缓解
         if (!dataList.Any(d => d.Contains("-Dlog4j2.formatMsgNoLookups=true")))
             dataList.Add("-Dlog4j2.formatMsgNoLookups=true");
     }

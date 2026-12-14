@@ -92,38 +92,47 @@ public static class LoggingConfig
     /// </summary>
     public static bool TryEnsure(McInstance instance)
     {
-        if (IsReady(instance))
-            return true;
-
-        var file = CreateDownloadFile(instance);
-        if (file is null)
-            return false;
-
-        using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(20));
-        foreach (var url in file.Urls)
+        try
         {
-            try
-            {
-                using var response = HttpRequest.Create(url)
-                    .SendAsync(retryTimes: 1, cancellationToken: cancellation.Token)
-                    .GetAwaiter().GetResult();
-                response.EnsureSuccessStatusCode();
-                var bytes = response.Content.ReadAsByteArrayAsync(cancellation.Token)
-                    .GetAwaiter().GetResult();
+            if (IsReady(instance))
+                return true;
 
-                Directory.CreateDirectory(Path.GetDirectoryName(file.LocalPath)!);
-                File.WriteAllBytes(file.LocalPath, bytes);
+            var file = CreateDownloadFile(instance);
+            if (file is null)
+                return false;
 
-                if (IsReady(instance))
-                    return true;
-                LauncherCommon.Log($"[Security] 日志配置校验未通过，尝试下一个源：{url}", LauncherLogLevel.Debug);
-            }
-            catch (Exception ex)
+            using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+            foreach (var url in file.Urls)
             {
-                LauncherCommon.Log(ex, $"[Security] 下载日志配置失败：{url}", LauncherLogLevel.Debug);
+                try
+                {
+                    using var response = HttpRequest.Create(url)
+                        .SendAsync(retryTimes: 1, cancellationToken: cancellation.Token)
+                        .GetAwaiter().GetResult();
+                    response.EnsureSuccessStatusCode();
+                    var bytes = response.Content.ReadAsByteArrayAsync(cancellation.Token)
+                        .GetAwaiter().GetResult();
+
+                    Directory.CreateDirectory(Path.GetDirectoryName(file.LocalPath)!);
+                    File.WriteAllBytes(file.LocalPath, bytes);
+
+                    if (IsReady(instance))
+                        return true;
+                    LauncherCommon.Log($"[Security] 日志配置校验未通过，尝试下一个源：{url}", LauncherLogLevel.Debug);
+                }
+                catch (Exception ex)
+                {
+                    LauncherCommon.Log(ex, $"[Security] 下载日志配置失败：{url}", LauncherLogLevel.Debug);
+                }
             }
+
+            return false;
         }
-
-        return false;
+        catch (Exception ex)
+        {
+            // 构造下载项、解析 JSON 等环节同样可能失败，一并兜底，保证加载器不会因此失败
+            LauncherCommon.Log(ex, "[Security] 获取日志配置失败，已跳过", LauncherLogLevel.Debug);
+            return false;
+        }
     }
 }
