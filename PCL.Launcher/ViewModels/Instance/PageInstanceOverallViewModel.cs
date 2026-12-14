@@ -581,8 +581,8 @@ public partial class PageInstanceOverallViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// 对照官方版本清单检查原版版本文件，仅同步库、资源索引、下载信息与日志配置。
-    /// 不会自动升级整组原生库，也不会触碰加载器与个人设置。
+    /// 对照官方版本清单检查原版版本文件，仅在用户确认后同步库、资源索引、下载信息与日志配置。
+    /// 库按官方 JSON 整组更新（避免单独替换某个原生库导致版本不匹配），加载器与个人设置不受影响。
     /// </summary>
     [RelayCommand]
     public async Task SyncVersionJsonAsync()
@@ -598,7 +598,7 @@ public partial class PageInstanceOverallViewModel : ViewModelBase
             {
                 case VersionJsonSyncState.UpToDate:
                     HintService.Show(
-                        Hints.Success(
+                        Hints.Info(
                             Lang.Text(
                                 "Instance.Overall.SyncVersionJson.Hint.UpToDate",
                                 result.VanillaName)));
@@ -638,6 +638,7 @@ public partial class PageInstanceOverallViewModel : ViewModelBase
                 Hints.Success(
                     Lang.Text("Instance.Overall.SyncVersionJson.Hint.Success", result.VanillaName)));
             ReloadInstance(instance.Name);
+            InstanceChanged?.Invoke();
         }
         catch (Exception ex)
         {

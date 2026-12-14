@@ -5,6 +5,12 @@ namespace PCL;
 /// </summary>
 internal static class SecurityDetection
 {
+    /// <summary>1.20.5（24w03a）起改用 FreeType 渲染资源包字体；此前使用 stb_truetype，不受 Minecraft2Shell 影响。</summary>
+    internal static readonly DateTime FreeTypeRangeStart = new(2024, 4, 23);
+
+    /// <summary>3.4.x（Mojang 分支）起包含 FreeType 修复。</summary>
+    internal static readonly Version FreeTypeSafeVersion = new(3, 4);
+
     /// <summary>从实例的库列表中读取指定坐标的版本号；未声明则返回空。</summary>
     internal static string? GetLibraryVersion(McInstance instance, string group, string artifact)
     {

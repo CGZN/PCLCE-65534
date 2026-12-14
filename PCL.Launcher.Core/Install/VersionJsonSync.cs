@@ -56,12 +56,6 @@ public static class VersionJsonSync
     /// <summary>只同步这些字段，其余内容原样保留。</summary>
     private static readonly string[] SyncFields = ["libraries", "assetIndex", "downloads", "logging"];
 
-    /// <summary>1.20.5（24w03a）起才使用 FreeType 渲染资源包字体。</summary>
-    private static readonly DateTime FreeTypeRangeStart = new(2024, 4, 23);
-
-    /// <summary>3.4.x 起包含 Minecraft2Shell 使用的 FreeType 修复。</summary>
-    private static readonly Version FreeTypeSafeVersion = new(3, 4);
-
     /// <summary>差异条目的展示上限，超出部分只给数量。</summary>
     private const int MaxChangeLines = 12;
 
@@ -180,11 +174,11 @@ public static class VersionJsonSync
         {
             if (!instance.IsLoaded)
                 instance.Load();
-            if (instance.releaseTime < FreeTypeRangeStart)
+            if (instance.releaseTime < SecurityDetection.FreeTypeRangeStart)
                 return;
 
             var declaredVersion = SecurityDetection.GetLibraryVersion(instance, "org.lwjgl", "lwjgl-freetype");
-            if (!SecurityDetection.TryParseVersion(declaredVersion, out var version) || version >= FreeTypeSafeVersion)
+            if (!SecurityDetection.TryParseVersion(declaredVersion, out var version) || version >= SecurityDetection.FreeTypeSafeVersion)
                 return;
 
             LauncherCommon.Log(

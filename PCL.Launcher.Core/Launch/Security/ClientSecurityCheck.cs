@@ -10,12 +10,6 @@ namespace PCL;
 /// </summary>
 public static class ClientSecurityCheck
 {
-    /// <summary>1.20.5（24w03a）起改用 FreeType 渲染资源包字体；此前使用 stb_truetype，不受影响。</summary>
-    private static readonly DateTime FreeTypeRangeStart = new(2024, 4, 23);
-
-    /// <summary>3.4.x（mojang 分支）起包含 FreeType 修复。</summary>
-    private static readonly Version FreeTypeSafeVersion = new(3, 4);
-
     /// <summary>
     /// 执行安全检查。调用方应保证实例已通过基础校验并完成加载。
     /// </summary>
@@ -74,7 +68,7 @@ public static class ClientSecurityCheck
         if (declaredVersion is null)
         {
             // 1.20.4 及更早不依赖 FreeType，无需提示
-            if (instance.releaseTime >= FreeTypeRangeStart)
+            if (instance.releaseTime >= SecurityDetection.FreeTypeRangeStart)
                 GameLaunch.McLaunchLog("[Security] 未在库列表中找到 lwjgl-freetype");
             return;
         }
@@ -85,7 +79,7 @@ public static class ClientSecurityCheck
             return;
         }
 
-        var vulnerable = version < FreeTypeSafeVersion;
+        var vulnerable = version < SecurityDetection.FreeTypeSafeVersion;
         GameLaunch.McLaunchLog(
             $"[Security] lwjgl-freetype 版本：{declaredVersion}，判定为{(vulnerable ? "存在风险" : "安全")}");
         if (!vulnerable || States.Hint.LaunchFreeType)
