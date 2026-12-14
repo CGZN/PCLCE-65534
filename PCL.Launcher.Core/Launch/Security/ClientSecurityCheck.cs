@@ -79,9 +79,13 @@ public static class ClientSecurityCheck
             return;
         }
 
-        var vulnerable = version < SecurityDetection.FreeTypeSafeVersion;
-        GameLaunch.McLaunchLog(
-            $"[Security] lwjgl-freetype 版本：{declaredVersion}，判定为{(vulnerable ? "存在风险" : "安全")}");
+        // 库列表在返回前已应用原生库覆盖表，因此这里读到的可能已是 Mojang 修补分支。
+        // 带 -mojang- 后缀说明 Minecraft2Shell 已被缓解，不能再按「有漏洞」提示。
+        var patched = declaredVersion.Contains("-mojang-", StringComparison.OrdinalIgnoreCase);
+        var vulnerable = !patched && version < SecurityDetection.FreeTypeSafeVersion;
+        GameLaunch.McLaunchLog(patched
+            ? $"[Security] lwjgl-freetype 版本：{declaredVersion}，已应用 Mojang 修补版本"
+            : $"[Security] lwjgl-freetype 版本：{declaredVersion}，判定为{(vulnerable ? "存在风险" : "安全")}");
         if (!vulnerable || States.Hint.LaunchFreeType)
             return;
 

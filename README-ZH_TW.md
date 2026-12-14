@@ -50,6 +50,7 @@ PCLCE-65534 由 **CGZN** 維護，基於 [PCL Community Edition](https://github.
 |---|---|
 | 啟動前安全預檢查 | 啟動前偵測實例是否使用存在已知漏洞的 Log4j2（< 2.10）與 `lwjgl-freetype`（< 3.4）。只提示、不阻擋，可勾選「不再提示」 |
 | 舊版 Log4j 緩解 | 為 1.7.2–1.16.5 注入 `-Dlog4j.configurationFile`，指向 Mojang 官方修補設定（內建 `client-1.12.xml` / `client-1.7.xml`），補上 `-Dlog4j2.formatMsgNoLookups` 對這些舊版無效的缺口 |
+| Minecraft2Shell 緩解 | 組裝程式庫清單時把 `lwjgl-freetype` 的 3.4.3 / 3.4.1 換成 Mojang 修補分支；3.3.3 不在覆蓋範圍，仍由啟動前提示把關 |
 | 版本 JSON `logging` 欄位 | 實作官方的 `logging.client` 通道：將設定下載到 `assets/log_configs` 並注入參數，校驗 SHA1 後才使用。失敗會自動回退內建設定，不中斷啟動 |
 | 參數優先順序 | 使用者／整合包自帶 > 除錯級 log4j 設定 > 版本 JSON 官方設定 > 內建修補設定 |
 

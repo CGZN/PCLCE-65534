@@ -50,6 +50,7 @@ The announcement data source and the community DoH server (`doh.pysio.online`) a
 |---|---|
 | Pre-launch security check | Detects instances using vulnerable Log4j2 (< 2.10) or `lwjgl-freetype` (< 3.4) before launch. Notice only, never blocks; "don't show again" is available |
 | Legacy Log4j mitigation | Injects `-Dlog4j.configurationFile` for 1.7.2–1.16.5, pointing at Mojang's official patch configs (bundled `client-1.12.xml` / `client-1.7.xml`). Covers the gap where `-Dlog4j2.formatMsgNoLookups` is a no-op on those versions |
+| Minecraft2Shell mitigation | Rewrites `lwjgl-freetype` 3.4.3 / 3.4.1 to Mojang's patched branch while assembling the library list; 3.3.3 is not covered, so the pre-launch notice still applies |
 | Version JSON `logging` field | Implements the official `logging.client` channel: downloads the config into `assets/log_configs`, verifies SHA1, then injects the argument. Falls back to the bundled config on failure without interrupting launch |
 | Argument precedence | User / modpack supplied > debug-level log4j config > version JSON official config > bundled mitigation |
 
