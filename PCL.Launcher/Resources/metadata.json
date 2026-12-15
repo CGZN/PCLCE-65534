@@ -1,7 +1,7 @@
 {
   "name": "Plain Craft Launcher Community Edition",
   "version": {
-    "base": "65534.11.2.0",
+    "base": "65534.11.2.1",
     "upstream": "2.12.1",
     "suffix": "",
     "code": 524
@@ -117,8 +117,7 @@
     },
     {
       "name": "Microsoft.Bcl.Cryptography",
-      "info": "Copyright © Microsoft
-Licensed under the MIT License.",
+      "info": "Copyright © Microsoft\nLicensed under the MIT License.",
       "website": "https://github.com/dotnet/runtime",
       "license": "https://licenses.nuget.org/MIT"
     },

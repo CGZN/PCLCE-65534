@@ -4,6 +4,12 @@
 
 版本号规则见 [README](README.md#版本号)。
 
+## 65534.11.2.1 — 2026-12-15
+
+### 修复
+
+- **修复 65534.11.2.0 启动即崩溃**：该版本在 `metadata.json` 许可清单的 `Microsoft.Bcl.Cryptography` 条目里误写入了未转义的换行符，JSON 非法；启动时 `PCL.Core.App.Basics` 静态初始化反序列化元数据抛出 `JsonException`（`'0x0A' is invalid within a JSON string. Path: $.licenses[18].info`），进程直接退出。现已改为正确的 `\n` 转义，并校验 `metadata.json` 为合法 JSON。
+
 ## 65534.11.2.0 — 2026-12-15
 
 ### 安全
