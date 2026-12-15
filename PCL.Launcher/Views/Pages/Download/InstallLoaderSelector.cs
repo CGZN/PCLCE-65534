@@ -321,7 +321,8 @@ internal sealed class InstallLoaderSelector : IDisposable
     {
         var info = instance.Info;
         Selection.Clear();
-        // 与 WPF GetCurrentInfo 相同：主加载器互斥，OptiFine / LiteLoader 可并存。
+        // 与 WPF GetCurrentInfo 相同：一个已安装实例只会记录一个主加载器，
+        // OptiFine / LiteLoader 另行并存；这里只读取实例现状，与选择界面允许混选无关。
         if (info.HasCleanroom)
         {
             Selection.Cleanroom = new GameDownload.DlCleanroomListEntry(info.Cleanroom ?? "");
@@ -564,7 +565,7 @@ internal sealed class InstallLoaderSelector : IDisposable
     ///     已选加载器之间的兼容性说明，只作提示，不阻止选择、也不清空已选项。
     ///     多条同时成立时一并列出，避免后一条提示顶掉前一条（例如 Forge × NeoForge 与 OptiFine 版本口径）。
     ///     OptiFine 自带 NeoForge 版本要求（<see cref="GameDownload.DlOptiFineListEntry.RequiredNeoForgeVersion" />）时，
-    ///     该构建面向 NeoForge，Forge 一侧不再给出版本口径提示。
+    ///     该构建面向 NeoForge：Forge 一侧不再比对 Forge 版本，改为提示其要求的 NeoForge 版本。
     /// </summary>
     private string? GetLoaderCombinationNotice(InstallLoaderKind kind)
     {

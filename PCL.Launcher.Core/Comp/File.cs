@@ -587,7 +587,7 @@ public static partial class Comp
         }
 
         /// <summary>
-        ///     对 Modrinth 下载链接添加上报参数。
+        ///     对 Modrinth 下载链接附加下载归因参数（下载原因、游戏版本与加载器）。
         /// </summary>
         /// <param name="urls">下载链接。</param>
         /// <param name="reason">下载原因。</param>

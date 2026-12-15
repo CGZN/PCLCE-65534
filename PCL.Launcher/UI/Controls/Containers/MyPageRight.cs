@@ -206,7 +206,7 @@ public class MyPageRight : Decorator, IPageView, IPageRightContainer
                         or LoadState.Waiting
                         or LoadState.Aborted)
                 {
-                    // 如果加载器在进入页面时不启动（例如联机），那么在此时就会有 State = Waiting
+                    // 加载器未启动或已结束时（State 为 Waiting / Finished / Aborted），直接进入内容状态
                     PageState = PageStates.ContentEnter;
                     TriggerEnterAnimation(_panAlways, _panContent ?? Child);
                 }

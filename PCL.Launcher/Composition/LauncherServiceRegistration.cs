@@ -4,7 +4,6 @@ using PCL.Core.Platform;
 using PCL.Core.UI;
 using PCL.Navigation;
 using PCL.Platform;
-using PCL.UI.Controls;
 using PCL.UI.SystemIntegration;
 using PCL.Views.Pages;
 using PCL.Views.Pages.Download;
@@ -43,12 +42,6 @@ public static class LauncherServiceRegistration
         services.AddLauncherUi();
         UiServiceRegistration.Validate(services);
 
-        services.AddSingleton<IPlatformFontProvider>(_ => kind switch
-        {
-            PlatformKind.Windows => new WindowsFontProvider(),
-            PlatformKind.MacOs => new MacOsFontProvider(),
-            _ => new LinuxFontProvider()
-        });
         services.AddSingleton<ITaskbarProgressBackend>(_ => kind switch
         {
             PlatformKind.Windows => WindowsTaskbarProgress.Instance,

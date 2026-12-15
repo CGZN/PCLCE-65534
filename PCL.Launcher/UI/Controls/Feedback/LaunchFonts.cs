@@ -26,12 +26,6 @@ internal static class LaunchFonts
     public static FontFamily Default { get; } = Build(null);
 
     /// <summary>
-    ///     语言页横幅字体。Windows 使用 Bahnschrift，其他平台只使用内嵌字体，
-    ///     避免 Avalonia 在缺少该字体的系统上创建 GlyphTypeface 失败。
-    /// </summary>
-    public static FontFamily BannerFont => PlatformFontProvider.Current.CreateBannerFont();
-
-    /// <summary>
     ///     标题栏品牌文字字体。优先使用「等线」（DengXian），缺失时依次回退到雅黑与内嵌字体，
     ///     避免在没有该字体的系统上因字形创建失败而抛异常。
     /// </summary>

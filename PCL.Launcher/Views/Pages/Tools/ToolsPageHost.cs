@@ -4,7 +4,7 @@ using PCL.Navigation;
 
 namespace PCL.Views.Pages.Tools;
 
-/// <summary>联机与工具页宿主：左栏常驻一份，右栏按子页描述缓存。</summary>
+/// <summary>工具页宿主：左栏常驻一份，右栏按子页描述缓存。</summary>
 public sealed class ToolsPageHost : IPageHost
 {
     private readonly PageDescriptor _descriptor;
