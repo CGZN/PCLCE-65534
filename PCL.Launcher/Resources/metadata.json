@@ -1,7 +1,7 @@
 {
   "name": "Plain Craft Launcher Community Edition",
   "version": {
-    "base": "65534.11.1.0",
+    "base": "65534.11.2.0",
     "upstream": "2.12.1",
     "suffix": "",
     "code": 524
@@ -114,6 +114,13 @@
       "info": "Copyright © 2024 Glavo\nLicensed under the Apache 2 License.",
       "website": "https://github.com/HMCL-dev/mesa-loader-windows",
       "license": "https://github.com/HMCL-dev/mesa-loader-windows/blob/main/LICENSE"
+    },
+    {
+      "name": "Microsoft.Bcl.Cryptography",
+      "info": "Copyright © Microsoft
+Licensed under the MIT License.",
+      "website": "https://github.com/dotnet/runtime",
+      "license": "https://licenses.nuget.org/MIT"
     },
     {
       "name": "Microsoft.Data.Sqlite",

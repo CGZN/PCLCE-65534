@@ -4,6 +4,13 @@
 
 版本号规则见 [README](README.md#版本号)。
 
+## 65534.11.2.0 — 2026-12-15
+
+### 安全
+
+- **升级 `Microsoft.Bcl.Cryptography` 10.0.2 → 10.0.16**：消除 NuGet 审计（NU1903）报出的高危漏洞 GHSA-jhxf-6qff-p2jg / CVE-2026-128145（.NET 校验深度嵌套 JSON/CBOR 输入时 CPU 耗尽型拒绝服务，CVSS 7.5）。该包由 `System.IdentityModel.Tokens.Jwt 8.23.0` → `Microsoft.IdentityModel.Tokens` 传递引入，上游 8.23.0 与 8.25.0 仍固定 10.0.2，因此在 `PCL.Core` 显式引用补丁版覆盖；10.0.16 与项目运行的 .NET 10 对齐，`net10.0` 下无额外依赖，产物中该 DLL 已更新。
+- 便携版自带 `Microsoft.NETCore.App 10.0.16`，运行时侧不受影响；框架依赖版的运行时风险取决于用户安装的 .NET 10 桌面运行时版本。
+
 ## 65534.11.1.0 — 2026-12-15
 
 ### 修复
