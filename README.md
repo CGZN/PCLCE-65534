@@ -8,7 +8,7 @@
 
 **PCL Community Edition 的个人维护分支**
 
-![Version](https://img.shields.io/badge/version-65534.11.3.1-2f6fd0?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-65534.11.3.2-2f6fd0?style=for-the-badge)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
@@ -29,9 +29,11 @@ PCLCE-65534 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.
 > ⚠️ 这是**第三方个人分支**，不是 PCL 官方或 PCL 社区版官方发布的产物。
 > 遇到问题请提到[本仓库](https://github.com/CGZN/PCLCE-65534/issues)，**不要**向 PCL 或 PCL CE 上游仓库反馈。
 
+> **维护状态**：本项目已转入维护状态，不再主动添加新功能，仅进行安全修复、严重缺陷修复和必要的上游修复同步。Issue / PR 响应可能较慢，既有版本的下载、许可证与致谢保持不变。
+
 ## 版本号
 
-采用 `65534.<版本号>` 的形式（例如 `65534.11.3.1`），前缀 `65534` 固定，后续编号随每次改动递增。
+采用 `65534.<版本号>` 的形式（例如 `65534.11.3.2`），前缀 `65534` 固定，后续编号随每次改动递增。
 
 当前分支从上游 `dev` 分支的 [`5f4dbc2e`](https://github.com/PCL-Community/PCL-CE/commit/5f4dbc2e5dc870929c26f09491a3dafe184c7680) 分出（2026-11-22，#3839，位于 `v2.15.1` 之后 69 个提交），此后上游提交按需移植。
 

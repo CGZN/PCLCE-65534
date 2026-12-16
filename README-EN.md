@@ -8,7 +8,7 @@
 
 **A personally maintained fork of PCL Community Edition**
 
-![Version](https://img.shields.io/badge/version-65534.11.3.1-2f6fd0?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-65534.11.3.2-2f6fd0?style=for-the-badge)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
@@ -29,9 +29,11 @@ The goal of this fork is subtraction and hardening: drop the community services 
 > ⚠️ This is a **third-party personal fork**. It is not published by the PCL authors or the PCL CE team.
 > Please report problems to [this repository](https://github.com/CGZN/PCLCE-65534/issues), **not** to PCL or PCL CE upstream.
 
+> **Maintenance status**: This project is now in maintenance mode. No new features are being added; only security fixes, critical bug fixes, and necessary upstream fixes are accepted. Issue / PR responses may be slow, and existing releases, licensing, and credits remain unchanged.
+
 ## Versioning
 
-Versions follow `65534.<version>` (for example `65534.11.3.1`). The `65534` prefix is fixed; the rest increments with each change.
+Versions follow `65534.<version>` (for example `65534.11.3.2`). The `65534` prefix is fixed; the rest increments with each change.
 
 This branch split from upstream `dev` at [`5f4dbc2e`](https://github.com/PCL-Community/PCL-CE/commit/5f4dbc2e5dc870929c26f09491a3dafe184c7680) (2026-11-22, #3839, 69 commits after `v2.15.1`); later upstream commits are ported as needed.
 

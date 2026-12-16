@@ -8,7 +8,7 @@
 
 **PCL Community Edition 的個人維護分支**
 
-![Version](https://img.shields.io/badge/version-65534.11.3.1-2f6fd0?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-65534.11.3.2-2f6fd0?style=for-the-badge)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
@@ -29,9 +29,11 @@ PCLCE-65534 由 **CGZN** 維護，基於 [PCL Community Edition](https://github.
 > ⚠️ 這是**第三方個人分支**，不是 PCL 官方或 PCL 社群版官方發佈的產物。
 > 遇到問題請提到[本儲存庫](https://github.com/CGZN/PCLCE-65534/issues)，**不要**向 PCL 或 PCL CE 上游儲存庫回饋。
 
+> **維護狀態**：本專案已轉入維護狀態，不再主動新增功能，僅進行安全修復、嚴重缺陷修復和必要的上游修復同步。Issue / PR 回應可能較慢，既有版本的下載、授權條款與致謝保持不變。
+
 ## 版本號
 
-採用 `65534.<版本號>` 的形式（例如 `65534.11.3.1`），前綴 `65534` 固定，後續編號隨每次改動遞增。
+採用 `65534.<版本號>` 的形式（例如 `65534.11.3.2`），前綴 `65534` 固定，後續編號隨每次改動遞增。
 
 目前分支從上游 `dev` 分支的 [`5f4dbc2e`](https://github.com/PCL-Community/PCL-CE/commit/5f4dbc2e5dc870929c26f09491a3dafe184c7680) 分出（2026-11-22，#3839，位於 `v2.15.1` 之後 69 個提交），此後上游提交按需移植。
 
