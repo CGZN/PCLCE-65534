@@ -8,7 +8,7 @@
 
 **PCL Community Edition 的个人维护分支**
 
-![Version](https://img.shields.io/badge/version-65534.7-2f6fd0?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-65534.11.3.1-2f6fd0?style=for-the-badge)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
@@ -31,9 +31,11 @@ PCLCE-65534 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.
 
 ## 版本号
 
-采用 `65534.<构建号>` 的形式。前面的 `65534` 固定，后缀随每次改动递增。
+采用 `65534.<版本号>` 的形式（例如 `65534.11.3.1`），前缀 `65534` 固定，后续编号随每次改动递增。
 
-当前分支对应的上游版本为 **PCL CE 2.12.1**。
+当前分支从上游 `dev` 分支的 [`5f4dbc2e`](https://github.com/PCL-Community/PCL-CE/commit/5f4dbc2e5dc870929c26f09491a3dafe184c7680) 分出（2026-11-22，#3839，位于 `v2.15.1` 之后 69 个提交），此后上游提交按需移植。
+
+> `PCL.Launcher/Resources/metadata.json` 中的 `"upstream": "2.12.1"` 沿用上游字段语义，指原版 PCL2 的版本，并非本分支对应的 PCL CE 版本。
 
 ## 与上游的差异
 
@@ -43,6 +45,12 @@ PCLCE-65534 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.
 - 移除启动页的社区提示卡、个性化页的快照版推广横幅、语言设置页的「走向国际化」横幅与翻译平台入口。
 
 公告数据源与社区 DoH 服务器（`doh.pysio.online`）均正常使用，未做域名层面的限制。
+
+### 下载与加载器
+
+- 加载器兼容性只提示、不阻断：选择页允许同时勾选 Forge、NeoForge、OptiFine 等，提示合并展示，不再置灰、清空已选项或在安装管线中拦截。
+- 同时选择多个主加载器时，安装阶段只执行其中一个（Forge 与 NeoForge 同时选定时按 NeoForge 处理），组合能否正常工作需自行判断。
+- 同步 OptiFine 对 NeoForge 的兼容处理（`RequiredNeoForgeVersion`），版本列表按要求排序而不隐藏。
 
 ### 启动安全
 
@@ -69,6 +77,8 @@ PCLCE-65534 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.
 ### 其他
 
 - 标题栏左侧的品牌标识改为白色等线体文字 `PCLCE-65534`，不再显示 PCL 图形与 CE 徽章。
+- 软件图标改为本分支自己的蓝底白字单行 `PCLCE-65534` 字标设计，不再使用上游图标（`icon.png` / `icon.ico` / `icon.icns` / `icon-mac.png` / `icon.svg`）。
+- 修复实例预设图标不显示的问题，历史配置中的相对路径会自动规范化为打包资源 URI。
 - 关于页显示名称为 `PCLCE-65534`，「查看源代码」指向本仓库。
 - 保留 PCL 许可证要求的 Minecraft 正版购买劝导：已有微软档案时跳过，否则提示支持正版，选择「下次一定」不阻断启动。
 
@@ -81,7 +91,7 @@ PCLCE-65534 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.
 | Linux（glibc 桌面发行版） | x64 / ARM64 | ⚠️ 未验证 |
 | macOS 12 及以上 | ARM64 / x64 | ⚠️ 未验证 |
 
-需要 [.NET 10 Runtime](https://get.dot.net/10)。本仓库目前只提供 Windows x64 的框架依赖构建；Windows 8.1 / 7 及更早版本未验证。
+框架依赖版需要 [.NET 10 Runtime](https://get.dot.net/10)；Releases 同时提供自带运行时的便携版。目前仅发布 Windows x64 构建，Windows 8.1 / 7 及更早版本未验证。
 
 ## 构建
 
@@ -92,15 +102,20 @@ dotnet restore "PCL Community Edition.slnx"
 # 编译
 dotnet build "PCL Community Edition.slnx" -c Beta
 
-# 发布单平台产物
+# 发布单平台产物（框架依赖版）
 dotnet publish PCL.Launcher/PCL.Launcher.csproj \
   -c Beta -r win-x64 -p:Platform=x64 --no-self-contained \
   -o dist/win-x64
+
+# 发布便携版（自带 .NET 运行时）
+dotnet publish PCL.Launcher/PCL.Launcher.csproj \
+  -c Beta -r win-x64 -p:Platform=x64 --self-contained true \
+  -o dist/win-x64-portable
 ```
 
-发布后可运行 `scripts/verify-artifact.sh win-x64 dist/win-x64` 校验产物完整性。
+发布后可运行 `scripts/verify-artifact.sh win-x64 dist/<产物目录>` 校验产物完整性。
 
-`Beta` 为发布配置；`Debug` / `DebugCI` 会排除正版劝导与赞助提示。
+`Beta` 为发布配置；本地 `Debug` 构建不显示正版劝导与赞助提示。
 
 > 若 `dotnet restore` 报 `NU1301`（SSL EOF），通常是系统代理拦截了 `api.nuget.org`：
 > `NO_PROXY="api.nuget.org,*.nuget.org,nuget.org" HTTPS_PROXY="" HTTP_PROXY="" ALL_PROXY="" dotnet restore ...`

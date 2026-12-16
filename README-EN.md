@@ -8,7 +8,7 @@
 
 **A personally maintained fork of PCL Community Edition**
 
-![Version](https://img.shields.io/badge/version-65534.7-2f6fd0?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-65534.11.3.1-2f6fd0?style=for-the-badge)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
@@ -31,9 +31,11 @@ The goal of this fork is subtraction and hardening: drop the community services 
 
 ## Versioning
 
-Versions look like `65534.<build>`. The `65534` prefix is fixed; the suffix increases with each change.
+Versions follow `65534.<version>` (for example `65534.11.3.1`). The `65534` prefix is fixed; the rest increments with each change.
 
-This branch currently tracks **PCL CE 2.12.1**.
+This branch split from upstream `dev` at [`5f4dbc2e`](https://github.com/PCL-Community/PCL-CE/commit/5f4dbc2e5dc870929c26f09491a3dafe184c7680) (2026-11-22, #3839, 69 commits after `v2.15.1`); later upstream commits are ported as needed.
+
+> `"upstream": "2.12.1"` in `PCL.Launcher/Resources/metadata.json` keeps its upstream meaning — the original PCL2 version — and is not the PCL CE baseline of this branch.
 
 ## Differences from upstream
 
@@ -43,6 +45,12 @@ This branch currently tracks **PCL CE 2.12.1**.
 - Removed the community notice card on the launch page, the snapshot-build promo banner in Personalization, and the "let's go international" banner plus translation platform entry in Language settings.
 
 The announcement data source and the community DoH server (`doh.pysio.online`) are used normally; no domain-level restrictions are applied.
+
+### Downloads and loaders
+
+- Loader compatibility is advisory only: Forge, NeoForge, OptiFine, etc. can be selected together; notices are merged on the cards, and selections are no longer greyed out, cleared, or rejected by the install pipeline.
+- When several main loaders are selected, only one is actually installed (Forge + NeoForge resolves to NeoForge); verify the combination yourself.
+- OptiFine builds that require a specific NeoForge version (`RequiredNeoForgeVersion`) are recognised; version lists are sorted accordingly and never hidden.
 
 ### Launch security
 
@@ -69,6 +77,8 @@ This addresses "version JSON never refreshes after installation". For example, a
 ### Other
 
 - The title bar brand is now plain white `PCLCE-65534` text in DengXian; the PCL mark and CE badge are gone.
+- The application icon is replaced with this branch's own blue rounded-square mark carrying a single white `PCLCE-65534` wordmark; upstream icons are no longer used (`icon.png` / `icon.ico` / `icon.icns` / `icon-mac.png` / `icon.svg`).
+- Fixed preset instance icons not rendering; relative paths in existing configs are normalized to packaged resource URIs.
 - The About page shows `PCLCE-65534` and links source code to this repository.
 - The Minecraft purchase prompt required by the PCL license is kept: skipped when a Microsoft profile exists, otherwise shown with a "maybe later" option that does not block launch.
 
@@ -81,7 +91,7 @@ This addresses "version JSON never refreshes after installation". For example, a
 | Linux (glibc desktop distributions) | x64 / ARM64 | ⚠️ Untested |
 | macOS 12+ | ARM64 / x64 | ⚠️ Untested |
 
-Requires [.NET 10 Runtime](https://get.dot.net/10). Only framework-dependent Windows x64 builds are published here. Windows 8.1 / 7 and earlier are untested.
+Framework-dependent builds require the [.NET 10 Runtime](https://get.dot.net/10); Releases also provide a self-contained portable build. Only Windows x64 builds are currently published; Windows 8.1 / 7 and earlier are untested.
 
 ## Building
 
@@ -92,15 +102,20 @@ dotnet restore "PCL Community Edition.slnx"
 # Build
 dotnet build "PCL Community Edition.slnx" -c Beta
 
-# Publish for a single platform
+# Publish for a single platform (framework-dependent)
 dotnet publish PCL.Launcher/PCL.Launcher.csproj \
   -c Beta -r win-x64 -p:Platform=x64 --no-self-contained \
   -o dist/win-x64
+
+# Publish portable build (includes the .NET runtime)
+dotnet publish PCL.Launcher/PCL.Launcher.csproj \
+  -c Beta -r win-x64 -p:Platform=x64 --self-contained true \
+  -o dist/win-x64-portable
 ```
 
-Then run `scripts/verify-artifact.sh win-x64 dist/win-x64` to validate the output.
+Then run `scripts/verify-artifact.sh win-x64 dist/<output-dir>` to validate the output.
 
-`Beta` is the release configuration; `Debug` / `DebugCI` exclude the purchase and donation prompts.
+`Beta` is the release configuration; local `Debug` builds omit the purchase and donation prompts.
 
 > If `dotnet restore` fails with `NU1301` (SSL EOF), a system proxy is usually intercepting `api.nuget.org`:
 > `NO_PROXY="api.nuget.org,*.nuget.org,nuget.org" HTTPS_PROXY="" HTTP_PROXY="" ALL_PROXY="" dotnet restore ...`

@@ -7,7 +7,7 @@ namespace PCL.Core.App;
 /// <param name="BaseVersion">基本版本号, 如 <c>2.14.1</c></param>
 /// <param name="Suffix">后缀, 如 <c>beta.1</c></param>
 /// <param name="Code">内部版本代号, 如 <c>712</c></param>
-/// <param name="UpstreamVersion">上游版本, 如 <c>2.12.0</c></param>
+/// <param name="UpstreamVersion">原版 PCL2 的版本, 如 <c>2.12.1</c>；并非 PCL CE 的基线版本</param>
 public sealed record LauncherVersionModel(
     [property: JsonPropertyName("base")] string BaseVersion,
     [property: JsonPropertyName("suffix")] string Suffix,

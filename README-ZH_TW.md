@@ -8,7 +8,7 @@
 
 **PCL Community Edition 的個人維護分支**
 
-![Version](https://img.shields.io/badge/version-65534.7-2f6fd0?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-65534.11.3.1-2f6fd0?style=for-the-badge)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
@@ -31,9 +31,11 @@ PCLCE-65534 由 **CGZN** 維護，基於 [PCL Community Edition](https://github.
 
 ## 版本號
 
-採用 `65534.<建置號>` 的形式。前面的 `65534` 固定，後綴隨每次改動遞增。
+採用 `65534.<版本號>` 的形式（例如 `65534.11.3.1`），前綴 `65534` 固定，後續編號隨每次改動遞增。
 
-目前分支對應的上游版本為 **PCL CE 2.12.1**。
+目前分支從上游 `dev` 分支的 [`5f4dbc2e`](https://github.com/PCL-Community/PCL-CE/commit/5f4dbc2e5dc870929c26f09491a3dafe184c7680) 分出（2026-11-22，#3839，位於 `v2.15.1` 之後 69 個提交），此後上游提交按需移植。
+
+> `PCL.Launcher/Resources/metadata.json` 中的 `"upstream": "2.12.1"` 沿用上游欄位語義，指原版 PCL2 的版本，並非本分支對應的 PCL CE 版本。
 
 ## 與上游的差異
 
@@ -43,6 +45,12 @@ PCLCE-65534 由 **CGZN** 維護，基於 [PCL Community Edition](https://github.
 - 移除啟動頁的社群提示卡、個人化頁的快照版推廣橫幅、語言設定頁的「走向國際化」橫幅與翻譯平台入口。
 
 公告資料來源與社群 DoH 伺服器（`doh.pysio.online`）均正常使用，未做網域層面的限制。
+
+### 下載與載入器
+
+- 載入器相容性只提示、不阻擋：選擇頁允許同時勾選 Forge、NeoForge、OptiFine 等，提示合併展示，不再變灰、清空已選項目或在安裝管線中攔截。
+- 同時選擇多個主載入器時，安裝階段只執行其中一個（Forge 與 NeoForge 同時選定時按 NeoForge 處理），組合能否正常運作需自行判斷。
+- 同步 OptiFine 對 NeoForge 的相容處理（`RequiredNeoForgeVersion`），版本清單按要求排序而不隱藏。
 
 ### 啟動安全
 
@@ -69,6 +77,8 @@ PCLCE-65534 由 **CGZN** 維護，基於 [PCL Community Edition](https://github.
 ### 其他
 
 - 標題列左側的品牌標識改為白色等線體文字 `PCLCE-65534`，不再顯示 PCL 圖形與 CE 徽章。
+- 軟體圖示改為本分支自己的藍底白字單行 `PCLCE-65534` 字標設計，不再使用上游圖示（`icon.png` / `icon.ico` / `icon.icns` / `icon-mac.png` / `icon.svg`）。
+- 修復實例預設圖示不顯示的問題，歷史設定中的相對路徑會自動規範化為封裝資源 URI。
 - 關於頁顯示名稱為 `PCLCE-65534`，「檢視原始碼」指向本儲存庫。
 - 保留 PCL 授權條款要求的 Minecraft 正版購買勸導：已有 Microsoft 設定檔時跳過，否則提示支持正版，選擇「下次再說」不會阻擋啟動。
 
@@ -81,7 +91,7 @@ PCLCE-65534 由 **CGZN** 維護，基於 [PCL Community Edition](https://github.
 | Linux（glibc 桌面發行版） | x64 / ARM64 | ⚠️ 未驗證 |
 | macOS 12 及以上 | ARM64 / x64 | ⚠️ 未驗證 |
 
-需要 [.NET 10 Runtime](https://get.dot.net/10)。本儲存庫目前只提供 Windows x64 的框架相依建置；Windows 8.1 / 7 及更早版本未驗證。
+框架相依版需要 [.NET 10 Runtime](https://get.dot.net/10)；Releases 同時提供自帶執行階段的可攜版。目前僅發佈 Windows x64 建置，Windows 8.1 / 7 及更早版本未驗證。
 
 ## 建置
 
@@ -92,15 +102,20 @@ dotnet restore "PCL Community Edition.slnx"
 # 編譯
 dotnet build "PCL Community Edition.slnx" -c Beta
 
-# 發佈單一平台產物
+# 發佈單一平台產物（框架相依版）
 dotnet publish PCL.Launcher/PCL.Launcher.csproj \
   -c Beta -r win-x64 -p:Platform=x64 --no-self-contained \
   -o dist/win-x64
+
+# 發佈可攜版（自帶 .NET 執行階段）
+dotnet publish PCL.Launcher/PCL.Launcher.csproj \
+  -c Beta -r win-x64 -p:Platform=x64 --self-contained true \
+  -o dist/win-x64-portable
 ```
 
-發佈後可執行 `scripts/verify-artifact.sh win-x64 dist/win-x64` 校驗產物完整性。
+發佈後可執行 `scripts/verify-artifact.sh win-x64 dist/<產物目錄>` 校驗產物完整性。
 
-`Beta` 為發佈設定；`Debug` / `DebugCI` 會排除正版勸導與贊助提示。
+`Beta` 為發佈設定；本機 `Debug` 建置不顯示正版勸導與贊助提示。
 
 > 若 `dotnet restore` 回報 `NU1301`（SSL EOF），通常是系統代理攔截了 `api.nuget.org`：
 > `NO_PROXY="api.nuget.org,*.nuget.org,nuget.org" HTTPS_PROXY="" HTTP_PROXY="" ALL_PROXY="" dotnet restore ...`
