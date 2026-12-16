@@ -12,13 +12,18 @@
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
-[Download](https://github.com/CGZN/PCLCE-65534/releases) |
+[Historical downloads](https://github.com/CGZN/PCLCE-65534/releases) |
 [Changelog](CHANGELOG.md) |
-[Issues](https://github.com/CGZN/PCLCE-65534/issues) |
+[PCLCE Lite (successor)](https://github.com/CGZN/PCLCE-Lite-Release) |
 [Upstream PCL CE](https://github.com/PCL-Community/PCL-CE) |
 [PCL original](https://github.com/Meloong-Git/PCL)
 
 </div>
+
+> [!IMPORTANT]
+> **This project is archived**: PCLCE-65534 is no longer developed or maintained. The repository is read-only and no longer accepts new issues or pull requests.
+> The project has been succeeded by **PCLCE Lite** — visit [CGZN/PCLCE-Lite-Release](https://github.com/CGZN/PCLCE-Lite-Release) for downloads, source code, and issue reporting.
+> Existing releases, source code, and history in this repository are kept for reference only.
 
 ## What is this
 
@@ -27,9 +32,9 @@ PCLCE-65534 is maintained by **CGZN**. It is a secondary development based on [P
 The goal of this fork is subtraction and hardening: drop the community services and promotional modules this build does not need, fill in security protections missing upstream, and simplify a few screens.
 
 > ⚠️ This is a **third-party personal fork**. It is not published by the PCL authors or the PCL CE team.
-> Please report problems to [this repository](https://github.com/CGZN/PCLCE-65534/issues), **not** to PCL or PCL CE upstream.
+> Please report problems to [PCLCE Lite's Issues](https://github.com/CGZN/PCLCE-Lite-Release/issues), **not** to PCL or PCL CE upstream.
 
-> **Maintenance status**: This project is now in maintenance mode. No new features are being added; only security fixes, critical bug fixes, and necessary upstream fixes are accepted. Issue / PR responses may be slow, and existing releases, licensing, and credits remain unchanged.
+> **Archive status**: This project is archived and no longer maintained. The repository is read-only; further development, releases, and issue reporting have moved to [PCLCE Lite](https://github.com/CGZN/PCLCE-Lite-Release). Existing releases, licensing, and credits remain unchanged.
 
 ## Versioning
 
@@ -88,7 +93,7 @@ This addresses "version JSON never refreshes after installation". For example, a
 
 | Platform | Architecture | Status |
 |---|---|---|
-| Windows 10 1809 (17763)+ / Windows 11 | x64 | ✅ Maintained |
+| Windows 10 1809 (17763)+ / Windows 11 | x64 | Archived (unmaintained) |
 | Windows 10 1809+ / Windows 11 | ARM64 | ⚠️ Untested |
 | Linux (glibc desktop distributions) | x64 / ARM64 | ⚠️ Untested |
 | macOS 12+ | ARM64 / x64 | ⚠️ Untested |

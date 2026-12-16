@@ -12,13 +12,18 @@
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
-[下載](https://github.com/CGZN/PCLCE-65534/releases) |
+[歷史版本下載](https://github.com/CGZN/PCLCE-65534/releases) |
 [更新日誌](CHANGELOG.md) |
-[提交問題](https://github.com/CGZN/PCLCE-65534/issues) |
+[PCLCE Lite（後續專案）](https://github.com/CGZN/PCLCE-Lite-Release) |
 [上游 PCL CE](https://github.com/PCL-Community/PCL-CE) |
 [PCL 原版](https://github.com/Meloong-Git/PCL)
 
 </div>
+
+> [!IMPORTANT]
+> **專案已封存**：本專案已停止開發與維護，儲存庫轉為唯讀，不再接受新的 Issue 或 Pull Request。
+> 後續版本由 **PCLCE Lite** 接替，請前往 [CGZN/PCLCE-Lite-Release](https://github.com/CGZN/PCLCE-Lite-Release) 取得下載、原始碼與問題回饋。
+> 本儲存庫的既有版本、原始碼與 Releases 僅作歷史保留，仍可查閱。
 
 ## 這是什麼
 
@@ -27,9 +32,9 @@ PCLCE-65534 由 **CGZN** 維護，基於 [PCL Community Edition](https://github.
 本分支的定位是「在原版基礎上做減法與加固」：移除用不到的社群服務與推廣模組，補齊上游缺少的安全防護，並精簡若干介面。
 
 > ⚠️ 這是**第三方個人分支**，不是 PCL 官方或 PCL 社群版官方發佈的產物。
-> 遇到問題請提到[本儲存庫](https://github.com/CGZN/PCLCE-65534/issues)，**不要**向 PCL 或 PCL CE 上游儲存庫回饋。
+> 遇到問題請提到 [PCLCE Lite 的 Issues](https://github.com/CGZN/PCLCE-Lite-Release/issues)，**不要**向 PCL 或 PCL CE 上游儲存庫回饋。
 
-> **維護狀態**：本專案已轉入維護狀態，不再主動新增功能，僅進行安全修復、嚴重缺陷修復和必要的上游修復同步。Issue / PR 回應可能較慢，既有版本的下載、授權條款與致謝保持不變。
+> **封存狀態**：本專案已封存並停止維護，儲存庫轉為唯讀，不再接受 Issue / PR；後續開發、發佈與問題回饋已轉至 [PCLCE Lite](https://github.com/CGZN/PCLCE-Lite-Release)。既有版本的下載、授權條款與致謝保持不變。
 
 ## 版本號
 
@@ -88,7 +93,7 @@ PCLCE-65534 由 **CGZN** 維護，基於 [PCL Community Edition](https://github.
 
 | 平台 | 架構 | 狀態 |
 |---|---|---|
-| Windows 10 1809 (17763) 及以上 / Windows 11 | x64 | ✅ 維護 |
+| Windows 10 1809 (17763) 及以上 / Windows 11 | x64 | 已封存（停止維護） |
 | Windows 10 1809 及以上 / Windows 11 | ARM64 | ⚠️ 未驗證 |
 | Linux（glibc 桌面發行版） | x64 / ARM64 | ⚠️ 未驗證 |
 | macOS 12 及以上 | ARM64 / x64 | ⚠️ 未驗證 |
